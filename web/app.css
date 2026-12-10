@@ -134,3 +134,13 @@ label.case input { width: auto; }
 @media (max-width: 1100px) { .editeur { grid-template-columns: 1fr; } .apercu { position: static; } .app__nav { display: none; } }
 .grise { opacity: .45; }
 .affaire--archive { opacity: .65; border-style: dashed; }
+/* élévation interactive de l'éditeur */
+.apercu .dessin { position: relative; }
+.dessin text.cote-edit { cursor: pointer; fill: var(--brand-blue, #003c75); font-weight: 600; }
+.dessin text.cote-edit:hover { fill: #1a0df4; text-decoration: underline; }
+.dessin text.cote-liee { fill: #7a8699; font-weight: 400; }
+.saisie-cote { position: absolute; z-index: 5; height: 28px; padding: 2px 6px; font-size: 14px; text-align: center;
+  border: 2px solid #1a0df4; border-radius: 4px; background: #fff; box-shadow: 0 2px 8px rgba(5,25,57,.25); }
+details.repliable { margin-bottom: 12px; }
+details.repliable > summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 6px 0; }
+details.repliable > fieldset { margin-top: 6px; }

@@ -445,7 +445,7 @@ function rendreFormulaire() {
       <label class="c">Sens d'ouverture<select name="sens">${options(Object.entries(CAT.sens), p.sens)}</select></label>
       <label class="c large">Figure<select name="figure">${options(figs, p.figure)}</select></label></div>
       <p class="aide">Changer de série, de sens ou de figure recharge les cotes standard de la bibliothèque.</p></fieldset>
-    <fieldset><legend>Dimensions (mm)</legend><div class="champs champs--3">
+    <details class="repliable" id="det-dim" ${memo.get("ffr:dim-replie") === "1" ? "" : "open"}><summary>Dimensions (mm) — également modifiables en cliquant sur les cotes de l'élévation</summary><fieldset><div class="champs champs--3">
       <label class="c">Largeur hors tout<input name="W" type="number" step="0.5" value="${p.W}"></label>
       <label class="c">Hauteur hors tout<input name="H" type="number" step="0.5" value="${p.H}"></label>
       <label class="c">Hauteur vantail${lies.has("Hv") ? " (liée)" : ""}<input name="Hv" type="number" step="0.5" value="${p.Hv}" ${lies.has("Hv") ? "disabled" : ""}></label>
@@ -455,7 +455,7 @@ function rendreFormulaire() {
       <label class="c">Passage libre largeur<input id="pl-l" type="number" step="1" value="${etat.calc ? Math.round(etat.calc.passage_libre.largeur) : ""}"></label>
       <label class="c">Passage libre hauteur<input id="pl-h" type="number" step="1" value="${etat.calc ? Math.round(etat.calc.passage_libre.hauteur) : ""}"></label>
       <div class="aide" id="pl-info" style="align-self:end"></div></div>
-      <p class="aide">${lies.size ? "Sans fixe latéral / sans imposte, les cotes de vantail découlent des cotes hors tout. " : ""}Passage libre et cotes sont liés dans les deux sens : modifier la largeur / hauteur hors tout met à jour le passage libre, saisir un passage libre recalcule le vantail et le hors tout.</p></fieldset>
+      <p class="aide">${lies.size ? "Sans fixe latéral / sans imposte, les cotes de vantail découlent des cotes hors tout. " : ""}Passage libre et cotes sont liés dans les deux sens : modifier la largeur / hauteur hors tout met à jour le passage libre, saisir un passage libre recalcule le vantail et le hors tout.</p></fieldset></details>
     <fieldset><legend>Ouverture et ferrage</legend><div class="champs">
       <label class="c">Sens DIN<select name="din">${options([["G", "DIN G (gauche)"], ["D", "DIN D (droite)"]], p.din)}</select></label>
       <label class="c">Paumelles par vantail<select name="paumelles">${options([[3, "3 (par défaut)"], [2, "2"]], p.paumelles)}</select></label></div></fieldset>
@@ -531,6 +531,7 @@ function brancherFormulaire() {
     if (n === "repere") $("#titre-pos").textContent = t.value;
     marquer(n === "din");
   };
+  $("#det-dim").ontoggle = (e) => memo.set("ffr:dim-replie", e.target.open ? "0" : "1");
   $("#pl-l").onchange = (e) => appliquerPL("l", Number(e.target.value));
   $("#pl-h").onchange = (e) => appliquerPL("h", Number(e.target.value));
   $("#aj-plus").onclick = () => { p.ajouts = [...(p.ajouts || []), { ref: "", qte: 1 }]; rendreFormulaire(); };
@@ -559,6 +560,66 @@ function appliquerPL(axe, v) {
   marquer(true);
 }
 
+/* ---------------------------------------------------- cotes éditables directement sur l'élévation */
+const LIB_COTES = { W: "largeur hors tout", H: "hauteur hors tout", Hv: "hauteur vantail", Himp: "hauteur imposte",
+  Wvs: "largeur vantail de service", Wvf: "largeur semi-fixe", fixe_g: "largeur fixe latéral gauche", fixe_d: "largeur fixe latéral droit" };
+
+function brancherElevation() {
+  const svg = $("#dessin svg"); if (!svg) return;
+  $$("text[data-cote]", svg).forEach((t) => {
+    const k = t.dataset.cote;
+    t.classList.add("cote-edit"); if (t.dataset.liee) t.classList.add("cote-liee");
+    const ti = document.createElementNS("http://www.w3.org/2000/svg", "title");
+    ti.textContent = `${LIB_COTES[k] || k} — cliquer pour modifier` + (t.dataset.liee ? " (cote liée : le hors tout suit)" : "")
+      + (k.startsWith("fixe") && CAT.figures[etat.edition.figure].fixes_lateraux === 2 ? " (les deux fixes restent symétriques)" : "");
+    t.appendChild(ti);
+    t.onclick = (e) => { e.stopPropagation(); editerCote(t, k, Number(t.dataset.valeur)); };
+  });
+  if (typeof brancherTraverses === "function") brancherTraverses(svg);
+}
+
+function saisieSurDessin(ancre, valeur, valider, largeur = 80) {
+  // champ de saisie flottant posé sur l'élément cliqué de l'élévation ; Entrée / perte de focus = validation
+  const boite = $("#dessin").getBoundingClientRect(), r = ancre.getBoundingClientRect();
+  $$(".saisie-cote").forEach((x) => x.remove());
+  const i = document.createElement("input");
+  i.type = "number"; i.step = "0.5"; i.className = "saisie-cote"; i.value = Math.round(valeur * 10) / 10;
+  i.style.left = Math.max(0, r.left - boite.left + r.width / 2 - largeur / 2) + "px";
+  i.style.top = Math.max(0, r.top - boite.top + r.height / 2 - 14) + "px"; i.style.width = largeur + "px";
+  $("#dessin").appendChild(i); i.focus(); i.select();
+  let fini = false;
+  const fin = (ok) => { if (fini) return; fini = true; const v = Number(i.value); i.remove(); if (ok && i.value !== "" && !isNaN(v)) valider(v); };
+  i.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); fin(true); } if (e.key === "Escape") { e.stopPropagation(); fin(false); } };
+  i.onblur = () => fin(true);
+}
+
+function editerCote(t, k, actuelle) {
+  saisieSurDessin(t, actuelle, (v) => { if (v > 0 && Math.abs(v - actuelle) >= 0.05) appliquerCote(k, v, actuelle); });
+}
+
+/* Règles (somme des champs = hors tout) :
+   - W, H : hors tout saisi ; fixes latéraux (ou vantaux s'il n'y a pas de fixe) et imposte absorbent la différence.
+   - fixe latéral : vantaux inchangés, le hors tout W suit (les 2 fixes des figures 005/006/011/012 restent symétriques).
+   - imposte : vantail inchangé, H suit.
+   - hauteur vantail : avec imposte, H reste fixe et l'imposte absorbe ; sans imposte (cote liée), H suit.
+   - vantail de service / semi-fixe : avec fixes latéraux, W reste fixe et les fixes absorbent ; sans fixe (cote liée),
+     1 vantail : W suit, 2 vantaux : W reste fixe et l'autre vantail absorbe. */
+function appliquerCote(k, v, actuelle) {
+  const p = etat.edition, f = CAT.figures[p.figure], lies = new Set(p.liens || []), d = v - actuelle;
+  if (k === "W") p.W = v;
+  else if (k === "H") p.H = v;
+  else if (k === "Himp") p.H += d;
+  else if (k === "fixe_g" || k === "fixe_d") p.W += d * f.fixes_lateraux;
+  else if (k === "Hv") { if (lies.has("Hv")) p.H += d; else p.Hv = v; }
+  else if (k === "Wvs" || k === "Wvf") {
+    if (lies.has("Wv") && f.nb_vantaux === 1) p.W += d;
+    else if (lies.has("Wv")) { if (k === "Wvs") { p.Wvs = v; p.Wvf -= d; } else { p.Wvf = v; p.Wvs -= d; } }
+    else p[k] = v;
+  }
+  toast(`${LIB_COTES[k] || k} : ${nb(v, 1)} mm`);
+  marquer(true);
+}
+
 let _timer = null;
 function marquer(rerendre = false) {
   etat.sale = true; $("#etat-sauv").textContent = "modifications non enregistrées";
@@ -575,6 +636,7 @@ async function recalculer() {
     ["W", "H", "Hv", "Wvs", "Wvf", "din", "liens"].forEach((k) => (etat.edition[k] = c.position[k]));
     etat.edition.vitrage.epaisseur = c.position.vitrage.epaisseur;
     $("#dessin").innerHTML = c.svg;
+    brancherElevation();
     $("#pl-info").textContent = c.figure.nb_vantaux === 2 ? `vantail de service : PL ${nb(c.passage_libre.largeur_service)}` : "";
     // passage libre affiché en permanence (valeur calculée), sauf pendant la saisie
     [["#pl-l", c.passage_libre.largeur], ["#pl-h", c.passage_libre.hauteur]].forEach(([sel, v]) => {

@@ -66,9 +66,11 @@ def geometrie(calc: dict) -> dict:
         for x in xs:
             bord = x + larg_fixe if x == 0.0 else x
             traverses.append((bord, zone_h, bord, H))
+    fixes = [{"cote": "fixe_g" if x == 0.0 else "fixe_d", "x": x, "w": larg_fixe} for x in xs]
     return {"W": W, "H": H, "zone_porte": {"x": x_porte, "w": zone_w, "h": zone_h}, "champs": champs,
             "vantaux": vantaux, "traverses": traverses, "ouverture_vers_lecteur": p["sens"] == "ext",
-            "pl": calc["passage_libre"], "Hv": Hv}
+            "pl": calc["passage_libre"], "Hv": Hv, "fixes": fixes,
+            "imposte": (H - zone_h) if f["impostes"] else 0.0, "liens": set(p.get("liens") or [])}
 
 
 # ------------------------------------------------------------------ primitives communes
@@ -95,29 +97,37 @@ def primitives(g: dict):
         if v["role"] == "service":
             hx = v["x"] + v["w"] - 90 if v["charniere"] == "G" else v["x"] + 90
             out.append(("line", hx, 1050 - 60, hx, 1050 + 60, "poignee"))
-    # cotes
+    # cotes (la clé identifie la cote éditable sur l'élévation de l'éditeur de position)
     off = max(W, H) * 0.10
-    out += _cote_h(0, W, -off, f"{W:.0f}")
-    out += _cote_v(0, H, W + off, f"{H:.0f}")
+    lies = g.get("liens") or set()
+    out += _cote_h(0, W, -off, f"{W:.0f}", ("W", W, False))
+    out += _cote_v(0, H, W + off, f"{H:.0f}", ("H", H, False))
+    if g.get("imposte"):
+        zh = g["zone_porte"]["h"]
+        out += _cote_v(zh, H, W + off * 0.5, f"{g['imposte']:.0f}", ("Himp", g["imposte"], False))
+    for fx in g.get("fixes") or []:
+        out += _cote_h(fx["x"], fx["x"] + fx["w"], -off * 0.40, f"{fx['w']:.0f}", (fx["cote"], fx["w"], False))
     if g["vantaux"]:
         x0 = g["vantaux"][0]["x"]
-        out += _cote_v(0, g["Hv"], x0 - off * 0.6, f"{g['Hv']:.0f}")
+        out += _cote_v(0, g["Hv"], x0 - off * 0.6, f"{g['Hv']:.0f}", ("Hv", g["Hv"], "Hv" in lies))
         for v in g["vantaux"]:
-            out += _cote_h(v["x"], v["x"] + v["w"], -off * 0.40, f"{v['w']:.0f}")
+            k = "Wvs" if v["role"] == "service" else "Wvf"
+            out += _cote_h(v["x"], v["x"] + v["w"], -off * 0.40, f"{v['w']:.0f}", (k, v["w"], "Wv" in lies))
         pl = g["pl"]
         out.append(("text", sum(v["x"] + v["w"] / 2 for v in g["vantaux"]) / len(g["vantaux"]), g["Hv"] * 0.28,
                     f"PL {pl['largeur']:.0f} x {pl['hauteur']:.0f}", 0.035, "middle"))
     return out
 
 
-def _cote_h(x1, x2, y, txt):
+def _cote_h(x1, x2, y, txt, cle=None):
+    """cle = (nom, valeur, liée) : rend la cote éditable dans l'éditeur (attributs data-* du SVG)."""
     return [("line", x1, y, x2, y, "cote"), ("line", x1, y - 25, x1, y + 25, "cote"),
-            ("line", x2, y - 25, x2, y + 25, "cote"), ("text", (x1 + x2) / 2, y + 30, txt, 0.03, "middle")]
+            ("line", x2, y - 25, x2, y + 25, "cote"), ("text", (x1 + x2) / 2, y + 30, txt, 0.03, "middle", cle)]
 
 
-def _cote_v(y1, y2, x, txt):
+def _cote_v(y1, y2, x, txt, cle=None):
     return [("line", x, y1, x, y2, "cote"), ("line", x - 25, y1, x + 25, y1, "cote"),
-            ("line", x - 25, y2, x + 25, y2, "cote"), ("text_v", x - 30, (y1 + y2) / 2, txt, 0.03, "middle")]
+            ("line", x - 25, y2, x + 25, y2, "cote"), ("text_v", x - 30, (y1 + y2) / 2, txt, 0.03, "middle", cle)]
 
 
 def _bornes(prims):
@@ -165,11 +175,14 @@ def svg(calc: dict, largeur_px: int | None = None) -> str:
             els.append(f'<line x1="{xa:.1f}" y1="{-ya:.1f}" x2="{xb:.1f}" y2="{-yb:.1f}" '
                        + STYLES_SVG[st].format(w=w, w2=w2, t=t, d=d) + "/>")
         else:
-            k, x, y, txt, taille, anc = pr
+            k, x, y, txt, taille, anc = pr[:6]
+            cle = pr[6] if len(pr) > 6 else None
             fs = s * taille
             rot = f' transform="rotate(-90 {x:.1f} {-y:.1f})"' if k == "text_v" else ""
+            data = (f' data-cote="{cle[0]}" data-valeur="{cle[1]:.2f}"' + (' data-liee="1"' if cle[2] else "")
+                    if cle else "")
             els.append(f'<text x="{x:.1f}" y="{-y:.1f}" font-size="{fs:.0f}" text-anchor="{anc}" '
-                       f'fill="#051939" font-family="Faktum, Arial, sans-serif"{rot}>{txt}</text>')
+                       f'fill="#051939" font-family="Faktum, Arial, sans-serif"{rot}{data}>{txt}</text>')
     dim = f' width="{largeur_px}"' if largeur_px else ""
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.1f} {-y1:.1f} {vw:.1f} {vh:.1f}"{dim}>'
             + "".join(els) + "</svg>")
@@ -202,7 +215,7 @@ def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float):
             c.line(*T(a, b), *T(a2, b2))
             c.setDash()
         else:
-            k, a, b, txt, taille, anc = pr
+            k, a, b, txt, taille, anc = pr[:6]
             c.setFillColor(HexColor("#051939")); c.setFont("Helvetica", 7)
             xa, ya = T(a, b)
             if k == "text_v":
@@ -241,7 +254,7 @@ def dxf(calcs: list[dict]) -> str:
                 _, a, b, a2, b2, st = pr
                 line(a + ox, b, a2 + ox, b2, calque[st])
             else:
-                k, a, b, txt, taille, anc = pr
+                k, a, b, txt, taille, anc = pr[:6]
                 text(a + ox, b, 40, txt, "COTES", 90 if k == "text_v" else 0)
         p = calc["position"]
         text(dx + (x1 - x0) / 2, y1 + 150, 80, f"{p['repere']} - {p['serie']} {p['sens']} {p['figure']} - Qte {p['quantite']}")
