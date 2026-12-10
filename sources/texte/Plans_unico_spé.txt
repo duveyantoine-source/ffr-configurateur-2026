@@ -1,0 +1,1496 @@
+               Pos. Ext 001, Quantité: 1
+               Commande: CL01 unico
+               Série: forster unico/unico XS Standard Aluminium Joint
+               Vue extérieure
+
+                                                                                                                                                                                                          A-A
+
+                                                    A
+                                        533751
+
+
+
+
+                                                                                                                                                                                                                                                                 40
+                                   533752
+                                                                                                                                                                                                                                533751
+
+
+
+
+                                                                                                                                                                                                                 65
+
+                                                                                                                                                                                                                        5
+
+
+
+
+                                                                                                                                                                                                                                                                 5
+
+                                                                                                                                                                                                                                                                        130
+                                                   1
+
+
+
+
+                                                                                                                                                                                                                 5
+                                                                                                                                                                                                                                                        533752
+
+
+
+
+                                                                                                                                                                                                                                                                 85
+                                                                          533752
+
+
+
+
+                                                                                                                                                                                                                 40
+                                                                                            PLD:2000
+                                                                                                           2082
+                          533751
+
+
+
+
+                                                                     533751
+                                                 HP:1050mm
+
+
+
+
+                                                                                                                                                                                                                        8
+                                                  L                                                                                                                                                                             901335
+
+
+
+
+                                                                                                                                                                                                                                              24 mm
+                     533752
+               B                                                                   B                                                                                                                                       905386                     985302
+
+
+
+
+                                                                                                                                                                                                                                                                                     2082
+                                                                                                                                                                                                                                         70
+
+
+
+
+                                                                                                                                                                                                                 1895
+
+                                                                                                                                                                                                                        1879
+
+
+
+
+                                                                                                                                                                                                                                                                 1855
+
+
+
+                                                                                                                                                                                                                                                                              2025
+                                                                                                                                                                                                          2017
+                                                                                                                                                                                                                                         70
+
+
+
+                                                                                                                                                                                                                           905386                     985302
+
+
+
+
+                                                                                                                                                                                                                                              24 mm
+                                                      533752
+                                                 984800                                                                                                                                                                         901335
+
+                                          A
+
+
+
+
+                                                                                                                                                                                                                        8
+                                     PL(90°):800
+                                                 9925
+
+
+
+
+                                                                                                                                                                                                                 40
+                                                                                                                                                                                                                                                        533752
+
+
+
+
+                                                                                                                                                                                                                                                                 85
+               B-B
+                                                                                                                   862,5
+
+                                   65                  5   40                                                      772,5                                           40            5         65
+
+                                             5                                8                                    756,5                                  8                            5
+
+
+                                                                                                  905386
+
+
+
+
+                                                                                                                                905386
+                                                                                                                                                                                                                                984800
+
+
+
+
+                                                                                                                                                                                                           12
+                                    533751
+
+
+
+
+                                                                                   901335
+
+
+
+
+                                                                                                                                                 901335
+
+
+
+
+                                                                                                                                                                                            533751
+                                                                                                              70
+
+
+
+
+                                                                                                                           70
+
+
+
+
+                                                                                             24 mm                                       24 mm
+                                                                                                  985302
+
+
+
+
+                                                                                                                                985302
+                                                            533752
+
+
+
+
+                                                                                                                                                                        533752
+
+
+
+
+                        40                   5             85                                                      732,5                                            85                 5             40
+                                                   130                                                                                                                           130
+
+                                                                                                                   902,5
+
+                                                                                                                   992,5
+
+
+
+
+                                                                                                                   992,5
+
+                1x   FFR018FND Serrure 3pts UNICO Pêne 1/2 Tour Tétière Filante
+                1x   FFR019FND Kit n°1, 2 béquille + carré de 8 + rosaces
+                3x   907.662F.ND paumelle a souder
+               1x Sans vitrage
+                  24mm 1,42 m² 757 x 1879mm
+
+                                                                                                                                                                                                                                                                                                                    CL01 unico
+                                                                                                                                                                                                                                                      Position : Ext 001                    Quantité : 1   Date : 10/12/2026
+
+ELEVATION VUE EXTÉRIEURE                                                                                                                                                                                                                              Chargé d'études : Forster France
+                                                                                                                                                                                                                                                                                                           Échelle élévation :
+                                                                                                                                                                                                                                                                                                                     coupes :
+                                                                                                                                                                                                                                                                                                                                 1 : 38.9
+                                                                                                                                                                                                                                                                                                                                  1 : 3.9
+                                                                                                                                                                                                                                                      Etude réalisée pour :
+                                                                                                                                                              www.forstersystems.com | france@forstersystems.com | 01.64.13.85.30
+                Pos. Ext 001 - Copie, Quantité: 1
+                Commande: CL01 unico
+                Série: forster unico/unico XS Standard Aluminium Joint
+                Vue extérieure
+
+                                                                                                                                                                                                   A-A
+
+                                                            A
+                                                  533751
+
+
+
+
+                                                                                                                                                                                                                                                          40
+                                             533752
+                                                                                                                                                                                                                         533751
+
+
+
+
+                                                                                                                                                                                                          65
+
+                                                                                                                                                                                                                 5
+
+
+
+
+                                                                                                                                                                                                                                                          5
+                                                                                                                                                                                                                                                                 130
+                                                                                                                                                                                                          5
+                                                        1
+                                                                                                                                                                                                                                                 533752
+
+
+
+
+                                                                                                                                                                                                                                                          85
+                                                                                                                                                                                                          40
+                                                                                  533752
+
+
+
+
+                                                                                                    PLD:2200
+
+
+
+
+                                                                                                                                                                                                                 8
+                                                                                                               2282
+                                                                                                                                                                                                                         901335
+
+
+
+
+                           533751
+
+
+
+
+                                                                             533751
+
+
+
+
+                                                                                                                                                                                                                                       24 mm
+                                                        L
+                                                        HP:1050mm
+
+
+
+
+                      533752
+                                                                                                                                                                                                                    905386                     985302
+
+
+
+                B                                                                            B
+
+
+
+
+                                                                                                                                                                                                                                                                              2282
+                                                                                                                                                                                                                                  70
+
+
+
+
+                                                                                                                                                                                                          2095
+
+                                                                                                                                                                                                                 2079
+
+
+
+
+                                                                                                                                                                                                                                                          2055
+
+
+
+                                                                                                                                                                                                                                                                       2225
+                                                                                                                                                                                                   2217
+                                                                                                                                                                                                                                  70
+
+
+
+                                                                                                                                                                                                                    905386                     985302
+
+
+
+
+                                                                                                                                                                                                                                       24 mm
+                                                                                                                                                                                                                         901335
+
+                                                       533752
+
+
+
+
+                                                                                                                                                                                                                 8
+                                                  984800
+                                                   A
+
+
+
+
+                                                                                                                                                                                                          40
+                                                                                                                                                                                                                                                 533752
+                                             PL(90°):1000
+
+
+
+
+                                                                                                                                                                                                                                                          85
+                                                 11925
+                B-B
+                                                                                                               1062,5
+                                                                                                                                                                                                                         984800
+                                    65             5            40                                             972,5                                            40         5         65
+
+
+
+
+                                                                                                                                                                                                    12
+                                             5                           8                                     956,5                                   8                         5
+
+                                                                                           905386
+
+
+
+
+                                                                                                                             905386
+                                    533751
+
+
+
+
+                                                                              901335
+
+
+
+
+                                                                                                                                              901335
+
+
+
+
+                                                                                                                                                                                     533751
+                                                                                                         70
+
+
+
+
+                                                                                                                        70
+
+
+
+
+                                                                                       24 mm                                          24 mm
+                                                                                           985302
+
+
+
+
+                                                                                                                             985302
+                                                                533752
+
+
+
+
+                                                                                                                                                                  533752
+
+
+
+
+                         40                  5                  85                                             932,5                                             85              5            40
+                                                  130                                                                                                                      130
+
+                                                                                                               1102,5
+
+                                                                                                               1192,5
+
+
+
+                                                                                                               1192,5
+
+                 1x   FFR018FND Serrure 3pts UNICO Pêne 1/2 Tour Tétière Filante
+                 1x   FFR019FND Kit n°1, 2 béquille + carré de 8 + rosaces
+                 3x   907.662F.ND paumelle a souder
+                1x Sans vitrage
+                   24mm 1,99 m² 957 x 2079mm
+
+                                                                                                                                                                                                                                                                                                             CL01 unico
+                                                                                                                                                                                                                                                 Position : Ext 001                  Quantité : 1   Date : 10/12/2026
+
+ELEVATION VUE EXTÉRIEURE                                                                                                                                                                                                                         Chargé d'études : Forster France
+                                                                                                                                                                                                                                                                                                    Échelle élévation :
+                                                                                                                                                                                                                                                                                                              coupes :
+                                                                                                                                                                                                                                                                                                                          1 : 38.9
+                                                                                                                                                                                                                                                                                                                           1 : 3.9
+                                                                                                                                                                                                                                                 Etude réalisée pour :
+                                                                                                                                                           www.forstersystems.com | france@forstersystems.com | 01.64.13.85.30
+              Pos. Int 004b, Quantité: 1
+              Commande: CL01 unico
+              Série: forster unico/unico XS Standard Aluminium Joint
+              Vue extérieure
+
+                                                                                                                                                                                                                                                                                                             A-A
+
+                                                                                                                           A
+                                                                     531751
+                                                        3                                                           4
+
+
+
+
+                                                                                                                                                                                      338
+                                                                                  531752
+
+
+
+
+                                                                                                                                                  531751
+
+
+
+
+                                                                                                                                                                                                                                                                                                                           50
+                                                                                                                                                                                                                                                                                                                                                                     531751
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                              70
+                                                                                                     533752
+
+
+
+
+                                                                                                                                                                                      5
+                                               531752
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                  8
+                                                                                                533753                                                                                                                                                                                                                                    901335
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                           24 mm
+                                                                                                                                                                                                                                                                                                                                     905386                        985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                           338
+                                                                                                                                                                                                                                                                                                                                                      70
+                                                        1                                                           2
+
+
+
+
+                                                                                                                                                                                                                                                                                                                           268
+
+                                                                                                                                                                                                                                                                                                                                  252
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                              228
+                                                                                                                                                  533753
+
+
+
+
+                                                                                                                                                                                                 2500
+                    531751
+                                                                                                                                                                                                                                                                                                                                                      70
+
+
+
+
+                                                                                                                                                                 PLD:2100
+
+
+                                                                                                                                                                                      2157
+                                                                                       533752
+
+
+
+
+                                                                                                                                             533751
+                                                                                                                                                                                                                                                                                                                                     905386                        985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                           24 mm
+                                                                                                                  R
+                                                                                                                  HP:1050mm
+                                                                                                                                                                                                                                                                                                                                          901335
+
+
+
+
+                                                                                  533753
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                  8
+              B                                                                                                                                             B
+
+
+
+
+                                                                                                                                                                                                                                                                                                                           40
+                                                                                                                                                                                                                                                                                                                                                                     533752
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                              85
+                                                                                                                                                                                                                                                                                                                           5
+
+                                                                                                                                                                                                                                                                                                                                  5
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                     150
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                 2500
+                                                                                                                                                                                                                                                                                                                                                                              5
+                                                                                                                                                                                                                                                                                                                                          533753
+
+
+
+
+                                                                                                                                                                                                                                                                                                                           65
+                                                                                                                  533753
+                                           531751                                                            984800
+                                                                                                     A
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                              60
+                                                                                                PL(90°):900
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                  8
+                                                                                                                                                                                                                                                                                                                                          901335
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                           24 mm
+                                                                                  5                                                                                                                                                                                                                                                  905386                        985302
+                                           1053              8
+                                                                                                           1067                5
+
+                                                                                                                                                                                                                                                                                                                                                      70
+                                                                            2126            3
+
+
+
+
+                                                                                                                                                                                                                                                                                                                    2125
+
+                                                                                                                                                                                                                                                                                                                           1995
+
+                                                                                                                                                                                                                                                                                                                                  1979
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                              1955
+              B-B
+                                                                                                                                                                                                                           962,5
+
+
+
+
+                                                                                                                                                                                                                                                                                                             2117
+                                                                                                                                                                                                                           1002,5                                                                                                                     70
+
+                             50                                                983,8                                               40            5                      65                                                 872,5                                            65             5            40
+
+                                           8                                   967,8                                       8                     5                                           8                             856,5                                   8                       5                                         905386                        985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                           24 mm
+                                                                                                                                                                                                                                                                                                                                          901335
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                  8
+                                                            905386
+
+
+
+
+                                                                                                 905386
+
+
+
+
+                                                                                                                                                                                                             905386
+
+
+
+
+                                                                                                                                                                                                                                         905386
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                              60
+                                               901335
+
+
+
+
+                                                                                                                  901335
+
+
+
+
+                                                                                                                                                                            533753
+
+
+
+
+                                                                                                                                                                                                 901335
+
+
+
+
+                                                                                                                                                                                                                                                          901335
+
+
+
+
+                                                                                                                                                                                                                                                                            533753
+                                                                                                                                                                                                                                                                                                                                          533753
+
+
+
+
+                                                                                                                                                                                                                                                                                                                           65
+                                                                                                                                                                                                                                                                                                                                                                     984800
+                                                                       70
+
+
+
+
+                                                                                           70
+
+
+
+
+                                                                                                                                                                                                                      70
+
+
+
+
+                                                                                                                                                                                                                                    70
+
+
+
+
+                                                                                                                                                                                                                                                                                                              12
+                                                        24 mm                                             24 mm                                                                                           24 mm                                   24 mm
+                                                            985302
+
+
+
+
+                                                                                                 985302
+
+
+
+
+                                                                                                                                                                                                             985302
+
+
+
+
+                                                                                                                                                                                                                                         985302
+                                  531751
+
+
+
+
+                                                                                                                                    533752
+
+
+
+
+                                                                                                                                                                                                                                                                                               533751
+                                  70                                           943,8                                               85                              5                  60                                   832,5                                       60            5         65
+                                                                                                                                                           150                                                                                                                       130
+
+                                                                      1053,8                                                                                                                                                   1072,5
+
+
+
+                                                                                                                                                                             2126,3
+
+               1x   FFR018FND Serrure 3pts UNICO Pêne 1/2 Tour Tétière Filante
+               1x   FFR019FND Kit n°1, 2 béquille + carré de 8 + rosaces
+               3x   907.662F.ND paumelle a souder
+              1x Sans vitrage
+                 24mm 0,24 m² 968 x 252mm
+              1x Sans vitrage
+                 24mm 2,00 m² 968 x 2066mm
+              1x Sans vitrage
+                 24mm 0,25 m² 977 x 252mm
+              1x Sans vitrage
+                 24mm 1,70 m² 857 x 1979mm
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                CL01 unico
+                                                                                                                                                                                                                                                                                                                                                   Position : Ext 001                                   Quantité : 1   Date : 10/12/2026
+
+ELEVATION VUE EXTÉRIEURE                                                                                                                                                                                                                                                                                                                           Chargé d'études : Forster France
+                                                                                                                                                                                                                                                                                                                                                                                                                       Échelle élévation :
+                                                                                                                                                                                                                                                                                                                                                                                                                                 coupes :
+                                                                                                                                                                                                                                                                                                                                                                                                                                             1 : 38.9
+                                                                                                                                                                                                                                                                                                                                                                                                                                              1 : 3.9
+                                                                                                                                                                                                                                                                                                                                                   Etude réalisée pour :
+                                                                                                                                                                                                             www.forstersystems.com | france@forstersystems.com | 01.64.13.85.30
+              Pos. Int 004b - Copie, Quantité: 1
+              Commande: CL01 unico
+              Série: forster unico/unico XS Standard Aluminium Joint
+              Vue extérieure
+
+                                                                                                                                                                                                                                                                                                         A-A
+
+                                                                                                            A
+                                                            531751
+                                               3
+
+
+
+
+                                                                                                                                                                                                                                                                                                                       50
+                                                                                                          4
+
+
+
+
+                                                                                                                                       531751
+                                                                            531752
+
+
+
+
+                                                                                                                                                                                438
+                                                                                                                                                                                                                                                                                                                                                                 531751
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                          70
+                                                                                                                                                                                                                                                                                                                              8
+                                                                                               533752
+
+
+
+
+                                                                                                                                                                                5
+                                           531752                                                                                                                                                                                                                                                                                     901335
+
+                                                                                          533753
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                       24 mm
+                                                                                                                                                                                                                                                                                                                                 905386                        985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                       438
+                                                                                                                                                                                                                                                                                                                                                  70
+
+
+                                               1                                                          2
+
+
+
+
+                                                                                                                                                                                                                                                                                                                       368
+
+                                                                                                                                                                                                                                                                                                                              352
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                          328
+                                                                                                                                                                                                                                                                                                                                                  70
+
+
+
+
+                                                                                                                                                                                         2600
+                    531751
+
+
+
+
+                                                                                                                                       533753
+
+
+
+
+                                                                                                                                                        PLD:2100
+                                                                                                                                                                                                                                                                                                                                 905386                        985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                       24 mm
+                                                                                                                                                                                2157
+                                                                                 533752
+
+
+
+
+                                                                                                                                  533751
+                                                                                                         R
+                                                                                                         HP:1050mm
+                                                                                                                                                                                                                                                                                                                                      901335
+
+
+
+
+                                                                                                                                                                                                                                                                                                                              8
+                                                                            533753
+              B                                                                                                                                     B
+
+
+
+
+                                                                                                                                                                                                                                                                                                                       40
+                                                                                                                                                                                                                                                                                                                                                                 533752
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                          85
+                                                                                                                                                                                                                                                                                                                       5
+
+                                                                                                                                                                                                                                                                                                                              5
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                 150
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                             2600
+                                                                                                                                                                                                                                                                                                                                                                          5
+                                                                                                                                                                                                                                                                                                                                      533753
+
+
+
+
+                                                                                                                                                                                                                                                                                                                       65
+                                                                                                         533753
+                                           531751                                                   984800
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                          60
+                                                                                                A
+                                                                                           PL(90°):900
+
+
+
+
+                                                                                                                                                                                                                                                                                                                              8
+                                                                                                                                                                                                                                                                                                                                      901335
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                       24 mm
+                                                                                                                                                                                                                                                                                                                                 905386                        985302
+
+                                                                            5
+                                           9538                                                 10675                                                                                                                                                                                                                                             70
+
+
+
+                                                                      20263
+
+
+
+
+                                                                                                                                                                                                                                                                                                                2125
+
+                                                                                                                                                                                                                                                                                                                       1995
+
+                                                                                                                                                                                                                                                                                                                              1979
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                          1955
+              B-B
+
+
+
+
+                                                                                                                                                                                                                                                                                                         2117
+                                                                                                                                                                                                                       962,5                                                                                                                      70
+
+                                                                                                                                                                                                                       1002,5
+
+                             50                                              883,8                                           40                 5                      65                                              872,5                                            65             5            40                           905386                        985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                       24 mm
+                                           8                                 867,8                                       8                      5                                         8                            856,5                                   8                       5
+                                                                                                                                                                                                                                                                                                                                      901335
+
+
+
+
+                                                                                                                                                                                                                                                                                                                              8
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                          60
+                                                           905386
+
+
+
+
+                                                                                               905386
+
+
+
+
+                                                                                                                                                                                                         905386
+
+
+
+
+                                                                                                                                                                                                                                     905386
+                                               901335
+
+
+
+
+                                                                                                                901335
+
+
+
+
+                                                                                                                                                                       533753
+
+
+
+
+                                                                                                                                                                                              901335
+
+
+
+
+                                                                                                                                                                                                                                                      901335
+
+
+
+
+                                                                                                                                                                                                                                                                        533753
+                                                                                                                                                                                                                                                                                                                                      533753
+
+
+
+
+                                                                                                                                                                                                                                                                                                                       65
+                                                                                                                                                                                                                                                                                                                                                                 984800
+
+
+
+
+                                                                                                                                                                                                                                                                                                          12
+                                                                    70
+
+
+
+
+                                                                                          70
+
+
+
+
+                                                                                                                                                                                                                  70
+
+
+
+
+                                                                                                                                                                                                                                70
+                                                        24 mm                                           24 mm                                                                                          24 mm                                  24 mm
+                                                           985302
+
+
+
+
+                                                                                               985302
+
+
+
+
+                                                                                                                                                                                                         985302
+
+
+
+
+                                                                                                                                                                                                                                     985302
+                                  531751
+
+
+
+
+                                                                                                                              533752
+
+
+
+
+                                                                                                                                                                                                                                                                                           533751
+                                  70                                         843,8                                           85                                    5                60                                 832,5                                       60            5         65
+                                                                                                                                                    150                                                                                                                          130
+
+                                                                    953,8                                                                                                                                                  1072,5
+
+
+
+                                                                                                                                                                        2026,3
+
+               1x   FFR018FND Serrure 3pts UNICO Pêne 1/2 Tour Tétière Filante
+               1x   FFR019FND Kit n°1, 2 béquille + carré de 8 + rosaces
+               3x   907.662F.ND paumelle a souder
+              1x Sans vitrage
+                 24mm 0,31 m² 868 x 352mm
+              1x Sans vitrage
+                 24mm 1,79 m² 868 x 2066mm
+              1x Sans vitrage
+                 24mm 0,34 m² 977 x 352mm
+              1x Sans vitrage
+                 24mm 1,70 m² 857 x 1979mm
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                            CL01 unico
+                                                                                                                                                                                                                                                                                                                                               Position : Ext 001                                   Quantité : 1   Date : 10/12/2026
+
+ELEVATION VUE EXTÉRIEURE                                                                                                                                                                                                                                                                                                                       Chargé d'études : Forster France
+                                                                                                                                                                                                                                                                                                                                                                                                                   Échelle élévation :
+                                                                                                                                                                                                                                                                                                                                                                                                                             coupes :
+                                                                                                                                                                                                                                                                                                                                                                                                                                         1 : 38.9
+                                                                                                                                                                                                                                                                                                                                                                                                                                          1 : 3.9
+                                                                                                                                                                                                                                                                                                                                               Etude réalisée pour :
+                                                                                                                                                                                                         www.forstersystems.com | france@forstersystems.com | 01.64.13.85.30
+       Pos. Ext 011, Quantité: 1
+       Commande: CL01 unico
+       Série: forster unico/unico XS Standard Aluminium Joint
+       Vue extérieure
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   A-A
+
+                                                                                                                      A
+                       531751                                                               533751                                                                     531751
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       40
+                                                                      533752                                                    533752
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                533751
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 65
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        5
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       5
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              130
+                             1                                                                 2                                                                         3
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 5
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              533752
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       85
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 40
+                                                                                                                                                            533752
+
+
+
+
+                                                                                                                                                                                                        PLD:2100
+                                                                                                                                                                                                                   2182
+             531751
+
+
+
+
+                                                                                                                                                                                       531751
+                                             533753
+
+
+
+
+                                                                                                                                                       533753
+                                                                                                             533752
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        8
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                901335
+
+                                                                             L HP:1050mm
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    24 mm
+                                        533752
+
+
+
+
+                                                                                                                      533753
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           905386                           985302
+
+       B                                                                                                                                                                                            B
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    2182
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               70
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          2125
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 1995
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        1979
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       1955
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   2117
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               70
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           905386                           985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    24 mm
+                                                                      533752                                                    533752                                                                                                                                                                                                                                                                                                                                                                                                          901335
+                       531751                                                               984800                                                                     531751
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        8
+                                                                                                                      A
+                                                                     1200                                                            835
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 40
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              533752
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       85
+                                                               PL(90°):10824
+                                                                              PL(90°):1820
+                      4825                                                                  2035                                                                       4825
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                984800
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    12
+                                                                                            3000
+       B-B
+                                                                                                                                                                                                                                                                               1945
+
+                                                                                                                                                                                                                                                                                                                                       820
+
+                      50                                             412,5                                                     65                  5          40                                                   1055                                      40            5              65                                           690                                       40        5             65                                          412,5                                                    50
+
+                                    8                                396,5                                   8                           5                                8                                        1039                                  8                                               8                             674                                   8                       5                 8                             396,5                                      8
+                                                      905386
+
+
+
+
+                                                                                   905386
+
+
+
+
+                                                                                                                                                                                           905386
+
+
+
+
+                                                                                                                                                                                                                               905386
+
+
+
+
+                                                                                                                                                                                                                                                                                                                         905386
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                   905386
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                       905386
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                      905386
+                                         901335
+
+
+
+
+                                                                                                    901335
+
+
+
+
+                                                                                                                                533753
+
+
+
+
+                                                                                                                                                                              901335
+
+
+
+
+                                                                                                                                                                                                                                                901335
+
+
+
+
+                                                                                                                                                                                                                                                                                           533753
+
+
+
+
+                                                                                                                                                                                                                                                                                                             901335
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                    901335
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                         533753
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                           901335
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       901335
+                                                                70
+
+
+
+
+                                                                              70
+
+
+
+
+                                                                                                                                                                                                          70
+
+
+
+
+                                                                                                                                                                                                                          70
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                  70
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                             70
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                70
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                               70
+                                                  24 mm                                     24 mm                                                                                      24 mm                                            24 mm                                                                         24 mm                                 24 mm                                                                   24 mm                                      24 mm
+                                                      985302
+
+
+
+
+                                                                                   985302
+
+
+
+
+                                                                                                                                                                                           985302
+
+
+
+
+                                                                                                                                                                                                                               985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                         985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                   985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                       985302
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                      985302
+                           531751
+
+
+
+
+                                                                                                                                                              533752
+
+
+
+
+                                                                                                                                                                                                                                                                  533752
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                  533752
+
+
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     531751
+                           70                                        372,5                                            60                 5                   85                                                    1015                                      85                       5             60                                 650                                       85                  5            60                                 372,5                                          70
+
+                                                                                                                                             150                                                                                                                               150                                                                                                             150
+
+                                                                                                                                                                                                                   1185
+
+                                                                                                                                                                                                        1200                                                                                                                                 835                                                                                                             482,5
+
+
+
+
+                                                                                                                                                                                                                                                                               3000
+
+        2x   987.071F.ND attache
+        1x   FFR018FND Serrure 3pts UNICO Pêne 1/2 Tour Tétière Filante
+        1x   FFR019FND Kit n°1, 2 béquille + carré de 8 + rosaces
+        6x   907.662F.ND paumelle a souder
+        3x   987.072F.ND attache de guidage
+        1x   987.454F.ND serrure a verrouillage
+        1x   987.051F.ND douille de fermeture au sol réglable
+        1x   987.004F.ND tringle vers le haut
+        1x   987.011F.ND plaque de guidage 10 mm bas
+        1x   987.005F.ND tringle vers le bas
+        1x   987.010F.ND plaque de guidage 10 mm haute
+        1x   987.006F.ND gâche
+       2x Sans vitrage
+          24mm 0,82 m² 397 x 2066mm
+       1x Sans vitrage
+          24mm 2,06 m² 1039 x 1979mm
+       1x Sans vitrage
+          24mm 1,33 m² 674 x 1979mm
+
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    CL01 unico
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Position : Ext 001                                                                   Quantité : 1                                      Date : 10/12/2026
+
+ELEVATION VUE EXTÉRIEURE                                                                                                                                                                                                                                                                                                                                                                                                                                            Chargé d'études : Forster France
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Échelle élévation :
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     coupes :
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 1 : 38.9
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  1 : 3.9
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Etude réalisée pour :
+                                                                                                                                                                                                                                                                                                    www.forstersystems.com | france@forstersystems.com | 01.64.13.85.30
+

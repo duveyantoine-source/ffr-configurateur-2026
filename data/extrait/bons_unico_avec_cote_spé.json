@@ -1,0 +1,2997 @@
+[
+ {
+  "nom": "Ext 001",
+  "quantite": 1,
+  "serie": "forster unico/unico XS Standard Aluminium Joint",
+  "largeur": 993.0,
+  "hauteur": 2082.0,
+  "poids_kg": 54.71,
+  "materiau": "Acier Zinc-Magnésium",
+  "champs": [
+   {
+    "id": "0",
+    "type": "dormant",
+    "libelle": "Dormant",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": null,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "533.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2082.0,
+      "coupe": [
+       90,
+       135
+      ],
+      "orientation": "D",
+      "n": 1
+     },
+     {
+      "cat": "profile",
+      "ref": "533.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2082.0,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "G",
+      "n": 2
+     },
+     {
+      "cat": "profile",
+      "ref": "984.800F.ND",
+      "desc": "seuil",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 882.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": 3
+     },
+     {
+      "cat": "profile",
+      "ref": "533.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 992.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 4
+     },
+     {
+      "cat": "joint",
+      "ref": "985.304F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 5.31,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "1",
+    "type": "porte",
+    "libelle": "Porte 1 vtl extérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini",
+    "nb_champs": 1,
+    "vantaux": [
+     {
+      "id": "1.1",
+      "poids_kg": 61.9,
+      "largeur": 903.0,
+      "hauteur": 2025.0
+     }
+    ],
+    "poids_kg": null,
+    "din": "G",
+    "sens": "ext",
+    "hauteur_poignee": 1050.0,
+    "jeu_sol": 12.0,
+    "raccord_sol": "10018",
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2025.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 5
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2025.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 6
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 902.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 7
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 902.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 8
+     },
+     {
+      "cat": "profile",
+      "ref": "985.321F.ND",
+      "desc": "recouvrement",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 882.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": null,
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1855.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1855.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 772.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 772.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 757.0,
+      "hauteur": 1879.0,
+      "surface": 1.42,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "907.662F.ND",
+      "desc": "paumelle à souder",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR018FND",
+      "desc": "Serrure 3pts UNICO Pêne 1/2 Tour Tétière Filante 10/12/2026 / 07:43 CL01 unico",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR019FND",
+      "desc": "Kit n°1, 2 béquille + carré de 8 + rosaces",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 5.33,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "975.301F.ND",
+      "desc": "Anschlagdichtung Tür, EPDM, schwarz,",
+      "metres": 11.13,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 5.33,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.304F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 6.03,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 5.41,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 1.05,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 22,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm 10/12/2026 / 07:43 CL01 unico",
+      "qte": 4,
+      "mult": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nom": "Ext 001 - Copie",
+  "quantite": 1,
+  "serie": "forster unico/unico XS Standard Aluminium Joint",
+  "largeur": 1193.0,
+  "hauteur": 2282.0,
+  "poids_kg": 62.04,
+  "materiau": "Acier Zinc-Magnésium",
+  "champs": [
+   {
+    "id": "0",
+    "type": "dormant",
+    "libelle": "Dormant",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": null,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "533.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2282.0,
+      "coupe": [
+       90,
+       135
+      ],
+      "orientation": "D",
+      "n": 1
+     },
+     {
+      "cat": "profile",
+      "ref": "533.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2282.0,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "G",
+      "n": 2
+     },
+     {
+      "cat": "profile",
+      "ref": "984.800F.ND",
+      "desc": "seuil",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1082.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": 3
+     },
+     {
+      "cat": "profile",
+      "ref": "533.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1192.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 4
+     },
+     {
+      "cat": "joint",
+      "ref": "985.304F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 5.93,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "1",
+    "type": "porte",
+    "libelle": "Porte 1 vtl extérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini",
+    "nb_champs": 1,
+    "vantaux": [
+     {
+      "id": "1.1",
+      "poids_kg": 77.7,
+      "largeur": 1103.0,
+      "hauteur": 2225.0
+     }
+    ],
+    "poids_kg": null,
+    "din": "G",
+    "sens": "ext",
+    "hauteur_poignee": 1050.0,
+    "jeu_sol": 12.0,
+    "raccord_sol": "10018",
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2225.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 5
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2225.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 6
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1102.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 7
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1102.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 8
+     },
+     {
+      "cat": "profile",
+      "ref": "985.321F.ND",
+      "desc": "recouvrement",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1082.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": null,
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2055.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2055.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 972.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 972.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 957.0,
+      "hauteur": 2079.0,
+      "surface": 1.99,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "907.662F.ND",
+      "desc": "paumelle à souder",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR018FND",
+      "desc": "Serrure 3pts UNICO Pêne 1/2 Tour Tétière Filante 10/12/2026 / 07:43 CL01 unico",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR019FND",
+      "desc": "Kit n°1, 2 béquille + carré de 8 + rosaces",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 6.15,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "975.301F.ND",
+      "desc": "Anschlagdichtung Tür, EPDM, schwarz,",
+      "metres": 12.57,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 6.15,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.304F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 6.85,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 6.24,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 1.26,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 24,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm 10/12/2026 / 07:43 CL01 unico",
+      "qte": 4,
+      "mult": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nom": "Int 004b",
+  "quantite": 1,
+  "serie": "forster unico/unico XS Standard Aluminium Joint",
+  "largeur": 2126.0,
+  "hauteur": 2500.0,
+  "poids_kg": 96.63,
+  "materiau": "Acier Zinc-Magnésium",
+  "champs": [
+   {
+    "id": "0",
+    "type": "dormant",
+    "libelle": "Dormant",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": null,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "533.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2182.0,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "D",
+      "n": 1
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 318.0,
+      "coupe": [
+       90,
+       135
+      ],
+      "orientation": "D",
+      "n": 2
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2500.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 3
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1033.8,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "B",
+      "n": 4
+     },
+     {
+      "cat": "profile",
+      "ref": "984.800F.ND",
+      "desc": "seuil",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 982.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": 5
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2126.3,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 6
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2202.0,
+      "coupe": [
+       90,
+       45
+      ],
+      "orientation": "Ha",
+      "n": 7
+     },
+     {
+      "cat": "profile",
+      "ref": "531.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 268.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "Ha",
+      "n": 8
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1132.5,
+      "coupe": [
+       45,
+       45
+      ],
+      "orientation": "La",
+      "n": 9,
+      "max_dim": 1132.5,
+      "apres_delardage": 1113.0
+     },
+     {
+      "cat": "profile",
+      "ref": "531.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 983.8,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "La",
+      "n": 10
+     },
+     {
+      "cat": "joint",
+      "ref": "985.304F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 5.68,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 9,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "1",
+    "type": "fixe",
+    "libelle": "Volume fixeVitré de l'intérieur",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": 41.3,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2042.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2042.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 983.8,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 983.8,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 968.0,
+      "hauteur": 2066.0,
+      "surface": 2.0,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 6.15,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 6.15,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 6.23,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 1.27,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 24,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm",
+      "qte": 2,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "type": "porte",
+    "libelle": "Porte 1 vantail intérieur - Sens d'ouverture DIN R - Hauteur poignée: 1 050 mm du sol fini",
+    "nb_champs": 1,
+    "vantaux": [
+     {
+      "id": "2.1",
+      "poids_kg": 69.8,
+      "largeur": 1003.0,
+      "hauteur": 2125.0
+     }
+    ],
+    "poids_kg": null,
+    "din": "D",
+    "sens": "int",
+    "hauteur_poignee": 1050.0,
+    "jeu_sol": 12.0,
+    "raccord_sol": "10017+963302",
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2125.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 11
+     },
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2125.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 12
+     },
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1002.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 13
+     },
+     {
+      "cat": "profile",
+      "ref": "963.302F.80",
+      "desc": "renvois d'eau, Aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 952.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1002.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 14
+     },
+     {
+      "cat": "profile",
+      "ref": "985.321F.ND",
+      "desc": "recouvrement",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 982.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": null,
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1955.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1955.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 872.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 872.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 857.0,
+      "hauteur": 1979.0,
+      "surface": 1.7,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 2
+     },
+     {
+      "cat": "ferrure",
+      "ref": "907.662F.ND",
+      "desc": "paumelle à souder",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR018FND",
+      "desc": "Serrure 3pts UNICO Pêne 1/2 Tour Tétière Filante",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR019FND",
+      "desc": "Kit n°1, 2 béquille + carré de 8 + rosaces",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 5.74,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "975.301F.ND",
+      "desc": "Anschlagdichtung Tür, EPDM, schwarz,",
+      "metres": 11.85,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 5.74,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.304F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 6.44,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 5.82,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 1.16,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 24,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm",
+      "qte": 4,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "type": "fixe",
+    "libelle": "Volume fixeVitré de l'intérieur",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": 5.4,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 228.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 228.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 983.8,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 983.8,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 968.0,
+      "hauteur": 252.0,
+      "surface": 0.24,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 3
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 2.41,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 2.41,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 2.5,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 1.27,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 14,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm 10/12/2026 / 07:43 CL01 unico",
+      "qte": 2,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "4",
+    "type": "fixe",
+    "libelle": "Volume fixeVitré de l'intérieur",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": 5.5,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 228.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 228.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 992.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 992.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 977.0,
+      "hauteur": 252.0,
+      "surface": 0.25,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 4
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 2.43,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 2.43,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 2.51,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 1.28,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 14,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm 10/12/2026 / 07:43 CL01 unico",
+      "qte": 2,
+      "mult": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nom": "Int 004b - Copie",
+  "quantite": 1,
+  "serie": "forster unico/unico XS Standard Aluminium Joint",
+  "largeur": 2026.0,
+  "hauteur": 2600.0,
+  "poids_kg": 96.62,
+  "materiau": "Acier Zinc-Magnésium",
+  "champs": [
+   {
+    "id": "0",
+    "type": "dormant",
+    "libelle": "Dormant",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": null,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "533.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2182.0,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "D",
+      "n": 1
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 418.0,
+      "coupe": [
+       90,
+       135
+      ],
+      "orientation": "D",
+      "n": 2
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2600.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 3
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 933.8,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "B",
+      "n": 4
+     },
+     {
+      "cat": "profile",
+      "ref": "984.800F.ND",
+      "desc": "seuil",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 982.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": 5
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2026.3,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 6
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2202.0,
+      "coupe": [
+       90,
+       45
+      ],
+      "orientation": "Ha",
+      "n": 7
+     },
+     {
+      "cat": "profile",
+      "ref": "531.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 368.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "Ha",
+      "n": 8
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1132.5,
+      "coupe": [
+       45,
+       45
+      ],
+      "orientation": "La",
+      "n": 9,
+      "max_dim": 1132.5,
+      "apres_delardage": 1113.0
+     },
+     {
+      "cat": "profile",
+      "ref": "531.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 883.8,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "La",
+      "n": 10
+     },
+     {
+      "cat": "joint",
+      "ref": "985.304F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 5.68,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 9,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "1",
+    "type": "fixe",
+    "libelle": "Volume fixeVitré de l'intérieur",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": 37.1,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2042.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2042.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 883.8,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 883.8,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 868.0,
+      "hauteur": 2066.0,
+      "surface": 1.79,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 5.94,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 5.94,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 6.03,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 1.17,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 24,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm",
+      "qte": 2,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "type": "porte",
+    "libelle": "Porte 1 vantail intérieur - Sens d'ouverture DIN R - Hauteur poignée: 1 050 mm du sol fini",
+    "nb_champs": 1,
+    "vantaux": [
+     {
+      "id": "2.1",
+      "poids_kg": 69.8,
+      "largeur": 1003.0,
+      "hauteur": 2125.0
+     }
+    ],
+    "poids_kg": null,
+    "din": "D",
+    "sens": "int",
+    "hauteur_poignee": 1050.0,
+    "jeu_sol": 12.0,
+    "raccord_sol": "10017+963302",
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2125.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 11
+     },
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2125.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 12
+     },
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1002.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 13
+     },
+     {
+      "cat": "profile",
+      "ref": "963.302F.80",
+      "desc": "renvois d'eau, Aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 952.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1002.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 14
+     },
+     {
+      "cat": "profile",
+      "ref": "985.321F.ND",
+      "desc": "recouvrement",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 982.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": null,
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1955.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1955.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 872.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 872.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 857.0,
+      "hauteur": 1979.0,
+      "surface": 1.7,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 2
+     },
+     {
+      "cat": "ferrure",
+      "ref": "907.662F.ND",
+      "desc": "paumelle à souder",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR018FND",
+      "desc": "Serrure 3pts UNICO Pêne 1/2 Tour Tétière Filante",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR019FND",
+      "desc": "Kit n°1, 2 béquille + carré de 8 + rosaces",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 5.74,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "975.301F.ND",
+      "desc": "Anschlagdichtung Tür, EPDM, schwarz,",
+      "metres": 11.85,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 5.74,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.304F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 6.44,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 5.82,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 1.16,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 24,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm",
+      "qte": 4,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "type": "fixe",
+    "libelle": "Volume fixeVitré de l'intérieur",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": 6.7,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 328.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 328.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 883.8,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 883.8,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 868.0,
+      "hauteur": 352.0,
+      "surface": 0.31,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 3
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 2.41,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 2.41,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 2.5,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 1.17,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 14,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm 10/12/2026 / 07:43 CL01 unico",
+      "qte": 2,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "4",
+    "type": "fixe",
+    "libelle": "Volume fixeVitré de l'intérieur",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": 7.5,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 328.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 328.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 992.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 992.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 977.0,
+      "hauteur": 352.0,
+      "surface": 0.34,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 4
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 2.64,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 2.64,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 2.72,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 1.28,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 14,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm 10/12/2026 / 07:43 CL01 unico",
+      "qte": 2,
+      "mult": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nom": "Ext 011",
+  "quantite": 1,
+  "serie": "forster unico/unico XS Standard Aluminium Joint",
+  "largeur": 3000.0,
+  "hauteur": 2182.0,
+  "poids_kg": 131.2,
+  "materiau": "Acier Zinc-Magnésium",
+  "champs": [
+   {
+    "id": "0",
+    "type": "dormant",
+    "libelle": "Dormant",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": null,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2182.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 1
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2182.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 2
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 462.5,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "B",
+      "n": 3
+     },
+     {
+      "cat": "profile",
+      "ref": "984.800F.ND",
+      "desc": "seuil",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1965.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": 4
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 462.5,
+      "coupe": [
+       90,
+       135
+      ],
+      "orientation": "B",
+      "n": 5
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 462.5,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "H",
+      "n": 6
+     },
+     {
+      "cat": "profile",
+      "ref": "533.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2075.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 7
+     },
+     {
+      "cat": "profile",
+      "ref": "531.751F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 462.5,
+      "coupe": [
+       90,
+       135
+      ],
+      "orientation": "H",
+      "n": 8
+     },
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2202.0,
+      "coupe": [
+       45,
+       90
+      ],
+      "orientation": "Ha",
+      "n": 9,
+      "max_dim": 2202.0,
+      "apres_delardage": 2182.0
+     },
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2202.0,
+      "coupe": [
+       90,
+       45
+      ],
+      "orientation": "Ha",
+      "n": 10,
+      "max_dim": 2202.0,
+      "apres_delardage": 2182.0
+     },
+     {
+      "cat": "joint",
+      "ref": "985.304F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 6.67,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 4,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "1,3",
+    "type": "fixe",
+    "libelle": "Volume fixeVitré de l'intérieur (Données par champ, 2 Totalité des champs)",
+    "nb_champs": 2,
+    "vantaux": [],
+    "poids_kg": 17.5,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 2,
+      "longueur": 2042.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 2,
+      "longueur": 2042.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 2,
+      "longueur": 412.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 2,
+      "longueur": 412.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 2,
+      "largeur": 397.0,
+      "hauteur": 2066.0,
+      "surface": 0.82,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 4.97,
+      "mult": 2
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 4.97,
+      "mult": 2
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 5.06,
+      "mult": 2
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 0.68,
+      "mult": 2
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 22,
+      "mult": 2
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm",
+      "qte": 2,
+      "mult": 2
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "type": "porte",
+    "libelle": "Porte à 2 vantaux extérieurs : - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini",
+    "nb_champs": 1,
+    "vantaux": [
+     {
+      "id": "2.1",
+      "poids_kg": 61.4,
+      "largeur": 820.0,
+      "hauteur": 2125.0
+     },
+     {
+      "id": "2.2",
+      "poids_kg": 77.5,
+      "largeur": 1185.0,
+      "hauteur": 2125.0
+     }
+    ],
+    "poids_kg": null,
+    "din": "G",
+    "sens": "ext",
+    "hauteur_poignee": 1050.0,
+    "jeu_sol": 12.0,
+    "raccord_sol": "10018",
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2125.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 11
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2125.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 12
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1185.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 13
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1185.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 14
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2125.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 15
+     },
+     {
+      "cat": "profile",
+      "ref": "533.753F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2125.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 16
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 820.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 17
+     },
+     {
+      "cat": "profile",
+      "ref": "533.752F.51",
+      "desc": "Forster UNICO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 820.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 18
+     },
+     {
+      "cat": "profile",
+      "ref": "985.321F.ND",
+      "desc": "recouvrement",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1965.1,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": null,
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 2,
+      "mult": 1,
+      "longueur": 1955.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 2,
+      "mult": 1,
+      "longueur": 1955.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 690.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 690.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1055.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1055.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 1039.0,
+      "hauteur": 1979.0,
+      "surface": 2.06,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 2
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 674.0,
+      "hauteur": 1979.0,
+      "surface": 1.33,
+      "desc": "Sans vitrage, 24 mm",
+      "numero": 3
+     },
+     {
+      "cat": "ferrure",
+      "ref": "907.662F.ND",
+      "desc": "paumelle à souder",
+      "qte": 6,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "987.004F.ND",
+      "desc": "tringle vers le haut",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "987.005F.ND",
+      "desc": "tringle vers le bas",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "987.006F.ND",
+      "desc": "gâche",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "987.010F.ND",
+      "desc": "plaque de guidage 10 mm haute",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "987.011F.ND",
+      "desc": "plaque de guidage 10 mm bas",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "987.051F.ND",
+      "desc": "douille de fermeture au sol réglable",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "987.071F.ND",
+      "desc": "attache",
+      "qte": 2,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "987.072F.ND",
+      "desc": "attache de guidage",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "987.454F.ND",
+      "desc": "serrure à verrouillage",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR018FND",
+      "desc": "Serrure 3pts UNICO Pêne 1/2 Tour Tétière Filante",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR019FND",
+      "desc": "Kit n°1, 2 béquille + carré de 8 + rosaces",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.386F.ND",
+      "desc": "joint de vitrage intérieur 7 A 8mm",
+      "metres": 11.48,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "975.301F.ND",
+      "desc": "Anschlagdichtung Tür, EPDM, schwarz,",
+      "metres": 19.33,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.302F.ND",
+      "desc": "joint de vitrage extérieur",
+      "metres": 11.48,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.304F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 12.89,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "985.305F.ND",
+      "desc": "recouvrement de feuillure epdm",
+      "metres": 11.65,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "988.001F.ND",
+      "desc": "ruban d'étanchéité de feuillure",
+      "metres": 2.31,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 5,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 48,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "985.632F.ND",
+      "desc": "pièces d'étanchéité pour porte droite",
+      "qte": 2,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "986.701F.ND",
+      "desc": "pont feuillure pour verre, fin 25x100x3mm",
+      "qte": 8,
+      "mult": 1
+     }
+    ]
+   }
+  ]
+ }
+]

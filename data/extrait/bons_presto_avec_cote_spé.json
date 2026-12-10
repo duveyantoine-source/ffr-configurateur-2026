@@ -1,0 +1,1715 @@
+[
+ {
+  "nom": "Ext 001",
+  "quantite": 1,
+  "serie": "forster presto/presto XS 50 Standard Aluminium",
+  "largeur": 973.0,
+  "hauteur": 2070.0,
+  "poids_kg": 37.59,
+  "materiau": "Acier brut",
+  "champs": [
+   {
+    "id": "0",
+    "type": "dormant",
+    "libelle": "Dormant",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": null,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "032.800F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2070.0,
+      "coupe": [
+       90,
+       135
+      ],
+      "orientation": "D",
+      "n": 1
+     },
+     {
+      "cat": "profile",
+      "ref": "032.800F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2070.0,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "G",
+      "n": 2
+     },
+     {
+      "cat": "profile",
+      "ref": "032.800F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 973.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 4
+     },
+     {
+      "cat": "joint",
+      "ref": "905.306F.ND",
+      "desc": "joint EPDM",
+      "metres": 5.27,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "1",
+    "type": "porte",
+    "libelle": "Porte 1 vtl extérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini",
+    "nb_champs": 1,
+    "vantaux": [
+     {
+      "id": "1.1",
+      "poids_kg": 55.1,
+      "largeur": 893.0,
+      "hauteur": 2020.0
+     }
+    ],
+    "poids_kg": null,
+    "din": "G",
+    "sens": "ext",
+    "hauteur_poignee": 1050.0,
+    "jeu_sol": 10.0,
+    "raccord_sol": "Plinthe d'onglet 1060.2",
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2020.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 5
+     },
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2020.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 6
+     },
+     {
+      "cat": "profile",
+      "ref": "032.855F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 893.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 7
+     },
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 893.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 8
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1840.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1840.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 753.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 753.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 737.0,
+      "hauteur": 1864.0,
+      "surface": 1.37,
+      "desc": "Sans vitrage, 9 mm",
+      "numero": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "907.662F.ND",
+      "desc": "paumelle à souder",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR019FND",
+      "desc": "Kit n°1, 2 béquille + carré de 8 + rosaces",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR042FND",
+      "desc": "Serrure 1 point Pdt et 1/2 tour TP de 22mm",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR046FND",
+      "desc": "Gâche",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.306F.ND",
+      "desc": "joint EPDM",
+      "metres": 5.08,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.312F.ND",
+      "desc": "joint pour vitrage à sec adhesif",
+      "metres": 5.26,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.317F.ND",
+      "desc": "joint étanchéité vitrage à sec intérieur",
+      "metres": 5.26,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 22,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "916.320F.ND",
+      "desc": "filler piece for profile left",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "916.322F.ND",
+      "desc": "filler piece for profile right",
+      "qte": 1,
+      "mult": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nom": "Ext 001 - Copie",
+  "quantite": 1,
+  "serie": "forster presto/presto XS 50 Standard Aluminium",
+  "largeur": 1173.0,
+  "hauteur": 2270.0,
+  "poids_kg": 42.53,
+  "materiau": "Acier brut",
+  "champs": [
+   {
+    "id": "0",
+    "type": "dormant",
+    "libelle": "Dormant",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": null,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "032.800F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2270.0,
+      "coupe": [
+       90,
+       135
+      ],
+      "orientation": "D",
+      "n": 1
+     },
+     {
+      "cat": "profile",
+      "ref": "032.800F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2270.0,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "G",
+      "n": 2
+     },
+     {
+      "cat": "profile",
+      "ref": "032.800F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1173.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 4
+     },
+     {
+      "cat": "joint",
+      "ref": "905.306F.ND",
+      "desc": "joint EPDM",
+      "metres": 5.88,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "1",
+    "type": "porte",
+    "libelle": "Porte 1 vtl extérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini",
+    "nb_champs": 1,
+    "vantaux": [
+     {
+      "id": "1.1",
+      "poids_kg": 70.9,
+      "largeur": 1093.0,
+      "hauteur": 2220.0
+     }
+    ],
+    "poids_kg": null,
+    "din": "G",
+    "sens": "ext",
+    "hauteur_poignee": 1050.0,
+    "jeu_sol": 10.0,
+    "raccord_sol": "Plinthe d'onglet 1060.2",
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2220.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 5
+     },
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2220.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 6
+     },
+     {
+      "cat": "profile",
+      "ref": "032.855F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1093.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 7
+     },
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1093.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 8
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2040.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2040.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 953.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 953.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 937.0,
+      "hauteur": 2064.0,
+      "surface": 1.93,
+      "desc": "Sans vitrage, 9 mm",
+      "numero": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "907.662F.ND",
+      "desc": "paumelle à souder",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR019FND",
+      "desc": "Kit n°1, 2 béquille + carré de 8 + rosaces",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR042FND",
+      "desc": "Serrure 1 point Pdt et 1/2 tour TP de 22mm",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR046FND",
+      "desc": "Gâche",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.306F.ND",
+      "desc": "joint EPDM",
+      "metres": 5.7,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.312F.ND",
+      "desc": "joint pour vitrage à sec adhesif",
+      "metres": 6.08,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.317F.ND",
+      "desc": "joint étanchéité vitrage à sec intérieur",
+      "metres": 6.08,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 24,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "916.320F.ND",
+      "desc": "filler piece for profile left",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "916.322F.ND",
+      "desc": "filler piece for profile right",
+      "qte": 1,
+      "mult": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nom": "Ext 004",
+  "quantite": 1,
+  "serie": "forster presto/presto XS 50 Standard Aluminium",
+  "largeur": 2137.0,
+  "hauteur": 2600.0,
+  "poids_kg": 69.67,
+  "materiau": "Acier brut",
+  "champs": [
+   {
+    "id": "0",
+    "type": "dormant",
+    "libelle": "Dormant",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": null,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "032.851F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2600.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 1
+     },
+     {
+      "cat": "profile",
+      "ref": "032.851F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 430.0,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "G",
+      "n": 2
+     },
+     {
+      "cat": "profile",
+      "ref": "032.800F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2170.0,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "G",
+      "n": 3
+     },
+     {
+      "cat": "profile",
+      "ref": "032.851F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1063.5,
+      "coupe": [
+       90,
+       135
+      ],
+      "orientation": "B",
+      "n": 5
+     },
+     {
+      "cat": "profile",
+      "ref": "032.851F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2136.5,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 6
+     },
+     {
+      "cat": "profile",
+      "ref": "032.805F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2190.0,
+      "coupe": [
+       45,
+       90
+      ],
+      "orientation": "Ha",
+      "n": 7
+     },
+     {
+      "cat": "profile",
+      "ref": "032.852F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 380.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "Ha",
+      "n": 8
+     },
+     {
+      "cat": "profile",
+      "ref": "032.852F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1013.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "La",
+      "n": 9
+     },
+     {
+      "cat": "profile",
+      "ref": "032.805F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1113.0,
+      "coupe": [
+       45,
+       45
+      ],
+      "orientation": "La",
+      "n": 10,
+      "max_dim": 1113.0,
+      "apres_delardage": 1093.0
+     },
+     {
+      "cat": "joint",
+      "ref": "905.306F.ND",
+      "desc": "joint EPDM",
+      "metres": 5.64,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 9,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "1",
+    "type": "porte",
+    "libelle": "Porte 1 vtl extérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini",
+    "nb_champs": 1,
+    "vantaux": [
+     {
+      "id": "1.1",
+      "poids_kg": 62.8,
+      "largeur": 993.0,
+      "hauteur": 2120.0
+     }
+    ],
+    "poids_kg": null,
+    "din": "G",
+    "sens": "ext",
+    "hauteur_poignee": 1050.0,
+    "jeu_sol": 10.0,
+    "raccord_sol": "Plinthe d'onglet 1060.2",
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2120.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 11
+     },
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2120.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 12
+     },
+     {
+      "cat": "profile",
+      "ref": "032.855F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 993.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 13
+     },
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 993.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 14
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1940.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1940.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 853.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 853.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 837.0,
+      "hauteur": 1964.0,
+      "surface": 1.64,
+      "desc": "Sans vitrage, 9 mm",
+      "numero": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "907.662F.ND",
+      "desc": "paumelle à souder",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR019FND",
+      "desc": "Kit n°1, 2 béquille + carré de 8 + rosaces",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR042FND",
+      "desc": "Serrure 1 point Pdt et 1/2 tour TP de 22mm",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR046FND",
+      "desc": "Gâche",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.306F.ND",
+      "desc": "joint EPDM",
+      "metres": 5.39,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.312F.ND",
+      "desc": "joint pour vitrage à sec adhesif",
+      "metres": 5.67,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.317F.ND",
+      "desc": "joint étanchéité vitrage à sec intérieur",
+      "metres": 5.67,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 24,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "916.320F.ND",
+      "desc": "filler piece for profile left",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "916.322F.ND",
+      "desc": "filler piece for profile right",
+      "qte": 1,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "2",
+    "type": "fixe",
+    "libelle": "Volume fixeVitré de l'intérieur",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": 47.1,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2030.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2030.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1013.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1013.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 998.0,
+      "hauteur": 2054.0,
+      "surface": 2.05,
+      "desc": "Sans vitrage, 9 mm",
+      "numero": 2
+     },
+     {
+      "cat": "joint",
+      "ref": "905.312F.ND",
+      "desc": "joint pour vitrage à sec adhesif",
+      "metres": 6.19,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.317F.ND",
+      "desc": "joint étanchéité vitrage à sec intérieur",
+      "metres": 6.19,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 24,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "3",
+    "type": "fixe",
+    "libelle": "Volume fixeVitré de l'intérieur",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": 8.3,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 340.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 340.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 973.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 973.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 957.0,
+      "hauteur": 364.0,
+      "surface": 0.35,
+      "desc": "Sans vitrage, 9 mm",
+      "numero": 3
+     },
+     {
+      "cat": "joint",
+      "ref": "905.312F.ND",
+      "desc": "joint pour vitrage à sec adhesif",
+      "metres": 2.62,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.317F.ND",
+      "desc": "joint étanchéité vitrage à sec intérieur",
+      "metres": 2.62,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 14,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "4",
+    "type": "fixe",
+    "libelle": "Volume fixeVitré de l'intérieur",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": 8.6,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 340.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 340.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1013.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1013.5,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 998.0,
+      "hauteur": 364.0,
+      "surface": 0.36,
+      "desc": "Sans vitrage, 9 mm",
+      "numero": 4
+     },
+     {
+      "cat": "joint",
+      "ref": "905.312F.ND",
+      "desc": "joint pour vitrage à sec adhesif",
+      "metres": 2.71,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.317F.ND",
+      "desc": "joint étanchéité vitrage à sec intérieur",
+      "metres": 2.71,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 14,
+      "mult": 1
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "nom": "Ext 007",
+  "quantite": 1,
+  "serie": "forster presto/presto XS 50 Standard Aluminium",
+  "largeur": 2036.0,
+  "hauteur": 2170.0,
+  "poids_kg": 67.21,
+  "materiau": "Acier brut",
+  "champs": [
+   {
+    "id": "0",
+    "type": "dormant",
+    "libelle": "Dormant",
+    "nb_champs": 1,
+    "vantaux": [],
+    "poids_kg": null,
+    "din": null,
+    "sens": null,
+    "hauteur_poignee": null,
+    "jeu_sol": null,
+    "raccord_sol": null,
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "032.800F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2170.0,
+      "coupe": [
+       90,
+       135
+      ],
+      "orientation": "D",
+      "n": 1
+     },
+     {
+      "cat": "profile",
+      "ref": "032.800F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2170.0,
+      "coupe": [
+       135,
+       90
+      ],
+      "orientation": "G",
+      "n": 2
+     },
+     {
+      "cat": "profile",
+      "ref": "032.800F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2036.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 4
+     },
+     {
+      "cat": "joint",
+      "ref": "905.306F.ND",
+      "desc": "joint EPDM",
+      "metres": 6.57,
+      "mult": 1
+     }
+    ]
+   },
+   {
+    "id": "1",
+    "type": "porte",
+    "libelle": "Porte à 2 vantaux extérieurs : - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini",
+    "nb_champs": 1,
+    "vantaux": [
+     {
+      "id": "1.1",
+      "poids_kg": 57.5,
+      "largeur": 893.0,
+      "hauteur": 2120.0
+     },
+     {
+      "id": "1.2",
+      "poids_kg": 68.0,
+      "largeur": 1093.0,
+      "hauteur": 2120.0
+     }
+    ],
+    "poids_kg": null,
+    "din": "G",
+    "sens": "ext",
+    "hauteur_poignee": 1050.0,
+    "jeu_sol": 10.0,
+    "raccord_sol": "Plinthe d'onglet 1060.2",
+    "pieces": [
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2120.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 5
+     },
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2120.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 6
+     },
+     {
+      "cat": "profile",
+      "ref": "032.855F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1093.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 7
+     },
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 1093.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 8
+     },
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2120.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "D",
+      "n": 9
+     },
+     {
+      "cat": "profile",
+      "ref": "032.805F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 2120.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "G",
+      "n": 10,
+      "max_dim": 2120.0,
+      "apres_delardage": 2086.0
+     },
+     {
+      "cat": "profile",
+      "ref": "032.855F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 893.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "B",
+      "n": 11
+     },
+     {
+      "cat": "profile",
+      "ref": "032.803F.50",
+      "desc": "Forster PRESTO",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 893.0,
+      "coupe": [
+       135,
+       135
+      ],
+      "orientation": "H",
+      "n": 12
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 2,
+      "mult": 1,
+      "longueur": 1940.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "D",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 2,
+      "mult": 1,
+      "longueur": 1940.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "G",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 753.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 753.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 953.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "B",
+      "n": null
+     },
+     {
+      "cat": "parclose",
+      "ref": "901.335F.80",
+      "desc": "Parclose aluminium",
+      "qte": 1,
+      "mult": 1,
+      "longueur": 953.0,
+      "coupe": [
+       90,
+       90
+      ],
+      "orientation": "H",
+      "n": null
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 937.0,
+      "hauteur": 1964.0,
+      "surface": 1.84,
+      "desc": "Sans vitrage, 9 mm",
+      "numero": 1
+     },
+     {
+      "cat": "vitrage",
+      "qte": 1,
+      "mult": 1,
+      "largeur": 737.0,
+      "hauteur": 1964.0,
+      "surface": 1.45,
+      "desc": "Sans vitrage, 9 mm",
+      "numero": 2
+     },
+     {
+      "cat": "ferrure",
+      "ref": "907.662F.ND",
+      "desc": "paumelle à souder",
+      "qte": 6,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR019FND",
+      "desc": "Kit n°1, 2 béquille + carré de 8 + rosaces",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR042FND",
+      "desc": "Serrure 1 point Pdt et 1/2 tour TP de 22mm",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR045FND",
+      "desc": "Serrure 2 points à levier",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR046FND",
+      "desc": "Gâche",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR049FND",
+      "desc": "Kit tringles M 8 Lg 1000mm et Lg 1500mm + 2 embouts+ 1 gâche",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "ferrure",
+      "ref": "FFR050FND",
+      "desc": "Gâche au sol avec obturateur",
+      "qte": 1,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.306F.ND",
+      "desc": "joint EPDM",
+      "metres": 10.78,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.312F.ND",
+      "desc": "joint pour vitrage à sec adhesif",
+      "metres": 11.34,
+      "mult": 1
+     },
+     {
+      "cat": "joint",
+      "ref": "905.317F.ND",
+      "desc": "joint étanchéité vitrage à sec intérieur",
+      "metres": 11.34,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "900.100F.ND",
+      "desc": "douilles d'écoulement",
+      "qte": 6,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "905.703F.ND",
+      "desc": "Pièce d'etancheite CR gauche",
+      "qte": 2,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "906.579F.ND",
+      "desc": "boutons autotaraudeurs",
+      "qte": 48,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "916.320F.ND",
+      "desc": "filler piece for profile left",
+      "qte": 3,
+      "mult": 1
+     },
+     {
+      "cat": "accessoire",
+      "ref": "916.322F.ND",
+      "desc": "filler piece for profile right",
+      "qte": 2,
+      "mult": 1
+     }
+    ]
+   }
+  ]
+ }
+]

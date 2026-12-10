@@ -1,0 +1,1391 @@
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+
+
+Position: Int 004
+Quantité: 1 Pce                                                 Echelle: 1: 33 / Vue extérieure
+Série: forster presto/presto XS 50 Standard Aluminium
+Joint - extérieur 2mm                                           Poids position (sans accessoires): 68,57 (68,57) kg
+                                                                (0,00 kg Remplissages / 68,57 kg Profilés)
+Taille: 2 137 x 2 500 mm
+Drainage: visible
+Matériau:                           Acier brut
+
+Dormant
+Profilés
+Croquis  Quantité Numéro                  Description                            Longueur [mm]   Coupe     Orientation / N° courant
+         1 (1) Pce 032.851F.50            Forster PRESTO                               2 500,0 135° - 135°         D/1
+
+           1 (1) Pce 032.851F.50          Forster PRESTO                                  330,0     135° - 90°          G/2
+
+           1 (1) Pce 032.800F.50          Forster PRESTO                                2 170,0     90° - 135°          G/3
+
+           1 (1) Pce 032.851F.50          Forster PRESTO                                1 063,5     90° - 135°          B/5
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé       Page: 1
+   Bon d'atelier                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+Suite de la position Int 004
+Croquis    Quantité Numéro                 Description                            Longueur [mm]   Coupe     Orientation / N° courant
+           1 (1) Pce 032.851F.50           Forster PRESTO                               2 136,5 135° - 135°         H/6
+
+            1 (1) Pce 032.803F.50          Forster PRESTO                                2 190,0      45° - 90°          Ha / 7
+
+            1 (1) Pce 032.852F.50          Forster PRESTO                                  280,0      90° - 90°          Ha / 8
+
+            1 (1) Pce 032.852F.50          Forster PRESTO                                1 013,5      90° - 90°           La / 9
+
+            1 (1) Pce 032.803F.50          Forster PRESTO                                1 113,0      45° - 45°         La / 10
+
+                Max/Dim.: 1 113,0 mm
+ Longueur après délardage: 1 093,0 mm
+
+
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,64 (5,64) m 905.306F.ND        joint EPDM
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+          9 (9) pce 900.100F.ND            douilles d'écoulement
+
+
+1: Porte 1 vantail intérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini
+Raccord au sol:                         Plinthe d'onglet 1060.2
+Jeu de porte (sol fini-dessous          Porte: 10 mm
+plinthe):
+Vantail:     1.1                       Poids:       62,8 kg               Taille:    993 x 2 120 mm
+Profilés
+Croquis    Quantité Numéro              Description                  Longueur [mm]   Coupe     Orientation / N° courant
+           1 (1) Pce 032.805F.50        Forster PRESTO                     2 120,0 135° - 135°       D / 11
+
+
+
+
+            1 (1) Pce 032.805F.50          Forster PRESTO                                2 120,0 135° - 135°             G / 12
+
+
+
+
+            1 (1) Pce 032.855F.50          Forster PRESTO                                  993,0 135° - 135°             B / 13
+
+
+
+
+            1 (1) Pce 032.805F.50          Forster PRESTO                                  993,0 135° - 135°             H / 14
+
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe         Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           1 940,0       90° - 90°              D
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé        Page: 2
+  Bon d'atelier                                                    Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+Suite de la position Int 004
+Croquis    Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+           1 (1) Pce 901.335F.80           Parclose aluminium                           1 940,0       90° - 90°            G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              853,0      90° - 90°            B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              853,0      90° - 90°            H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                  Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          837           1 964             1,64 Sans vitrage, 9 mm                                                  1
+Ferrure
+Croquis    Quantité Numéro                 Description                                     Teinte                  N° courant
+           3 (3) pce 907.662F.ND           paumelle à souder
+
+            1 (1) pce FFR019FND            Kit n°1, 2 béquille + carré de 8 +
+                                           rosaces
+            1 (1) pce FFR042FND            Serrure 1 point Pdt et 1/2 tour TP de
+                                           22mm
+            1 (1) pce FFR046FND            Gâche
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,39 (5,39) m 905.306F.ND        joint EPDM
+
+          5,67 (5,67) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+          5,67 (5,67) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+          3 (3) pce 900.100F.ND            douilles d'écoulement
+
+          24 (24) pce 906.579F.ND          boutons autotaraudeurs
+
+            1 (1) pce 916.320F.ND          Füllstücke Links
+
+            1 (1) pce 916.322F.ND          Füllstücke Rechts
+
+
+2: Volume fixeVitré de l'intérieur
+Poids:                47,1 kg
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           2 030,0       90° - 90°            D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            2 030,0      90° - 90°            G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            1 013,5      90° - 90°            B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            1 013,5      90° - 90°            H
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé      Page: 3
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+Suite de la position Int 004
+Vitrage
+    Quantité        Largeur      Hauteur       Surface Description                                                     Numéro
+                       [mm]        [mm]            [m²]
+    1 (1) Pce            998       2 054           2,05 Sans vitrage, 9 mm                                                    2
+Joints
+Croquis      Quantité Numéro           Description                                                 Teinte
+          6,19 (6,19) m 905.312F.ND    joint pour vitrage à sec adhesif
+
+         6,19 (6,19) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        24 (24) pce 906.579F.ND           boutons autotaraudeurs
+
+
+3: Volume fixeVitré de l'intérieur
+Poids:                6,1 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            240,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              240,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              973,0      90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              973,0      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         957             264             0,25 Sans vitrage, 9 mm                                                  3
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         2,42 (2,42) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+         2,42 (2,42) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        14 (14) pce 906.579F.ND           boutons autotaraudeurs
+
+
+4: Volume fixeVitré de l'intérieur
+Poids:                6,3 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            240,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              240,0      90° - 90°            G
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé      Page: 4
+  Bon d'atelier                                                  Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 08:10
+                                                                                            CL01 presto int spé
+
+Suite de la position Int 004
+Croquis    Quantité Numéro               Description                            Longueur [mm]        Coupe       Orientation / N° courant
+           1 (1) Pce 901.335F.80         Parclose aluminium                           1 013,5       90° - 90°            B
+
+           1 (1) Pce 901.335F.80         Parclose aluminium                            1 013,5      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur        Hauteur          Surface Description                                                  Numéro
+                   [mm]           [mm]              [m²]
+   1 (1) Pce         998            264             0,26 Sans vitrage, 9 mm                                                  4
+Joints
+Croquis     Quantité Numéro              Description                                              Teinte
+         2,50 (2,50) m 905.312F.ND       joint pour vitrage à sec adhesif
+
+        2,50 (2,50) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                Description                                              Teinte
+        14 (14) pce 906.579F.ND          boutons autotaraudeurs
+
+
+
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                     Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé      Page: 5
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+
+
+Position: Int 004 - Copie
+Quantité: 1 Pce                                                 Echelle: 1: 32 / Vue extérieure
+Série: forster presto/presto XS 50 Standard Aluminium
+Joint - extérieur 2mm                                           Poids position (sans accessoires): 68,57 (68,57) kg
+                                                                (0,00 kg Remplissages / 68,57 kg Profilés)
+Taille: 2 037 x 2 600 mm
+Drainage: visible
+Matériau:                           Acier brut
+
+Dormant
+Profilés
+Croquis  Quantité Numéro                  Description                            Longueur [mm]   Coupe     Orientation / N° courant
+         1 (1) Pce 032.851F.50            Forster PRESTO                               2 600,0 135° - 135°         D/1
+
+           1 (1) Pce 032.851F.50          Forster PRESTO                                  430,0     135° - 90°          G/2
+
+           1 (1) Pce 032.800F.50          Forster PRESTO                                2 170,0     90° - 135°          G/3
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé       Page: 6
+   Bon d'atelier                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+Suite de la position Int 004 - Copie
+Croquis    Quantité Numéro                 Description                            Longueur [mm]       Coupe        Orientation / N° courant
+           1 (1) Pce 032.851F.50           Forster PRESTO                                963,5       90° - 135°           B/5
+
+            1 (1) Pce 032.851F.50          Forster PRESTO                                2 036,5 135° - 135°              H/6
+
+            1 (1) Pce 032.803F.50          Forster PRESTO                                2 190,0      45° - 90°          Ha / 7
+
+            1 (1) Pce 032.852F.50          Forster PRESTO                                  380,0      90° - 90°          Ha / 8
+
+            1 (1) Pce 032.852F.50          Forster PRESTO                                  913,5      90° - 90°           La / 9
+
+            1 (1) Pce 032.803F.50          Forster PRESTO                                1 113,0      45° - 45°         La / 10
+
+                Max/Dim.: 1 113,0 mm
+ Longueur après délardage: 1 093,0 mm
+
+
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,64 (5,64) m 905.306F.ND        joint EPDM
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+          9 (9) pce 900.100F.ND            douilles d'écoulement
+
+
+1: Porte 1 vantail intérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini
+Raccord au sol:                         Plinthe d'onglet 1060.2
+Jeu de porte (sol fini-dessous          Porte: 10 mm
+plinthe):
+Vantail:     1.1                       Poids:       62,8 kg               Taille:    993 x 2 120 mm
+Profilés
+Croquis    Quantité Numéro              Description                  Longueur [mm]   Coupe     Orientation / N° courant
+           1 (1) Pce 032.805F.50        Forster PRESTO                     2 120,0 135° - 135°       D / 11
+
+
+
+
+            1 (1) Pce 032.805F.50          Forster PRESTO                                2 120,0 135° - 135°             G / 12
+
+
+
+
+            1 (1) Pce 032.855F.50          Forster PRESTO                                  993,0 135° - 135°             B / 13
+
+
+
+
+            1 (1) Pce 032.805F.50          Forster PRESTO                                  993,0 135° - 135°             H / 14
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé        Page: 7
+  Bon d'atelier                                                    Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+Suite de la position Int 004 - Copie
+parcloses
+Croquis    Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+           1 (1) Pce 901.335F.80           Parclose aluminium                           1 940,0       90° - 90°            D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            1 940,0      90° - 90°            G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              853,0      90° - 90°            B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              853,0      90° - 90°            H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                  Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          837           1 964             1,64 Sans vitrage, 9 mm                                                  1
+Ferrure
+Croquis    Quantité Numéro                 Description                                     Teinte                  N° courant
+           3 (3) pce 907.662F.ND           paumelle à souder
+
+            1 (1) pce FFR019FND            Kit n°1, 2 béquille + carré de 8 +
+                                           rosaces
+            1 (1) pce FFR042FND            Serrure 1 point Pdt et 1/2 tour TP de
+                                           22mm
+            1 (1) pce FFR046FND            Gâche
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,39 (5,39) m 905.306F.ND        joint EPDM
+
+          5,67 (5,67) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+          5,67 (5,67) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+          3 (3) pce 900.100F.ND            douilles d'écoulement
+
+          24 (24) pce 906.579F.ND          boutons autotaraudeurs
+
+            1 (1) pce 916.320F.ND          Füllstücke Links
+
+            1 (1) pce 916.322F.ND          Füllstücke Rechts
+
+
+2: Volume fixeVitré de l'intérieur
+Poids:                42,4 kg
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           2 030,0       90° - 90°            D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            2 030,0      90° - 90°            G
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé      Page: 8
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+Suite de la position Int 004 - Copie
+Croquis    Quantité Numéro                Description                            Longueur [mm]        Coupe       Orientation / N° courant
+           1 (1) Pce 901.335F.80          Parclose aluminium                            913,5        90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              913,5      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         898           2 054             1,84 Sans vitrage, 9 mm                                                  2
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         5,98 (5,98) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+         5,98 (5,98) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        24 (24) pce 906.579F.ND           boutons autotaraudeurs
+
+
+3: Volume fixeVitré de l'intérieur
+Poids:                8,3 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            340,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              340,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              973,0      90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              973,0      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         957             364             0,35 Sans vitrage, 9 mm                                                  3
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         2,62 (2,62) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+         2,62 (2,62) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        14 (14) pce 906.579F.ND           boutons autotaraudeurs
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé      Page: 9
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+Suite de la position Int 004 - Copie
+
+4: Volume fixeVitré de l'intérieur
+Poids:                7,8 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            340,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              340,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              913,5      90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              913,5      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         898             364             0,33 Sans vitrage, 9 mm                                                  4
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         2,50 (2,50) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+         2,50 (2,50) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        14 (14) pce 906.579F.ND           boutons autotaraudeurs
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé    Page: 10
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+
+
+Position: Int 004 - Copie (2)
+Quantité: 1 Pce                                                 Echelle: 1: 32 / Vue extérieure
+Série: forster presto/presto XS 50 Standard Aluminium
+Joint - extérieur 2mm                                           Poids position (sans accessoires): 68,19 (68,19) kg
+                                                                (0,00 kg Remplissages / 68,19 kg Profilés)
+Taille: 2 037 x 2 500 mm
+Drainage: visible
+Matériau:                           Acier brut
+
+Dormant
+Profilés
+Croquis  Quantité Numéro                  Description                            Longueur [mm]   Coupe     Orientation / N° courant
+         1 (1) Pce 032.851F.50            Forster PRESTO                               2 500,0 135° - 135°         D/1
+
+           1 (1) Pce 032.851F.50          Forster PRESTO                                  230,0     135° - 90°          G/2
+
+           1 (1) Pce 032.800F.50          Forster PRESTO                                2 270,0     90° - 135°          G/3
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé      Page: 11
+   Bon d'atelier                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+Suite de la position Int 004 - Copie (2)
+Croquis    Quantité Numéro             Description                                Longueur [mm]       Coupe        Orientation / N° courant
+           1 (1) Pce 032.851F.50       Forster PRESTO                                    963,5       90° - 135°           B/5
+
+            1 (1) Pce 032.851F.50          Forster PRESTO                                2 036,5 135° - 135°              H/6
+
+            1 (1) Pce 032.803F.50          Forster PRESTO                                2 290,0      45° - 90°          Ha / 7
+
+            1 (1) Pce 032.852F.50          Forster PRESTO                                  180,0      90° - 90°          Ha / 8
+
+            1 (1) Pce 032.852F.50          Forster PRESTO                                  913,5      90° - 90°           La / 9
+
+            1 (1) Pce 032.803F.50          Forster PRESTO                                1 113,0      45° - 45°         La / 10
+
+                Max/Dim.: 1 113,0 mm
+ Longueur après délardage: 1 093,0 mm
+
+
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,84 (5,84) m 905.306F.ND        joint EPDM
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+          9 (9) pce 900.100F.ND            douilles d'écoulement
+
+
+1: Porte 1 vantail intérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini
+Raccord au sol:                         Plinthe d'onglet 1060.2
+Jeu de porte (sol fini-dessous          Porte: 10 mm
+plinthe):
+Vantail:     1.1                       Poids:       65,4 kg               Taille:    993 x 2 220 mm
+Profilés
+Croquis    Quantité Numéro              Description                  Longueur [mm]   Coupe     Orientation / N° courant
+           1 (1) Pce 032.805F.50        Forster PRESTO                     2 220,0 135° - 135°       D / 11
+
+
+
+
+            1 (1) Pce 032.805F.50          Forster PRESTO                                2 220,0 135° - 135°             G / 12
+
+
+
+
+            1 (1) Pce 032.855F.50          Forster PRESTO                                  993,0 135° - 135°             B / 13
+
+
+
+
+            1 (1) Pce 032.805F.50          Forster PRESTO                                  993,0 135° - 135°             H / 14
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé      Page: 12
+  Bon d'atelier                                                    Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+Suite de la position Int 004 - Copie (2)
+parcloses
+Croquis    Quantité Numéro             Description                                Longueur [mm]        Coupe       Orientation / N° courant
+           1 (1) Pce 901.335F.80       Parclose aluminium                               2 040,0       90° - 90°            D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            2 040,0      90° - 90°            G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              853,0      90° - 90°            B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              853,0      90° - 90°            H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                  Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          837           2 064             1,73 Sans vitrage, 9 mm                                                  1
+Ferrure
+Croquis    Quantité Numéro                 Description                                     Teinte                  N° courant
+           3 (3) pce 907.662F.ND           paumelle à souder
+
+            1 (1) pce FFR019FND            Kit n°1, 2 béquille + carré de 8 +
+                                           rosaces
+            1 (1) pce FFR042FND            Serrure 1 point Pdt et 1/2 tour TP de
+                                           22mm
+            1 (1) pce FFR046FND            Gâche
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,60 (5,60) m 905.306F.ND        joint EPDM
+
+          5,88 (5,88) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+          5,88 (5,88) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+          3 (3) pce 900.100F.ND            douilles d'écoulement
+
+          24 (24) pce 906.579F.ND          boutons autotaraudeurs
+
+            1 (1) pce 916.320F.ND          Füllstücke Links
+
+            1 (1) pce 916.322F.ND          Füllstücke Rechts
+
+
+2: Volume fixeVitré de l'intérieur
+Poids:                44,5 kg
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           2 130,0       90° - 90°            D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            2 130,0      90° - 90°            G
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé    Page: 13
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+Suite de la position Int 004 - Copie (2)
+Croquis    Quantité Numéro             Description                               Longueur [mm]        Coupe       Orientation / N° courant
+           1 (1) Pce 901.335F.80       Parclose aluminium                               913,5        90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              913,5      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         898           2 154             1,93 Sans vitrage, 9 mm                                                  2
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         6,19 (6,19) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+         6,19 (6,19) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        24 (24) pce 906.579F.ND           boutons autotaraudeurs
+
+
+3: Volume fixeVitré de l'intérieur
+Poids:                3,9 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            140,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              140,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              973,0      90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              973,0      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         957             164             0,16 Sans vitrage, 9 mm                                                  3
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         2,21 (2,21) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+         2,21 (2,21) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        14 (14) pce 906.579F.ND           boutons autotaraudeurs
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé    Page: 14
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+Suite de la position Int 004 - Copie (2)
+
+4: Volume fixeVitré de l'intérieur
+Poids:                3,6 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            140,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              140,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              913,5      90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              913,5      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         898             164             0,15 Sans vitrage, 9 mm                                                  4
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         2,09 (2,09) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+         2,09 (2,09) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        14 (14) pce 906.579F.ND           boutons autotaraudeurs
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé    Page: 15
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+
+
+Position: Int 004 - Copie (3)
+Quantité: 1 Pce                                                 Echelle: 1: 32 / Vue extérieure
+Série: forster presto/presto XS 50 Standard Aluminium
+Joint - extérieur 2mm                                           Poids position (sans accessoires): 67,92 (67,92) kg
+                                                                (0,00 kg Remplissages / 67,92 kg Profilés)
+Taille: 2 037 x 2 500 mm
+Drainage: visible
+Matériau:                           Acier brut
+
+Dormant
+Profilés
+Croquis  Quantité Numéro                  Description                            Longueur [mm]   Coupe     Orientation / N° courant
+         1 (1) Pce 032.851F.50            Forster PRESTO                               2 500,0 135° - 135°         D/1
+
+           1 (1) Pce 032.851F.50          Forster PRESTO                                  330,0     135° - 90°          G/2
+
+           1 (1) Pce 032.800F.50          Forster PRESTO                                2 170,0     90° - 135°          G/3
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé      Page: 16
+   Bon d'atelier                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+Suite de la position Int 004 - Copie (3)
+Croquis    Quantité Numéro             Description                                Longueur [mm]       Coupe        Orientation / N° courant
+           1 (1) Pce 032.851F.50       Forster PRESTO                                    863,5       90° - 135°           B/5
+
+            1 (1) Pce 032.851F.50          Forster PRESTO                                2 036,5 135° - 135°              H/6
+
+            1 (1) Pce 032.803F.50          Forster PRESTO                                2 190,0      45° - 90°          Ha / 7
+
+            1 (1) Pce 032.852F.50          Forster PRESTO                                  280,0      90° - 90°          Ha / 8
+
+            1 (1) Pce 032.852F.50          Forster PRESTO                                  813,5      90° - 90°           La / 9
+
+            1 (1) Pce 032.803F.50          Forster PRESTO                                1 213,0      45° - 45°         La / 10
+
+                Max/Dim.: 1 213,0 mm
+ Longueur après délardage: 1 193,0 mm
+
+
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,74 (5,74) m 905.306F.ND        joint EPDM
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+          9 (9) pce 900.100F.ND            douilles d'écoulement
+
+
+1: Porte 1 vantail intérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini
+Raccord au sol:                         Plinthe d'onglet 1060.2
+Jeu de porte (sol fini-dessous          Porte: 10 mm
+plinthe):
+Vantail:     1.1                       Poids:       68,0 kg               Taille:    1 093 x 2 120 mm
+Profilés
+Croquis    Quantité Numéro              Description                  Longueur [mm]   Coupe      Orientation / N° courant
+           1 (1) Pce 032.805F.50        Forster PRESTO                     2 120,0 135° - 135°        D / 11
+
+
+
+
+            1 (1) Pce 032.805F.50          Forster PRESTO                                2 120,0 135° - 135°             G / 12
+
+
+
+
+            1 (1) Pce 032.855F.50          Forster PRESTO                                1 093,0 135° - 135°             B / 13
+
+
+
+
+            1 (1) Pce 032.805F.50          Forster PRESTO                                1 093,0 135° - 135°             H / 14
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé      Page: 17
+  Bon d'atelier                                                    Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+Suite de la position Int 004 - Copie (3)
+parcloses
+Croquis    Quantité Numéro             Description                                Longueur [mm]        Coupe       Orientation / N° courant
+           1 (1) Pce 901.335F.80       Parclose aluminium                               1 940,0       90° - 90°            D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            1 940,0      90° - 90°            G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              953,0      90° - 90°            B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              953,0      90° - 90°            H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                  Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          937           1 964             1,84 Sans vitrage, 9 mm                                                  1
+Ferrure
+Croquis    Quantité Numéro                 Description                                     Teinte                  N° courant
+           3 (3) pce 907.662F.ND           paumelle à souder
+
+            1 (1) pce FFR019FND            Kit n°1, 2 béquille + carré de 8 +
+                                           rosaces
+            1 (1) pce FFR042FND            Serrure 1 point Pdt et 1/2 tour TP de
+                                           22mm
+            1 (1) pce FFR046FND            Gâche
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,49 (5,49) m 905.306F.ND        joint EPDM
+
+          5,88 (5,88) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+          5,88 (5,88) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+          3 (3) pce 900.100F.ND            douilles d'écoulement
+
+          24 (24) pce 906.579F.ND          boutons autotaraudeurs
+
+            1 (1) pce 916.320F.ND          Füllstücke Links
+
+            1 (1) pce 916.322F.ND          Füllstücke Rechts
+
+
+2: Volume fixeVitré de l'intérieur
+Poids:                37,8 kg
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           2 030,0       90° - 90°            D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            2 030,0      90° - 90°            G
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé    Page: 18
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+Suite de la position Int 004 - Copie (3)
+Croquis    Quantité Numéro             Description                               Longueur [mm]        Coupe       Orientation / N° courant
+           1 (1) Pce 901.335F.80       Parclose aluminium                               813,5        90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              813,5      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         798           2 054             1,64 Sans vitrage, 9 mm                                                  2
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         5,78 (5,78) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+         5,78 (5,78) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        24 (24) pce 906.579F.ND           boutons autotaraudeurs
+
+
+3: Volume fixeVitré de l'intérieur
+Poids:                6,7 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            240,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              240,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                            1 073,0      90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                            1 073,0      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce       1 057             264             0,28 Sans vitrage, 9 mm                                                  3
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         2,62 (2,62) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+         2,62 (2,62) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        16 (16) pce 906.579F.ND           boutons autotaraudeurs
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé    Page: 19
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 08:10
+                                                                                             CL01 presto int spé
+
+Suite de la position Int 004 - Copie (3)
+
+4: Volume fixeVitré de l'intérieur
+Poids:                5,1 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            240,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              240,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              813,5      90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              813,5      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         798             264             0,21 Sans vitrage, 9 mm                                                  4
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         2,09 (2,09) m 905.312F.ND        joint pour vitrage à sec adhesif
+
+         2,09 (2,09) m 905.317F.ND        joint étanchéité vitrage à sec intérieur
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        14 (14) pce 906.579F.ND           boutons autotaraudeurs
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                      Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé    Page: 20
+  Débit optimisé                                               Date:
+                                                               Affaire:
+                                                                                          10/12/2026 / 08:10
+                                                                                          CL01 presto int spé
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+Chutes restantes
+forster
+Numéro             Description                                      Trait. surface                Quantité         Longueur
+                                                                    Int./Ext.                                          [mm]
+032.800F.50        Forster PRESTO, 1024                                                                        1       1 504
+032.800F.50        Forster PRESTO, 1024                                                                        1       1 604
+032.803F.50        Forster PRESTO, 1024                                                                        1       3 762
+032.805F.50        Forster PRESTO, 1024                                                                        3         702
+032.852F.50        Forster PRESTO, 1024                                                                        1       1 120
+032.855F.50        Forster PRESTO, 1024                                                                        1       1 855
+901.335F.80        Parclose aluminium, 1009                                                                    1       4 919
+
+
+
+
+                 forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                   Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé       Page: 1
+  Débit optimisé                                                 Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 08:10
+                                                                                            CL01 presto int spé
+
+                       forster 032.800F.50                  Forster PRESTO, Acier brut
+                                                            Trait. surface:
+                       2 Pce á 6 000 mm                     Largeur: 50,0 mm / Hauteur: 70,0
+                                                            Chutes: 3 220 mm = 26,8 % (y compris les chutes
+                                                            restantes)
+       Chutes utilisables: 600 mm           Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation              Débit          Longueur               Coupe              Position / Lot
+
+ 1x
+
+   1        G/3                 2 270,0              2 270,0          90° / 135°           Int 004 - Copie (2)
+   1        G/3                 2 170,0              2 170,0          90° / 135°           Int 004
+
+ 1x
+
+   1        G/3                 2 170,0              2 170,0          90° / 135°           Int 004 - Copie
+   1        G/3                 2 170,0              2 170,0          90° / 135°           Int 004 - Copie (3)
+
+
+
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                     Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé     Page: 2
+  Débit optimisé                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+                       forster 032.803F.50                    Forster PRESTO, Acier brut
+                                                              Trait. surface:
+                       3 Pce á 6 000 mm                       Largeur: 50,0 mm / Hauteur: 90,0
+                                                              Chutes: 4 588 mm = 25,5 % (y compris les chutes
+                                                              restantes)
+       Chutes utilisables: 600 mm             Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation                Débit          Longueur               Coupe              Position / Lot
+
+ 1x
+
+   1       Ha / 7                 2 290,0              2 290,0           45° / 90°           Int 004 - Copie (2)
+   1       La / 10                1 213,0              1 213,0           45° / 45°           Int 004 - Copie (3)
+   1       La / 10                1 113,0              1 113,0           45° / 45°           Int 004
+   1       La / 10                1 113,0              1 113,0           45° / 45°           Int 004 - Copie
+
+ 1x
+
+   1       Ha / 7                 2 190,0              2 190,0           45° / 90°           Int 004
+   1       Ha / 7                 2 190,0              2 190,0           45° / 90°           Int 004 - Copie
+   1       La / 10                1 113,0              1 113,0           45° / 45°           Int 004 - Copie (2)
+
+ 1x
+
+   1        Ha / 7                2 190,0              2 190,0           45° / 90°           Int 004 - Copie (3)
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé     Page: 3
+  Débit optimisé                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+                       forster 032.805F.50                    Forster PRESTO, Acier brut
+                                                              Trait. surface:
+                       4 Pce á 6 000 mm                       Largeur: 50,0 mm / Hauteur: 90,0
+                                                              Chutes: 2 768 mm = 11,5 % (y compris les chutes
+                                                              restantes)
+       Chutes utilisables: 600 mm             Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation                Débit          Longueur               Coupe              Position / Lot
+
+ 1x
+
+   1        D / 11                2 220,0              2 220,0         135° / 135°           Int 004 - Copie (2)
+   1        G / 12                2 220,0              2 220,0         135° / 135°           Int 004 - Copie (2)
+   1        H / 14                1 093,0              1 093,0         135° / 135°           Int 004 - Copie (3)
+
+ 1x
+
+   1        D / 11                2 120,0              2 120,0         135° / 135°           Int 004
+   1        G / 12                2 120,0              2 120,0         135° / 135°           Int 004
+   1        H / 14                  993,0                993,0         135° / 135°           Int 004
+
+ 1x
+
+   1        D / 11                2 120,0              2 120,0         135° / 135°           Int 004 - Copie
+   1        G / 12                2 120,0              2 120,0         135° / 135°           Int 004 - Copie
+   1        H / 14                  993,0                993,0         135° / 135°           Int 004 - Copie
+
+ 1x
+
+   1        G / 12                2 120,0              2 120,0         135° / 135°           Int 004 - Copie (3)
+   1        D / 11                2 120,0              2 120,0         135° / 135°           Int 004 - Copie (3)
+   1        H / 14                  993,0                993,0         135° / 135°           Int 004 - Copie (2)
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé     Page: 4
+  Débit optimisé                                                 Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 08:10
+                                                                                            CL01 presto int spé
+
+                       forster 032.851F.50                  Forster PRESTO, Acier brut
+                                                            Trait. surface:
+                       4 Pce á 6 000 mm                     Largeur: 50,0 mm / Hauteur: 70,0
+                                                            Chutes: 480 mm = 2,0 % (y compris les chutes restantes)
+       Chutes utilisables: 600 mm           Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation              Débit          Longueur               Coupe              Position / Lot
+
+ 1x
+
+   1        D/1                 2 600,0              2 600,0         135° / 135°           Int 004 - Copie
+   1        H/6                 2 036,5              2 036,5         135° / 135°           Int 004 - Copie (2)
+   1        B/5                   963,5                963,5          90° / 135°           Int 004 - Copie (2)
+   1        G/2                   330,0                330,0          135° / 90°           Int 004
+
+ 1x
+
+   1        D/1                 2 500,0              2 500,0         135° / 135°           Int 004
+   1        H/6                 2 036,5              2 036,5         135° / 135°           Int 004 - Copie
+   1        B/5                   963,5                963,5          90° / 135°           Int 004 - Copie
+   1        G/2                   430,0                430,0          135° / 90°           Int 004 - Copie
+
+ 1x
+
+   1        D/1                 2 500,0              2 500,0         135° / 135°           Int 004 - Copie (2)
+   1        H/6                 2 136,5              2 136,5         135° / 135°           Int 004
+   1        B/5                 1 063,5              1 063,5          90° / 135°           Int 004
+   1        G/2                   230,0                230,0          135° / 90°           Int 004 - Copie (2)
+
+
+
+ 1x
+
+
+
+   1        D/1                 2 500,0              2 500,0         135° / 135°           Int 004 - Copie (3)
+   1        H/6                 2 036,5              2 036,5         135° / 135°           Int 004 - Copie (3)
+   1        B/5                   863,5                863,5          90° / 135°           Int 004 - Copie (3)
+   1        G/2                   330,0                330,0          135° / 90°           Int 004 - Copie (3)
+
+
+
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                     Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé     Page: 5
+  Débit optimisé                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+                       forster 032.852F.50                    Forster PRESTO, Acier brut
+                                                              Trait. surface:
+                       1 Pce á 6 000 mm                       Largeur: 50,0 mm / Hauteur: 90,0
+                                                              Chutes: 1 226 mm = 20,4 % (y compris les chutes
+                                                              restantes)
+       Chutes utilisables: 600 mm             Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation                Débit          Longueur               Coupe              Position / Lot
+
+
+
+
+ 1x
+
+
+
+
+   1        La / 9                1 013,5              1 013,5           90° / 90°           Int 004
+   1        La / 9                  913,5                913,5           90° / 90°           Int 004 - Copie
+   1        La / 9                  913,5                913,5           90° / 90°           Int 004 - Copie (2)
+   1        La / 9                  813,5                813,5           90° / 90°           Int 004 - Copie (3)
+   1        Ha / 8                  380,0                380,0           90° / 90°           Int 004 - Copie
+   1        Ha / 8                  280,0                280,0           90° / 90°           Int 004
+   1        Ha / 8                  280,0                280,0           90° / 90°           Int 004 - Copie (3)
+   1        Ha / 8                  180,0                180,0           90° / 90°           Int 004 - Copie (2)
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé     Page: 6
+  Débit optimisé                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 08:10
+                                                                                              CL01 presto int spé
+
+                       forster 032.855F.50                    Forster PRESTO, Acier brut
+                                                              Trait. surface:
+                       1 Pce á 6 000 mm                       Largeur: 50,0 mm / Hauteur: 90,0
+                                                              Chutes: 1 928 mm = 32,1 % (y compris les chutes
+                                                              restantes)
+       Chutes utilisables: 600 mm             Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation                Débit          Longueur               Coupe              Position / Lot
+
+
+
+ 1x
+
+
+
+   1        B / 13                1 093,0              1 093,0         135° / 135°           Int 004 - Copie (3)
+   1        B / 13                  993,0                993,0         135° / 135°           Int 004
+   1        B / 13                  993,0                993,0         135° / 135°           Int 004 - Copie
+   1        B / 13                  993,0                993,0         135° / 135°           Int 004 - Copie (2)
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                       Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé     Page: 7
+  Débit optimisé                                                 Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 08:10
+                                                                                            CL01 presto int spé
+
+                       forster 901.335F.80                  Parclose aluminium, Aluminium
+                                                            Trait. surface:
+                       12 Pce á 6 000 mm                    Largeur: 30,0 mm / Hauteur: 20,0
+                                                            Chutes: 6 376 mm = 8,9 % (y compris les chutes
+                                                            restantes)
+       Chutes utilisables: 600 mm           Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation              Débit          Longueur               Coupe              Position / Lot
+ 1x
+   1        G/2                 2 130,0              2 130,0           90° / 90°           Int 004 - Copie (2)
+   1        D/1                 2 130,0              2 130,0           90° / 90°           Int 004 - Copie (2)
+   1        B/3                 1 073,0              1 073,0           90° / 90°           Int 004 - Copie (3)
+   1        D/1                   340,0                340,0           90° / 90°           Int 004 - Copie
+   1        D/1                   240,0                240,0           90° / 90°           Int 004
+ 1x
+   1        D/1                 2 030,0              2 030,0           90° / 90°           Int 004
+   1        G/2                 2 030,0              2 030,0           90° / 90°           Int 004
+   1        H/4                 1 013,5              1 013,5           90° / 90°           Int 004
+   1        H/4                   853,0                853,0           90° / 90°           Int 004
+ 1x
+   1        D/1                 2 030,0              2 030,0           90° / 90°           Int 004 - Copie
+   1        G/2                 2 030,0              2 030,0           90° / 90°           Int 004 - Copie
+   1        B/3                 1 013,5              1 013,5           90° / 90°           Int 004
+   1        H/4                   853,0                853,0           90° / 90°           Int 004 - Copie
+ 1x
+   1        D/1                 2 030,0              2 030,0           90° / 90°           Int 004 - Copie (3)
+   1        G/2                 2 030,0              2 030,0           90° / 90°           Int 004 - Copie (3)
+   1        B/3                 1 013,5              1 013,5           90° / 90°           Int 004
+   1        B/3                   853,0                853,0           90° / 90°           Int 004 - Copie
+ 1x
+   1        D/1                 2 040,0              2 040,0           90° / 90°           Int 004 - Copie (2)
+   1        G/2                 2 040,0              2 040,0           90° / 90°           Int 004 - Copie (2)
+   1        H/4                 1 073,0              1 073,0           90° / 90°           Int 004 - Copie (3)
+   1        D/1                   340,0                340,0           90° / 90°           Int 004 - Copie
+   1        G/2                   340,0                340,0           90° / 90°           Int 004 - Copie
+ 1x
+   1        D/1                 1 940,0              1 940,0           90° / 90°           Int 004
+   1        G/2                 1 940,0              1 940,0           90° / 90°           Int 004
+   1        G/2                 1 940,0              1 940,0           90° / 90°           Int 004 - Copie
+ 1x
+   1        D/1                 1 940,0              1 940,0           90° / 90°           Int 004 - Copie
+   1        G/2                 1 940,0              1 940,0           90° / 90°           Int 004 - Copie (3)
+   1        D/1                 1 940,0              1 940,0           90° / 90°           Int 004 - Copie (3)
+ 1x
+   1        H/4                 1 013,5              1 013,5           90° / 90°           Int 004
+   1        H/4                   973,0                973,0           90° / 90°           Int 004
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                     Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé     Page: 8
+  Débit optimisé                                                Date:
+                                                                Affaire:
+                                                                                           10/12/2026 / 08:10
+                                                                                           CL01 presto int spé
+
+Quantité Orientation             Débit          Longueur               Coupe              Position / Lot
+   1        B/3                  973,0             973,0              90° / 90°           Int 004
+   1        H/4                  973,0             973,0              90° / 90°           Int 004 - Copie
+   1        B/3                  973,0             973,0              90° / 90°           Int 004 - Copie
+   1        B/3                  973,0             973,0              90° / 90°           Int 004 - Copie (2)
+
+
+ 1x
+
+
+   1        H/4                  973,0                973,0           90° / 90°           Int 004 - Copie (2)
+   1        B/3                  953,0                953,0           90° / 90°           Int 004 - Copie (3)
+   1        H/4                  953,0                953,0           90° / 90°           Int 004 - Copie (3)
+   1        H/4                  913,5                913,5           90° / 90°           Int 004 - Copie (2)
+   2        B/3                  913,5                913,5           90° / 90°           Int 004 - Copie (2)
+   1        G/2                  240,0                240,0           90° / 90°           Int 004
+
+
+ 1x
+
+
+   2        H/4                  913,5                913,5           90° / 90°           Int 004 - Copie
+   2        B/3                  913,5                913,5           90° / 90°           Int 004 - Copie
+   1        H/4                  913,5                913,5           90° / 90°           Int 004 - Copie (2)
+   1        B/3                  853,0                853,0           90° / 90°           Int 004
+   1        G/2                  340,0                340,0           90° / 90°           Int 004 - Copie
+   1        G/2                  140,0                140,0           90° / 90°           Int 004 - Copie (2)
+
+
+ 1x
+
+
+   1        B/3                  853,0                853,0           90° / 90°           Int 004 - Copie (2)
+   1        H/4                  853,0                853,0           90° / 90°           Int 004 - Copie (2)
+   2        B/3                  813,5                813,5           90° / 90°           Int 004 - Copie (3)
+   2        H/4                  813,5                813,5           90° / 90°           Int 004 - Copie (3)
+   1        G/2                  240,0                240,0           90° / 90°           Int 004
+   1        D/1                  240,0                240,0           90° / 90°           Int 004
+   1        D/1                  240,0                240,0           90° / 90°           Int 004 - Copie (3)
+   1        D/1                  140,0                140,0           90° / 90°           Int 004 - Copie (2)
+ 1x
+   2        G/2                  240,0                240,0           90° / 90°           Int 004 - Copie (3)
+   1        D/1                  240,0                240,0           90° / 90°           Int 004 - Copie (3)
+   1        D/1                  140,0                140,0           90° / 90°           Int 004 - Copie (2)
+   1        G/2                  140,0                140,0           90° / 90°           Int 004 - Copie (2)
+
+
+
+
+                  forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                    Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé    Page: 9
+  Débit optimisé                                               Date:
+                                                               Affaire:
+                                                                                          10/12/2026 / 08:10
+                                                                                          CL01 presto int spé
+
+
+Récapitulatif
+forster
+Numéro        Description                             Trait. surface        Quantité Longueur             Chutes   %
+                                                      Int./Ext.                         [mm]               [mm]
+032.800F.50   Forster PRESTO                                                       2     6 000             3 220     26,8
+032.803F.50   Forster PRESTO                                                       3     6 000             4 588     25,5
+032.805F.50   Forster PRESTO                                                       4     6 000             2 768     11,5
+032.851F.50   Forster PRESTO                                                       4     6 000               488      2,0
+032.852F.50   Forster PRESTO                                                       1     6 000             1 226     20,4
+032.855F.50   Forster PRESTO                                                       1     6 000             1 928     32,1
+901.335F.80   Parclose aluminium                                                 12      6 000             6 382      8,9
+
+
+
+
+                 forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                   Document édité par : Forster France le 10/12/2026 sous la référence : CL01 presto int spé   Page: 10
+

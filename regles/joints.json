@@ -1,0 +1,137 @@
+{
+ "unico|porte|905.386F.ND": {
+  "base": "somme_parcloses",
+  "facteur": 1.025,
+  "par_vantail": -56.4,
+  "constante": 0.0,
+  "ecart_max": 0.0,
+  "nb_obs": 37,
+  "donnees": "tout"
+ },
+ "unico|porte|975.301F.ND": {
+  "base": "perimetre_vantaux_plus_2Hv_plus_Wv",
+  "facteur": 1.0305,
+  "par_vantail": 0.0,
+  "constante": -9.6,
+  "ecart_max": 2.9,
+  "nb_obs": 37,
+  "donnees": "tout"
+ },
+ "unico|porte|985.302F.ND": {
+  "base": "somme_parcloses",
+  "facteur": 1.025,
+  "par_vantail": -56.4,
+  "constante": 0.0,
+  "ecart_max": 0.0,
+  "nb_obs": 37,
+  "donnees": "tout"
+ },
+ "unico|porte|985.304F.ND": {
+  "base": "perimetre_vantaux",
+  "facteur": 1.0313,
+  "par_vantail": 0.0,
+  "constante": -11.6,
+  "ecart_max": 2.6,
+  "nb_obs": 5,
+  "donnees": "export_recent"
+ },
+ "unico|porte|985.305F.ND": {
+  "base": "somme_parcloses",
+  "facteur": 1.0306,
+  "par_vantail": 0.0,
+  "constante": -5.6,
+  "ecart_max": 5.4,
+  "nb_obs": 5,
+  "donnees": "export_recent"
+ },
+ "unico|porte|988.001F.ND": {
+  "base": "largeur_vitrages",
+  "facteur": 1.05,
+  "par_vantail": 250.8,
+  "constante": 8.9,
+  "ecart_max": 4.5,
+  "nb_obs": 37,
+  "donnees": "tout"
+ },
+ "unico|fixe|905.386F.ND": {
+  "base": "somme_parcloses",
+  "facteur": 1.0294,
+  "par_vantail": 0.0,
+  "constante": -80.1,
+  "ecart_max": 5.5,
+  "nb_obs": 61,
+  "donnees": "tout"
+ },
+ "unico|fixe|985.302F.ND": {
+  "base": "somme_parcloses",
+  "facteur": 1.0294,
+  "par_vantail": 0.0,
+  "constante": -80.1,
+  "ecart_max": 5.5,
+  "nb_obs": 61,
+  "donnees": "tout"
+ },
+ "unico|fixe|985.305F.ND": {
+  "base": "somme_parcloses",
+  "facteur": 1.0309,
+  "par_vantail": 0.0,
+  "constante": -2.5,
+  "ecart_max": 6.4,
+  "nb_obs": 61,
+  "donnees": "tout"
+ },
+ "unico|fixe|988.001F.ND": {
+  "base": "largeur_vitrages",
+  "facteur": 1.0306,
+  "par_vantail": 0.0,
+  "constante": 273.0,
+  "ecart_max": 2.4,
+  "nb_obs": 61,
+  "donnees": "tout"
+ },
+ "presto|porte|905.306F.ND": {
+  "base": "U_vantaux",
+  "facteur": 1.03,
+  "par_vantail": 0.0,
+  "constante": 0.1,
+  "ecart_max": 4.0,
+  "nb_obs": 40,
+  "donnees": "tout"
+ },
+ "presto|porte|905.312F.ND": {
+  "base": "somme_parcloses",
+  "facteur": 1.0149,
+  "par_vantail": 0.0,
+  "constante": 1.1,
+  "ecart_max": 6.4,
+  "nb_obs": 40,
+  "donnees": "tout"
+ },
+ "presto|porte|905.317F.ND": {
+  "base": "somme_parcloses",
+  "facteur": 1.0149,
+  "par_vantail": 0.0,
+  "constante": 1.1,
+  "ecart_max": 6.4,
+  "nb_obs": 40,
+  "donnees": "tout"
+ },
+ "presto|fixe|905.312F.ND": {
+  "base": "somme_parcloses",
+  "facteur": 1.0301,
+  "par_vantail": 0.0,
+  "constante": -82.7,
+  "ecart_max": 4.6,
+  "nb_obs": 67,
+  "donnees": "tout"
+ },
+ "presto|fixe|905.317F.ND": {
+  "base": "somme_parcloses",
+  "facteur": 1.0301,
+  "par_vantail": 0.0,
+  "constante": -82.7,
+  "ecart_max": 4.6,
+  "nb_obs": 67,
+  "donnees": "tout"
+ }
+}

@@ -1,0 +1,258 @@
+{
+ "figures": {
+  "001": {
+   "libelle": "Porte 1 vantail",
+   "nb_vantaux": 1,
+   "fixes": []
+  },
+  "002": {
+   "libelle": "Porte 1 vantail + imposte",
+   "nb_vantaux": 1,
+   "fixes": [
+    "imposte"
+   ]
+  },
+  "003": {
+   "libelle": "Porte 1 vantail + fixe latéral (fixe à droite, vue extérieure)",
+   "nb_vantaux": 1,
+   "fixes": [
+    "fixe latéral"
+   ]
+  },
+  "003b": {
+   "libelle": "Fixe latéral + porte 1 vantail (symétrique de 003)",
+   "nb_vantaux": 1,
+   "fixes": [
+    "fixe latéral"
+   ]
+  },
+  "004": {
+   "libelle": "Porte 1 vantail + fixe latéral + impostes",
+   "nb_vantaux": 1,
+   "fixes": [
+    "fixe latéral",
+    "imposte porte",
+    "imposte fixe"
+   ]
+  },
+  "004b": {
+   "libelle": "Symétrique de 004",
+   "nb_vantaux": 1,
+   "fixes": [
+    "fixe latéral",
+    "imposte porte",
+    "imposte fixe"
+   ]
+  },
+  "005": {
+   "libelle": "Fixe + porte 1 vantail + fixe",
+   "nb_vantaux": 1,
+   "fixes": [
+    "2 fixes latéraux égaux"
+   ]
+  },
+  "006": {
+   "libelle": "Fixe + porte 1 vantail + fixe + impostes",
+   "nb_vantaux": 1,
+   "fixes": [
+    "2 fixes latéraux égaux",
+    "3 impostes"
+   ]
+  },
+  "007": {
+   "libelle": "Porte 2 vantaux",
+   "nb_vantaux": 2,
+   "fixes": []
+  },
+  "008": {
+   "libelle": "Porte 2 vantaux + imposte",
+   "nb_vantaux": 2,
+   "fixes": [
+    "imposte"
+   ]
+  },
+  "009": {
+   "libelle": "Porte 2 vantaux + fixe latéral",
+   "nb_vantaux": 2,
+   "fixes": [
+    "fixe latéral"
+   ]
+  },
+  "009b": {
+   "libelle": "Fixe latéral + porte 2 vantaux (symétrique de 009)",
+   "nb_vantaux": 2,
+   "fixes": [
+    "fixe latéral"
+   ]
+  },
+  "010": {
+   "libelle": "Porte 2 vantaux + fixe latéral + impostes",
+   "nb_vantaux": 2,
+   "fixes": [
+    "fixe latéral",
+    "imposte porte",
+    "imposte fixe"
+   ]
+  },
+  "010b": {
+   "libelle": "Symétrique de 010",
+   "nb_vantaux": 2,
+   "fixes": [
+    "fixe latéral",
+    "imposte porte",
+    "imposte fixe"
+   ]
+  },
+  "011": {
+   "libelle": "Fixe + porte 2 vantaux + fixe",
+   "nb_vantaux": 2,
+   "fixes": [
+    "2 fixes latéraux égaux"
+   ]
+  },
+  "012": {
+   "libelle": "Fixe + porte 2 vantaux + fixe + impostes",
+   "nb_vantaux": 2,
+   "fixes": [
+    "2 fixes latéraux égaux",
+    "3 impostes"
+   ]
+  }
+ },
+ "series": {
+  "unico": {
+   "libelle": "forster unico / unico XS Standard, acier Zinc-Magnésium",
+   "vitrage_mm": 24,
+   "jeu_sol_mm": 12,
+   "passage_libre": {
+    "1_vantail": {
+     "PL_largeur": "Wvs - 103",
+     "PL_hauteur": "Hv - 25"
+    },
+    "2_vantaux": {
+     "PL_largeur_total": "Wvs + Wvf - 186",
+     "PL_largeur_service": "Wvs - 103",
+     "PL_hauteur": "Hv - 25"
+    }
+   },
+   "standard": {
+    "Hv": 2125,
+    "Wv_1": 1003,
+    "W_1": 1093,
+    "H_sans_imposte": 2182
+   }
+  },
+  "presto": {
+   "libelle": "forster presto / presto XS 50, acier brut, joint extérieur 2 mm",
+   "vitrage_mm": 9,
+   "jeu_sol_mm": 10,
+   "passage_libre": {
+    "1_vantail": {
+     "PL_largeur": "Wvs - 93",
+     "PL_hauteur": "Hv - 20"
+    },
+    "2_vantaux": {
+     "PL_largeur_total": "Wvs + Wvf - 156",
+     "PL_hauteur": "Hv - 20"
+    }
+   },
+   "standard": {
+    "Hv": 2120,
+    "Wv_1": 993,
+    "W_1": 1073,
+    "H_sans_imposte": 2170
+   }
+  }
+ },
+ "contraintes": {
+  "fixes": {
+   "demi_perimetre_max_vitrage_mm": 5000,
+   "source": "décision Antoine 10/12/2026"
+  },
+  "paumelles": {
+   "par_defaut": 3,
+   "option": 2,
+   "abaque": "claude/abaque-paumelles-907662.md (PDF320_0003)",
+   "abaque_kg": {
+    "FH": [
+     1800,
+     2000,
+     2200,
+     2400,
+     2600,
+     2800,
+     3000
+    ],
+    "FB": [
+     600,
+     800,
+     1000,
+     1200,
+     1400
+    ],
+    "charges": [
+     [
+      260,
+      210,
+      180,
+      160,
+      140
+     ],
+     [
+      280,
+      230,
+      200,
+      170,
+      150
+     ],
+     [
+      280,
+      240,
+      200,
+      180,
+      160
+     ],
+     [
+      300,
+      250,
+      220,
+      190,
+      170
+     ],
+     [
+      320,
+      270,
+      240,
+      210,
+      190
+     ],
+     [
+      330,
+      290,
+      250,
+      220,
+      200
+     ],
+     [
+      340,
+      300,
+      260,
+      230,
+      210
+     ]
+    ]
+   }
+  },
+  "debit": {
+   "longueur_barre_mm": "selon article (6000 profilés, 3000 seuil/recouvrement Unico)",
+   "trait_de_scie_mm": 8,
+   "chute_extremite_mm": 40,
+   "chute_reutilisable_min_mm": 600
+  },
+  "quincaillerie": {
+   "FFR018FND": "serrure Unico conservée (décision 10/12/2026)",
+   "975.301F.ND": "joint de battue omnia (remplace 985.301)",
+   "987702": "remplacé par 987.004 + 987.005 + 987.006 (porte 2 vantaux Unico)"
+  }
+ }
+}

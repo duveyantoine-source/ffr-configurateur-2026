@@ -1,0 +1,82 @@
+{
+ "unico": {
+  "minimum": 3,
+  "paliers": [
+   {
+    "a_partir_de": 822.5,
+    "boutons": 4
+   },
+   {
+    "a_partir_de": 1023.8,
+    "boutons": 5
+   },
+   {
+    "a_partir_de": 1455.0,
+    "boutons": 8
+   }
+  ],
+  "observations": {
+   "228.0": 3,
+   "328.0": 3,
+   "392.5": 3,
+   "412.5": 3,
+   "690.0": 3,
+   "772.5": 3,
+   "872.5": 4,
+   "883.8": 4,
+   "903.8": 4,
+   "972.5": 4,
+   "983.8": 4,
+   "992.5": 4,
+   "1055.0": 5,
+   "1855.0": 8,
+   "1955.0": 8,
+   "1975.0": 8,
+   "2042.0": 8,
+   "2055.0": 8
+  },
+  "note": "Déduit des exports LogiKal ; entre deux longueurs observées le seuil est pris au milieu."
+ },
+ "presto": {
+  "minimum": 3,
+  "paliers": [
+   {
+    "a_partir_de": 592.5,
+    "boutons": 4
+   },
+   {
+    "a_partir_de": 1043.2,
+    "boutons": 5
+   },
+   {
+    "a_partir_de": 1456.5,
+    "boutons": 7
+   },
+   {
+    "a_partir_de": 1938.0,
+    "boutons": 8
+   }
+  ],
+  "observations": {
+   "140.0": 3,
+   "240.0": 3,
+   "340.0": 3,
+   "432.0": 3,
+   "753.0": 4,
+   "813.5": 4,
+   "853.0": 4,
+   "913.5": 4,
+   "953.0": 4,
+   "973.0": 4,
+   "1013.5": 4,
+   "1073.0": 5,
+   "1840.0": 7,
+   "1936.0": 7,
+   "1940.0": 8,
+   "2030.0": 8,
+   "2040.0": 8,
+   "2130.0": 8
+  },
+  "note": "Déduit des exports LogiKal ; entre deux longueurs observées le seuil est pris au milieu."
+ }
+}

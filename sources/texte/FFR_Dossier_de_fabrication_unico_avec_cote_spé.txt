@@ -1,0 +1,1443 @@
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 07:43
+                                                                                             CL01 unico
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+
+
+Position: Ext 001
+Quantité: 1 Pce                                                 Echelle: 1: 21 / Vue extérieure
+Série: forster unico/unico XS Standard Aluminium Joint
+                                                                Poids position (sans accessoires): 54,71 (54,71) kg
+Taille: 993 x 2 082 mm                                          (0,00 kg Remplissages / 54,71 kg Profilés)
+
+Drainage: visible
+Matériau:                           Acier Zinc-Magnésium
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                           Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico       Page: 1
+   Bon d'atelier                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Ext 001
+
+Dormant
+Profilés
+Croquis  Quantité Numéro                   Description                            Longueur [mm]       Coupe        Orientation / N° courant
+         1 (1) Pce 533.751F.51             Forster UNICO                                2 082,0      90° - 135°           D/1
+
+            1 (1) Pce 533.751F.51          Forster UNICO                                 2 082,0     135° - 90°           G/2
+
+            1 (1) Pce 984.800F.ND          seuil                                           882,5      90° - 90°           B/3
+            1 (1) Pce 533.751F.51          Forster UNICO                                   992,5 135° - 135°              H/4
+
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,31 (5,31) m 985.304F.ND        recouvrement de feuillure epdm
+
+1: Porte 1 vtl extérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini
+Raccord au sol:                        10018
+Jeu de porte (sol fini-dessous         Porte: 12 mm
+plinthe):
+Vantail:     1.1                      Poids:      61,9 kg                 Taille:    903 x 2 025 mm
+Profilés
+Croquis    Quantité Numéro             Description                   Longueur [mm]   Coupe     Orientation / N° courant
+           1 (1) Pce 533.752F.51       Forster UNICO                       2 025,0 135° - 135°         D/5
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 2 025,0 135° - 135°              G/6
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                   902,5 135° - 135°              B/7
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                   902,5 135° - 135°              H/8
+
+            1 (1) Pce 985.321F.ND          recouvrement                                    882,5      90° - 90°
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe         Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           1 855,0       90° - 90°              D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            1 855,0      90° - 90°              G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              772,5      90° - 90°              B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              772,5      90° - 90°              H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                    Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          757           1 879             1,42 Sans vitrage, 24 mm                                                   1
+Ferrure
+Croquis    Quantité Numéro                 Description                                     Teinte                   N° courant
+           3 (3) pce 907.662F.ND           paumelle à souder
+
+            1 (1) pce FFR018FND            Serrure 3pts UNICO Pêne 1/2 Tour
+                                           Tétière Filante
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico            Page: 2
+  Bon d'atelier                                                    Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Ext 001
+Croquis    Quantité Numéro                 Description                                     Teinte                  N° courant
+            1 (1) pce FFR019FND            Kit n°1, 2 béquille + carré de 8 +
+                                           rosaces
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,33 (5,33) m 905.386F.ND        joint de vitrage intérieur 7 A 8mm
+
+          11,13 (11,13) m 975.301F.ND      Anschlagdichtung Tür, EPDM, schwarz,
+                                           omnia
+          5,33 (5,33) m 985.302F.ND        joint de vitrage extérieur
+
+          6,03 (6,03) m 985.304F.ND        recouvrement de feuillure epdm
+          5,41 (5,41) m 985.305F.ND        recouvrement de feuillure epdm
+          1,05 (1,05) m 988.001F.ND        ruban d'étanchéité de feuillure
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+          3 (3) pce 900.100F.ND            douilles d'écoulement
+
+          22 (22) pce 906.579F.ND          boutons autotaraudeurs
+
+            4 (4) pce 986.701F.ND          pont feuillure pour verre, fin 25x100x3mm
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico        Page: 3
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 07:43
+                                                                                             CL01 unico
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+
+
+Position: Ext 001 - Copie
+Quantité: 1 Pce                                                 Echelle: 1: 23 / Vue extérieure
+Série: forster unico/unico XS Standard Aluminium Joint
+                                                                Poids position (sans accessoires): 62,04 (62,04) kg
+Taille: 1 193 x 2 282 mm                                        (0,00 kg Remplissages / 62,04 kg Profilés)
+
+Drainage: visible
+Matériau:                           Acier Zinc-Magnésium
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                           Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico       Page: 4
+   Bon d'atelier                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Ext 001 - Copie
+
+Dormant
+Profilés
+Croquis  Quantité Numéro                   Description                            Longueur [mm]       Coupe        Orientation / N° courant
+         1 (1) Pce 533.751F.51             Forster UNICO                                2 282,0      90° - 135°           D/1
+
+            1 (1) Pce 533.751F.51          Forster UNICO                                 2 282,0     135° - 90°           G/2
+
+            1 (1) Pce 984.800F.ND          seuil                                         1 082,5      90° - 90°           B/3
+            1 (1) Pce 533.751F.51          Forster UNICO                                 1 192,5 135° - 135°              H/4
+
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,93 (5,93) m 985.304F.ND        recouvrement de feuillure epdm
+
+1: Porte 1 vtl extérieur - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini
+Raccord au sol:                        10018
+Jeu de porte (sol fini-dessous         Porte: 12 mm
+plinthe):
+Vantail:     1.1                      Poids:      77,7 kg                 Taille:    1 103 x 2 225 mm
+Profilés
+Croquis    Quantité Numéro             Description                   Longueur [mm]   Coupe      Orientation / N° courant
+           1 (1) Pce 533.752F.51       Forster UNICO                       2 225,0 135° - 135°          D/5
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 2 225,0 135° - 135°              G/6
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 1 102,5 135° - 135°              B/7
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 1 102,5 135° - 135°              H/8
+
+            1 (1) Pce 985.321F.ND          recouvrement                                  1 082,5      90° - 90°
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe         Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           2 055,0       90° - 90°              D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            2 055,0      90° - 90°              G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              972,5      90° - 90°              B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              972,5      90° - 90°              H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                    Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          957           2 079             1,99 Sans vitrage, 24 mm                                                   1
+Ferrure
+Croquis    Quantité Numéro                 Description                                     Teinte                   N° courant
+           3 (3) pce 907.662F.ND           paumelle à souder
+
+            1 (1) pce FFR018FND            Serrure 3pts UNICO Pêne 1/2 Tour
+                                           Tétière Filante
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico            Page: 5
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 07:43
+                                                                                             CL01 unico
+
+Suite de la position Ext 001 - Copie
+Croquis     Quantité Numéro          Description                                          Teinte                  N° courant
+            1 (1) pce FFR019FND      Kit n°1, 2 béquille + carré de 8 +
+                                     rosaces
+Joints
+Croquis     Quantité Numéro          Description                                                   Teinte
+         6,15 (6,15) m 905.386F.ND   joint de vitrage intérieur 7 A 8mm
+
+         12,57 (12,57) m 975.301F.ND      Anschlagdichtung Tür, EPDM, schwarz,
+                                          omnia
+         6,15 (6,15) m 985.302F.ND        joint de vitrage extérieur
+
+         6,85 (6,85) m 985.304F.ND        recouvrement de feuillure epdm
+         6,24 (6,24) m 985.305F.ND        recouvrement de feuillure epdm
+         1,26 (1,26) m 988.001F.ND        ruban d'étanchéité de feuillure
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+          3 (3) pce 900.100F.ND           douilles d'écoulement
+
+         24 (24) pce 906.579F.ND          boutons autotaraudeurs
+
+           4 (4) pce 986.701F.ND          pont feuillure pour verre, fin 25x100x3mm
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                           Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico        Page: 6
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 07:43
+                                                                                             CL01 unico
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+
+
+Position: Int 004b
+Quantité: 1 Pce                                                 Echelle: 1: 33 / Vue extérieure
+Série: forster unico/unico XS Standard Aluminium Joint
+                                                                Poids position (sans accessoires): 96,63 (96,63) kg
+Taille: 2 126 x 2 500 mm                                        (0,00 kg Remplissages / 96,63 kg Profilés)
+
+Drainage: visible
+Matériau:                           Acier Zinc-Magnésium
+
+Dormant
+Profilés
+Croquis  Quantité Numéro                  Description                            Longueur [mm]       Coupe        Orientation / N° courant
+         1 (1) Pce 533.751F.51            Forster UNICO                                2 182,0      135° - 90°           D/1
+
+           1 (1) Pce 531.751F.51          Forster UNICO                                   318,0     90° - 135°           D/2
+
+           1 (1) Pce 531.751F.51          Forster UNICO                                 2 500,0 135° - 135°              G/3
+
+           1 (1) Pce 531.751F.51          Forster UNICO                                 1 033,8     135° - 90°           B/4
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                           Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico            Page: 7
+  Bon d'atelier                                                    Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Int 004b
+Croquis    Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+           1 (1) Pce 984.800F.ND           seuil                                         982,5        90° - 90°           B/5
+            1 (1) Pce 531.751F.51          Forster UNICO                                 2 126,3 135° - 135°              H/6
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 2 202,0      90° - 45°          Ha / 7
+
+            1 (1) Pce 531.752F.51          Forster UNICO                                   268,0      90° - 90°          Ha / 8
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 1 132,5      45° - 45°           La / 9
+
+                Max/Dim.: 1 132,5 mm
+ Longueur après délardage: 1 113,0 mm
+
+
+            1 (1) Pce 531.752F.51          Forster UNICO                                   983,8      90° - 90°         La / 10
+
+Joints
+Croquis    Quantité Numéro                 Description                                              Teinte
+        5,68 (5,68) m 985.304F.ND          recouvrement de feuillure epdm
+Accessoires
+Croquis    Quantité Numéro                 Description                                              Teinte
+           9 (9) pce 900.100F.ND           douilles d'écoulement
+
+
+1: Volume fixeVitré de l'intérieur
+Poids:                41,3 kg
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe         Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           2 042,0       90° - 90°              D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            2 042,0      90° - 90°              G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              983,8      90° - 90°              B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              983,8      90° - 90°              H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                    Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          968           2 066             2,00 Sans vitrage, 24 mm                                                   1
+Joints
+Croquis     Quantité Numéro                Description                                              Teinte
+         6,15 (6,15) m 905.386F.ND         joint de vitrage intérieur 7 A 8mm
+
+          6,15 (6,15) m 985.302F.ND        joint de vitrage extérieur
+
+          6,23 (6,23) m 985.305F.ND        recouvrement de feuillure epdm
+          1,27 (1,27) m 988.001F.ND        ruban d'étanchéité de feuillure
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico            Page: 8
+   Bon d'atelier                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Int 004b
+Accessoires
+Croquis    Quantité Numéro                 Description                                              Teinte
+         24 (24) pce 906.579F.ND           boutons autotaraudeurs
+
+            2 (2) pce 986.701F.ND          pont feuillure pour verre, fin 25x100x3mm
+
+2: Porte 1 vantail intérieur - Sens d'ouverture DIN R - Hauteur poignée: 1 050 mm du sol fini
+Raccord au sol:                         10017+963302
+Jeu de porte (sol fini-dessous          Porte: 12 mm
+plinthe):
+Vantail:     2.1                       Poids:      69,8 kg                Taille:    1 003 x 2 125 mm
+Profilés
+Croquis    Quantité Numéro              Description                  Longueur [mm]   Coupe      Orientation / N° courant
+           1 (1) Pce 533.753F.51        Forster UNICO                      2 125,0 135° - 135°        D / 11
+
+            1 (1) Pce 533.753F.51          Forster UNICO                                 2 125,0 135° - 135°           G / 12
+
+            1 (1) Pce 533.753F.51          Forster UNICO                                 1 002,5 135° - 135°           B / 13
+
+            1 (1) Pce 963.302F.80          renvois d'eau, Aluminium                        952,5      90° - 90°            B
+
+            1 (1) Pce 533.753F.51          Forster UNICO                                 1 002,5 135° - 135°           H / 14
+
+          1 (1) Pce 985.321F.ND            recouvrement                                    982,5      90° - 90°
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           1 955,0       90° - 90°            D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            1 955,0      90° - 90°            G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              872,5      90° - 90°            B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              872,5      90° - 90°            H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                  Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          857           1 979             1,70 Sans vitrage, 24 mm                                                 2
+Ferrure
+Croquis    Quantité Numéro                 Description                                     Teinte                  N° courant
+           3 (3) pce 907.662F.ND           paumelle à souder
+
+            1 (1) pce FFR018FND            Serrure 3pts UNICO Pêne 1/2 Tour
+                                           Tétière Filante
+            1 (1) pce FFR019FND            Kit n°1, 2 béquille + carré de 8 +
+                                           rosaces
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,74 (5,74) m 905.386F.ND        joint de vitrage intérieur 7 A 8mm
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico          Page: 9
+  Bon d'atelier                                                    Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Int 004b
+Croquis     Quantité Numéro                Description                                              Teinte
+         11,85 (11,85) m 975.301F.ND       Anschlagdichtung Tür, EPDM, schwarz,
+                                           omnia
+         5,74 (5,74) m 985.302F.ND         joint de vitrage extérieur
+
+         6,44 (6,44) m 985.304F.ND         recouvrement de feuillure epdm
+         5,82 (5,82) m 985.305F.ND         recouvrement de feuillure epdm
+         1,16 (1,16) m 988.001F.ND         ruban d'étanchéité de feuillure
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+          3 (3) pce 900.100F.ND            douilles d'écoulement
+
+         24 (24) pce 906.579F.ND           boutons autotaraudeurs
+
+           4 (4) pce 986.701F.ND           pont feuillure pour verre, fin 25x100x3mm
+
+3: Volume fixeVitré de l'intérieur
+Poids:                5,4 kg
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                            228,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80           Parclose aluminium                              228,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80           Parclose aluminium                              983,8      90° - 90°            B
+
+           1 (1) Pce 901.335F.80           Parclose aluminium                              983,8      90° - 90°            H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                  Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          968             252             0,24 Sans vitrage, 24 mm                                                 3
+Joints
+Croquis     Quantité Numéro                Description                                              Teinte
+         2,41 (2,41) m 905.386F.ND         joint de vitrage intérieur 7 A 8mm
+
+         2,41 (2,41) m 985.302F.ND         joint de vitrage extérieur
+
+         2,50 (2,50) m 985.305F.ND         recouvrement de feuillure epdm
+         1,27 (1,27) m 988.001F.ND         ruban d'étanchéité de feuillure
+
+Accessoires
+Croquis   Quantité Numéro                  Description                                              Teinte
+        14 (14) pce 906.579F.ND            boutons autotaraudeurs
+
+           2 (2) pce 986.701F.ND           pont feuillure pour verre, fin 25x100x3mm
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico        Page: 10
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 07:43
+                                                                                             CL01 unico
+
+Suite de la position Int 004b
+
+4: Volume fixeVitré de l'intérieur
+Poids:                5,5 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            228,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              228,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              992,5      90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              992,5      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         977             252             0,25 Sans vitrage, 24 mm                                                 4
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         2,43 (2,43) m 905.386F.ND        joint de vitrage intérieur 7 A 8mm
+
+         2,43 (2,43) m 985.302F.ND        joint de vitrage extérieur
+
+         2,51 (2,51) m 985.305F.ND        recouvrement de feuillure epdm
+         1,28 (1,28) m 988.001F.ND        ruban d'étanchéité de feuillure
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        14 (14) pce 906.579F.ND           boutons autotaraudeurs
+
+           2 (2) pce 986.701F.ND          pont feuillure pour verre, fin 25x100x3mm
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                           Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico        Page: 11
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 07:43
+                                                                                             CL01 unico
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+
+
+Position: Int 004b - Copie
+Quantité: 1 Pce                                                 Echelle: 1: 31 / Vue extérieure
+Série: forster unico/unico XS Standard Aluminium Joint
+                                                                Poids position (sans accessoires): 96,62 (96,62) kg
+Taille: 2 026 x 2 600 mm                                        (0,00 kg Remplissages / 96,62 kg Profilés)
+
+Drainage: visible
+Matériau:                           Acier Zinc-Magnésium
+
+Dormant
+Profilés
+Croquis  Quantité Numéro                  Description                            Longueur [mm]       Coupe        Orientation / N° courant
+         1 (1) Pce 533.751F.51            Forster UNICO                                2 182,0      135° - 90°           D/1
+
+           1 (1) Pce 531.751F.51          Forster UNICO                                   418,0     90° - 135°           D/2
+
+           1 (1) Pce 531.751F.51          Forster UNICO                                 2 600,0 135° - 135°              G/3
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                           Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico          Page: 12
+  Bon d'atelier                                                    Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Int 004b - Copie
+Croquis    Quantité Numéro            Description                                 Longueur [mm]       Coupe        Orientation / N° courant
+           1 (1) Pce 531.751F.51      Forster UNICO                                      933,8       135° - 90°           B/4
+
+            1 (1) Pce 984.800F.ND          seuil                                           982,5      90° - 90°           B/5
+            1 (1) Pce 531.751F.51          Forster UNICO                                 2 026,3 135° - 135°              H/6
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 2 202,0      90° - 45°          Ha / 7
+
+            1 (1) Pce 531.752F.51          Forster UNICO                                   368,0      90° - 90°          Ha / 8
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 1 132,5      45° - 45°           La / 9
+
+                Max/Dim.: 1 132,5 mm
+ Longueur après délardage: 1 113,0 mm
+
+
+            1 (1) Pce 531.752F.51          Forster UNICO                                   883,8      90° - 90°         La / 10
+
+Joints
+Croquis    Quantité Numéro                 Description                                              Teinte
+        5,68 (5,68) m 985.304F.ND          recouvrement de feuillure epdm
+Accessoires
+Croquis    Quantité Numéro                 Description                                              Teinte
+           9 (9) pce 900.100F.ND           douilles d'écoulement
+
+
+1: Volume fixeVitré de l'intérieur
+Poids:                37,1 kg
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe         Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           2 042,0       90° - 90°              D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            2 042,0      90° - 90°              G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              883,8      90° - 90°              B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              883,8      90° - 90°              H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                    Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          868           2 066             1,79 Sans vitrage, 24 mm                                                   1
+Joints
+Croquis     Quantité Numéro                Description                                              Teinte
+         5,94 (5,94) m 905.386F.ND         joint de vitrage intérieur 7 A 8mm
+
+          5,94 (5,94) m 985.302F.ND        joint de vitrage extérieur
+
+          6,03 (6,03) m 985.305F.ND        recouvrement de feuillure epdm
+          1,17 (1,17) m 988.001F.ND        ruban d'étanchéité de feuillure
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico          Page: 13
+   Bon d'atelier                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Int 004b - Copie
+Accessoires
+Croquis    Quantité Numéro            Description                                                   Teinte
+         24 (24) pce 906.579F.ND      boutons autotaraudeurs
+
+            2 (2) pce 986.701F.ND          pont feuillure pour verre, fin 25x100x3mm
+
+2: Porte 1 vantail intérieur - Sens d'ouverture DIN R - Hauteur poignée: 1 050 mm du sol fini
+Raccord au sol:                         10017+963302
+Jeu de porte (sol fini-dessous          Porte: 12 mm
+plinthe):
+Vantail:     2.1                       Poids:      69,8 kg                Taille:    1 003 x 2 125 mm
+Profilés
+Croquis    Quantité Numéro              Description                  Longueur [mm]   Coupe      Orientation / N° courant
+           1 (1) Pce 533.753F.51        Forster UNICO                      2 125,0 135° - 135°        D / 11
+
+            1 (1) Pce 533.753F.51          Forster UNICO                                 2 125,0 135° - 135°           G / 12
+
+            1 (1) Pce 533.753F.51          Forster UNICO                                 1 002,5 135° - 135°           B / 13
+
+            1 (1) Pce 963.302F.80          renvois d'eau, Aluminium                        952,5      90° - 90°            B
+
+            1 (1) Pce 533.753F.51          Forster UNICO                                 1 002,5 135° - 135°           H / 14
+
+          1 (1) Pce 985.321F.ND            recouvrement                                    982,5      90° - 90°
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80            Parclose aluminium                           1 955,0       90° - 90°            D
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            1 955,0      90° - 90°            G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              872,5      90° - 90°            B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              872,5      90° - 90°            H
+
+Vitrage
+    Quantité      Largeur         Hauteur          Surface Description                                                  Numéro
+                    [mm]            [mm]              [m²]
+   1 (1) Pce          857           1 979             1,70 Sans vitrage, 24 mm                                                 2
+Ferrure
+Croquis    Quantité Numéro                 Description                                     Teinte                  N° courant
+           3 (3) pce 907.662F.ND           paumelle à souder
+
+            1 (1) pce FFR018FND            Serrure 3pts UNICO Pêne 1/2 Tour
+                                           Tétière Filante
+            1 (1) pce FFR019FND            Kit n°1, 2 béquille + carré de 8 +
+                                           rosaces
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          5,74 (5,74) m 905.386F.ND        joint de vitrage intérieur 7 A 8mm
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico        Page: 14
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 07:43
+                                                                                             CL01 unico
+
+Suite de la position Int 004b - Copie
+Croquis     Quantité Numéro           Description                                                  Teinte
+         11,85 (11,85) m 975.301F.ND  Anschlagdichtung Tür, EPDM, schwarz,
+                                      omnia
+         5,74 (5,74) m 985.302F.ND        joint de vitrage extérieur
+
+         6,44 (6,44) m 985.304F.ND        recouvrement de feuillure epdm
+         5,82 (5,82) m 985.305F.ND        recouvrement de feuillure epdm
+         1,16 (1,16) m 988.001F.ND        ruban d'étanchéité de feuillure
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+          3 (3) pce 900.100F.ND           douilles d'écoulement
+
+         24 (24) pce 906.579F.ND          boutons autotaraudeurs
+
+           4 (4) pce 986.701F.ND          pont feuillure pour verre, fin 25x100x3mm
+
+3: Volume fixeVitré de l'intérieur
+Poids:                6,7 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            328,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              328,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              883,8      90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              883,8      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         868             352             0,31 Sans vitrage, 24 mm                                                 3
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         2,41 (2,41) m 905.386F.ND        joint de vitrage intérieur 7 A 8mm
+
+         2,41 (2,41) m 985.302F.ND        joint de vitrage extérieur
+
+         2,50 (2,50) m 985.305F.ND        recouvrement de feuillure epdm
+         1,17 (1,17) m 988.001F.ND        ruban d'étanchéité de feuillure
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        14 (14) pce 906.579F.ND           boutons autotaraudeurs
+
+           2 (2) pce 986.701F.ND          pont feuillure pour verre, fin 25x100x3mm
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                           Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico        Page: 15
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 07:43
+                                                                                             CL01 unico
+
+Suite de la position Int 004b - Copie
+
+4: Volume fixeVitré de l'intérieur
+Poids:                7,5 kg
+parcloses
+Croquis   Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          1 (1) Pce 901.335F.80           Parclose aluminium                            328,0        90° - 90°            D
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              328,0      90° - 90°            G
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              992,5      90° - 90°            B
+
+           1 (1) Pce 901.335F.80          Parclose aluminium                              992,5      90° - 90°            H
+
+Vitrage
+    Quantité     Largeur         Hauteur          Surface Description                                                  Numéro
+                   [mm]            [mm]              [m²]
+   1 (1) Pce         977             352             0,34 Sans vitrage, 24 mm                                                 4
+Joints
+Croquis     Quantité Numéro               Description                                              Teinte
+         2,64 (2,64) m 905.386F.ND        joint de vitrage intérieur 7 A 8mm
+
+         2,64 (2,64) m 985.302F.ND        joint de vitrage extérieur
+
+         2,72 (2,72) m 985.305F.ND        recouvrement de feuillure epdm
+         1,28 (1,28) m 988.001F.ND        ruban d'étanchéité de feuillure
+
+Accessoires
+Croquis   Quantité Numéro                 Description                                              Teinte
+        14 (14) pce 906.579F.ND           boutons autotaraudeurs
+
+           2 (2) pce 986.701F.ND          pont feuillure pour verre, fin 25x100x3mm
+
+
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                           Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico        Page: 16
+  Bon d'atelier                                                   Date:
+                                                                  Affaire:
+                                                                                             10/12/2026 / 07:43
+                                                                                             CL01 unico
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+
+
+Position: Ext 011
+Quantité: 1 Pce                                                 Echelle: 1: 38 / Vue extérieure
+Série: forster unico/unico XS Standard Aluminium Joint
+                                                                Poids position (sans accessoires): 131,20 (131,20) kg
+Taille: 3 000 x 2 182 mm                                        (0,00 kg Remplissages / 131,20 kg Profilés)
+
+Drainage: visible
+Matériau:                           Acier Zinc-Magnésium
+
+Au moins un article de la position n'est pas tenu en stock!
+Veuillez tenir compte des éventuelles quantités minimum de commande.
+Dormant
+Profilés
+Croquis  Quantité Numéro                  Description                            Longueur [mm]   Coupe     Orientation / N° courant
+         1 (1) Pce 531.751F.51            Forster UNICO                                2 182,0 135° - 135°         D/1
+
+           1 (1) Pce 531.751F.51          Forster UNICO                                 2 182,0 135° - 135°             G/2
+
+           1 (1) Pce 531.751F.51          Forster UNICO                                   462,5     135° - 90°          B/3
+
+           1 (1) Pce 984.800F.ND          seuil                                         1 965,0      90° - 90°          B/4
+           1 (1) Pce 531.751F.51          Forster UNICO                                   462,5     90° - 135°          B/5
+
+
+                    forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                           Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico          Page: 17
+  Bon d'atelier                                                    Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Ext 011
+Croquis    Quantité Numéro                 Description                            Longueur [mm]       Coupe        Orientation / N° courant
+           1 (1) Pce 531.751F.51           Forster UNICO                                 462,5       135° - 90°           H/6
+
+            1 (1) Pce 533.751F.51          Forster UNICO                                 2 075,0 135° - 135°              H/7
+
+            1 (1) Pce 531.751F.51          Forster UNICO                                   462,5     90° - 135°           H/8
+
+            1 (1) Pce 533.753F.51          Forster UNICO                                 2 202,0      45° - 90°          Ha / 9
+
+                Max/Dim.: 2 202,0 mm
+ Longueur après délardage: 2 182,0 mm
+
+
+            1 (1) Pce 533.753F.51          Forster UNICO                                 2 202,0      90° - 45°         Ha / 10
+
+                Max/Dim.: 2 202,0 mm
+ Longueur après délardage: 2 182,0 mm
+
+
+Joints
+Croquis    Quantité Numéro                 Description                                              Teinte
+        6,67 (6,67) m 985.304F.ND          recouvrement de feuillure epdm
+Accessoires
+Croquis    Quantité Numéro                 Description                                              Teinte
+           4 (4) pce 900.100F.ND           douilles d'écoulement
+
+
+1,3: Volume fixeVitré de l'intérieur (Données par champ, 2 Totalité des champs)
+Poids:                17,5 kg
+parcloses
+Croquis    Quantité Numéro             Description                  Longueur [mm]                      Coupe         Orientation / N° courant
+         1 (1*2) Pce 901.335F.80       Parclose aluminium                 2 042,0                     90° - 90°              D
+
+          1 (1*2) Pce 901.335F.80          Parclose aluminium                            2 042,0      90° - 90°              G
+
+          1 (1*2) Pce 901.335F.80          Parclose aluminium                              412,5      90° - 90°              B
+
+          1 (1*2) Pce 901.335F.80          Parclose aluminium                              412,5      90° - 90°              H
+
+Vitrage
+    Quantité       Largeur        Hauteur          Surface Description                                                    Numéro
+                     [mm]           [mm]              [m²]
+ 1 (1*2) Pce           397          2 066             0,82 Sans vitrage, 24 mm                                                   1
+Joints
+Croquis     Quantité Numéro                Description                                              Teinte
+         4,97 (4,97*2) m 905.386F.ND       joint de vitrage intérieur 7 A 8mm
+
+          4,97 (4,97*2) m 985.302F.ND      joint de vitrage extérieur
+
+          5,06 (5,06*2) m 985.305F.ND      recouvrement de feuillure epdm
+          0,68 (0,68*2) m 988.001F.ND      ruban d'étanchéité de feuillure
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico          Page: 18
+   Bon d'atelier                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Ext 011
+Accessoires
+Croquis    Quantité Numéro                 Description                                              Teinte
+         22 (22*2) pce 906.579F.ND         boutons autotaraudeurs
+
+          2 (2*2) pce 986.701F.ND          pont feuillure pour verre, fin 25x100x3mm
+
+2: Porte à 2 vantaux extérieurs : - Sens d'ouverture DIN L - Hauteur poignée: 1 050 mm du sol fini
+Raccord au sol:                        10018
+Jeu de porte (sol fini-dessous         Porte: 12 mm
+plinthe):
+Vantail:     2.1                      Poids:      61,4 kg                Taille:     820 x 2 125 mm
+             2.2                                  77,5 kg                            1 185 x 2 125 mm
+Profilés
+Croquis    Quantité Numéro             Description                  Longueur [mm]    Coupe      Orientation / N° courant
+           1 (1) Pce 533.752F.51       Forster UNICO                      2 125,0 135° - 135°         D / 11
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 2 125,0 135° - 135°           G / 12
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 1 185,0 135° - 135°           B / 13
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 1 185,0 135° - 135°           H / 14
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                 2 125,0 135° - 135°           D / 15
+
+            1 (1) Pce 533.753F.51          Forster UNICO                                 2 125,0 135° - 135°           G / 16
+
+
+
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                   820,0 135° - 135°           B / 17
+
+
+
+
+            1 (1) Pce 533.752F.51          Forster UNICO                                   820,0 135° - 135°           H / 18
+
+
+
+
+            1 (1) Pce 985.321F.ND          recouvrement                                  1 965,1      90° - 90°
+parcloses
+Croquis   Quantité Numéro                  Description                            Longueur [mm]        Coupe       Orientation / N° courant
+          2 (2) Pce 901.335F.80            Parclose aluminium                           1 955,0       90° - 90°            D
+
+            2 (2) Pce 901.335F.80          Parclose aluminium                            1 955,0      90° - 90°            G
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              690,0      90° - 90°            B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                              690,0      90° - 90°            H
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico        Page: 19
+  Bon d'atelier                                                    Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+Suite de la position Ext 011
+Croquis    Quantité Numéro                 Description                            Longueur [mm]        Coupe       Orientation / N° courant
+           1 (1) Pce 901.335F.80           Parclose aluminium                           1 055,0       90° - 90°            B
+
+            1 (1) Pce 901.335F.80          Parclose aluminium                            1 055,0      90° - 90°            H
+
+Vitrage
+    Quantité       Largeur        Hauteur          Surface Description                                                  Numéro
+                     [mm]           [mm]              [m²]
+   1 (1) Pce         1 039          1 979             2,06 Sans vitrage, 24 mm                                                 2
+   1 (1) Pce           674          1 979             1,33 Sans vitrage, 24 mm                                                 3
+Ferrure
+Croquis    Quantité Numéro                 Description                                     Teinte                  N° courant
+           6 (6) pce 907.662F.ND           paumelle à souder
+
+            1 (1) pce 987.004F.ND          tringle vers le haut
+
+            1 (1) pce 987.005F.ND          tringle vers le bas
+
+            1 (1) pce 987.006F.ND          gâche
+
+            1 (1) pce 987.010F.ND          plaque de guidage 10 mm haute
+
+            1 (1) pce 987.011F.ND          plaque de guidage 10 mm bas
+
+            1 (1) pce 987.051F.ND          douille de fermeture au sol réglable
+
+            2 (2) pce 987.071F.ND          attache
+
+            3 (3) pce 987.072F.ND          attache de guidage
+
+            1 (1) pce 987.454F.ND          serrure à verrouillage
+
+            1 (1) pce FFR018FND            Serrure 3pts UNICO Pêne 1/2 Tour
+                                           Tétière Filante
+            1 (1) pce FFR019FND            Kit n°1, 2 béquille + carré de 8 +
+                                           rosaces
+Joints
+Croquis      Quantité Numéro               Description                                              Teinte
+          11,48 (11,48) m 905.386F.ND      joint de vitrage intérieur 7 A 8mm
+
+          19,33 (19,33) m 975.301F.ND      Anschlagdichtung Tür, EPDM, schwarz,
+                                           omnia
+          11,48 (11,48) m 985.302F.ND      joint de vitrage extérieur
+
+          12,89 (12,89) m 985.304F.ND      recouvrement de feuillure epdm
+          11,65 (11,65) m 985.305F.ND      recouvrement de feuillure epdm
+          2,31 (2,31) m 988.001F.ND        ruban d'étanchéité de feuillure
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico        Page: 20
+  Bon d'atelier                                                  Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 07:43
+                                                                                            CL01 unico
+
+Suite de la position Ext 011
+Accessoires
+Croquis    Quantité Numéro               Description                                              Teinte
+            5 (5) pce 900.100F.ND        douilles d'écoulement
+
+        48 (48) pce 906.579F.ND          boutons autotaraudeurs
+
+          2 (2) pce 985.632F.ND          pièces d'étanchéité pour porte droite
+
+          8 (8) pce 986.701F.ND          pont feuillure pour verre, fin 25x100x3mm
+
+
+
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                          Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico       Page: 21
+  Débit optimisé                                               Date:
+                                                               Affaire:
+                                                                                          10/12/2026 / 07:43
+                                                                                          CL01 unico
+
+
+NOTA : il vous appartient de vérifier les plans et les annotations de cette étude réalisée selon
+les informations reçues avant l'utilisation du bon d'atelier et du débit optimisé.
+
+La société Forster décline toute responsabilité en cas d'erreur de débit.
+
+
+Chutes restantes
+forster
+Numéro             Description                                      Trait. surface                Quantité         Longueur
+                                                                    Int./Ext.                                          [mm]
+531.751F.51        Forster UNICO, 1027                                                                         1       5 489
+531.752F.51        Forster UNICO, 1027                                                                         1       3 424
+533.751F.51        Forster UNICO, 1027                                                                         1       1 780
+533.751F.51        Forster UNICO, 1027                                                                         1       3 877
+533.752F.51        Forster UNICO, 1027                                                                         1       4 849
+533.753F.51        Forster UNICO, 1027                                                                         2         683
+533.753F.51        Forster UNICO, 1027                                                                         1       2 816
+901.335F.80        Parclose aluminium, 1009                                                                    1       5 015
+963.302F.80        renvois d'eau, 1009                                                                         1       4 039
+984.800F.ND        seuil, 0                                                                                    1         879
+984.800F.ND        seuil, 0                                                                                    1       2 069
+
+
+
+
+                 forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                        Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico           Page: 1
+  Débit optimisé                                                 Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 07:43
+                                                                                            CL01 unico
+
+                       forster 531.751F.51                  Forster UNICO, Acier Zinc-Magnésium
+                                                            Trait. surface:
+                       4 Pce á 6 000 mm                     Largeur: 70,0 mm / Hauteur: 70,0
+                                                            Chutes: 5 830 mm = 24,3 % (y compris les chutes
+                                                            restantes)
+       Chutes utilisables: 600 mm           Epaisseur lame de scie: 8 mm                              Chutes d'extr.: 40 mm
+Quantité Orientation              Débit          Longueur               Coupe              Position / Lot
+
+
+
+ 1x
+
+
+
+   1        G/3                 2 600,0              2 600,0         135° / 135°           Int 004b - Copie
+   1        H/6                 2 126,3              2 126,3         135° / 135°           Int 004b
+   1        H/6                   462,5                462,5          135° / 90°           Ext 011
+   1        D/2                   418,0                418,0          90° / 135°           Int 004b - Copie
+   1        D/2                   318,0                318,0          90° / 135°           Int 004b
+
+ 1x
+
+   1        G/3                 2 500,0              2 500,0         135° / 135°           Int 004b
+   1        H/6                 2 026,3              2 026,3         135° / 135°           Int 004b - Copie
+   1        B/4                   933,8                933,8          135° / 90°           Int 004b - Copie
+   1        B/3                   462,5                462,5          135° / 90°           Ext 011
+
+ 1x
+
+   1        D/1                 2 182,0              2 182,0         135° / 135°           Ext 011
+   1        G/2                 2 182,0              2 182,0         135° / 135°           Ext 011
+   1        B/4                 1 033,8              1 033,8          135° / 90°           Int 004b
+   1        B/5                   462,5                462,5          90° / 135°           Ext 011
+
+ 1x
+
+   1        H/8                   462,5                462,5          90° / 135°           Ext 011
+
+
+
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                          Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico          Page: 2
+  Débit optimisé                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+                       forster 531.752F.51                    Forster UNICO, Acier Zinc-Magnésium
+                                                              Trait. surface:
+                       1 Pce á 6 000 mm                       Largeur: 70,0 mm / Hauteur: 90,0
+                                                              Chutes: 3 497 mm = 58,3 % (y compris les chutes
+                                                              restantes)
+       Chutes utilisables: 600 mm             Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation                Débit          Longueur               Coupe              Position / Lot
+
+
+
+ 1x
+
+
+
+   1       La / 10                  983,8                983,8           90° / 90°           Int 004b
+   1       La / 10                  883,8                883,8           90° / 90°           Int 004b - Copie
+   1       Ha / 8                   368,0                368,0           90° / 90°           Int 004b - Copie
+   1       Ha / 8                   268,0                268,0           90° / 90°           Int 004b
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico         Page: 3
+  Débit optimisé                                                 Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 07:43
+                                                                                            CL01 unico
+
+                       forster 533.751F.51                  Forster UNICO, Acier Zinc-Magnésium
+                                                            Trait. surface:
+                       4 Pce á 6 000 mm                     Largeur: 70,0 mm / Hauteur: 65,0
+                                                            Chutes: 6 648 mm = 27,7 % (y compris les chutes
+                                                            restantes)
+       Chutes utilisables: 600 mm           Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation              Débit          Longueur               Coupe              Position / Lot
+
+ 1x
+
+   1        D/1                 2 282,0              2 282,0          90° / 135°           Ext 001 - Copie
+   1        G/2                 2 282,0              2 282,0          135° / 90°           Ext 001 - Copie
+   1        H/4                 1 192,5              1 192,5         135° / 135°           Ext 001 - Copie
+
+ 1x
+
+   1        D/1                 2 182,0              2 182,0          135° / 90°           Int 004b
+   1        D/1                 2 182,0              2 182,0          135° / 90°           Int 004b - Copie
+   1        H/4                   992,5                992,5         135° / 135°           Ext 001
+
+ 1x
+
+   1        G/2                 2 082,0              2 082,0          135° / 90°           Ext 001
+   1        D/1                 2 082,0              2 082,0          90° / 135°           Ext 001
+
+ 1x
+
+   1        H/7                 2 075,0              2 075,0         135° / 135°           Ext 011
+
+
+
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                          Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico         Page: 4
+  Débit optimisé                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+                       forster 533.752F.51                    Forster UNICO, Acier Zinc-Magnésium
+                                                              Trait. surface:
+                       6 Pce á 6 000 mm                       Largeur: 70,0 mm / Hauteur: 85,0
+                                                              Chutes: 6 436 mm = 17,9 % (y compris les chutes
+                                                              restantes)
+       Chutes utilisables: 600 mm             Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation                Débit          Longueur               Coupe              Position / Lot
+
+ 1x
+
+   1        D/5                   2 025,0              2 025,0         135° / 135°           Ext 001
+   1        G/6                   2 025,0              2 025,0         135° / 135°           Ext 001
+   1        H/8                     902,5                902,5         135° / 135°           Ext 001
+   1        B/7                     902,5                902,5         135° / 135°           Ext 001
+
+ 1x
+
+   1        B/7                   1 102,5              1 102,5         135° / 135°           Ext 001 - Copie
+
+ 1x
+
+   1        G/6                   2 225,0              2 225,0         135° / 135°           Ext 001 - Copie
+   1        B / 13                1 185,0              1 185,0         135° / 135°           Ext 011
+   1        H / 14                1 185,0              1 185,0         135° / 135°           Ext 011
+   1        La / 9                1 132,5              1 132,5          45° / 45°            Int 004b
+
+ 1x
+
+   1        D/5                   2 225,0              2 225,0         135° / 135°           Ext 001 - Copie
+   1        Ha / 7                2 202,0              2 202,0          90° / 45°            Int 004b
+   1        La / 9                1 132,5              1 132,5          45° / 45°            Int 004b - Copie
+
+ 1x
+
+   1        Ha / 7                2 202,0              2 202,0          90° / 45°            Int 004b - Copie
+   1        D / 15                2 125,0              2 125,0         135° / 135°           Ext 011
+   1        H/8                   1 102,5              1 102,5         135° / 135°           Ext 001 - Copie
+
+ 1x
+
+   1        D / 11                2 125,0              2 125,0         135° / 135°           Ext 011
+   1        G / 12                2 125,0              2 125,0         135° / 135°           Ext 011
+   1        H / 18                  820,0                820,0         135° / 135°           Ext 011
+   1        B / 17                  820,0                820,0         135° / 135°           Ext 011
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico         Page: 5
+  Débit optimisé                                                   Date:
+                                                                   Affaire:
+                                                                                              10/12/2026 / 07:43
+                                                                                              CL01 unico
+
+                       forster 533.753F.51                    Forster UNICO, Acier Zinc-Magnésium
+                                                              Trait. surface:
+                       4 Pce á 6 000 mm                       Largeur: 70,0 mm / Hauteur: 85,0
+                                                              Chutes: 4 961 mm = 20,7 % (y compris les chutes
+                                                              restantes)
+       Chutes utilisables: 600 mm             Epaisseur lame de scie: 8 mm                              Chutes d'extr.: 40 mm
+Quantité Orientation                Débit          Longueur               Coupe              Position / Lot
+
+ 1x
+
+   1       Ha / 9                 2 202,0              2 202,0          45° / 90°            Ext 011
+   1       Ha / 10                2 202,0              2 202,0          90° / 45°            Ext 011
+   1       B / 13                 1 002,5              1 002,5         135° / 135°           Int 004b
+
+ 1x
+
+   1        G / 12                2 125,0              2 125,0         135° / 135°           Int 004b
+   1        D / 11                2 125,0              2 125,0         135° / 135°           Int 004b
+   1        H / 14                1 002,5              1 002,5         135° / 135°           Int 004b
+
+ 1x
+
+   1        D / 11                2 125,0              2 125,0         135° / 135°           Int 004b - Copie
+   1        G / 12                2 125,0              2 125,0         135° / 135°           Int 004b - Copie
+   1        H / 14                1 002,5              1 002,5         135° / 135°           Int 004b - Copie
+
+ 1x
+
+   1        G / 16                2 125,0              2 125,0         135° / 135°           Ext 011
+   1        B / 13                1 002,5              1 002,5         135° / 135°           Int 004b - Copie
+
+
+
+
+                     forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                            Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico          Page: 6
+  Débit optimisé                                                 Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 07:43
+                                                                                            CL01 unico
+
+                       forster 901.335F.80                  Parclose aluminium, Aluminium
+                                                            Trait. surface:
+                       12 Pce á 6 000 mm                    Largeur: 30,0 mm / Hauteur: 20,0
+                                                            Chutes: 6 420 mm = 8,9 % (y compris les chutes
+                                                            restantes)
+       Chutes utilisables: 600 mm           Epaisseur lame de scie: 8 mm                              Chutes d'extr.: 40 mm
+Quantité Orientation              Débit          Longueur               Coupe              Position / Lot
+ 1x
+   1        G/2                 2 042,0              2 042,0           90° / 90°           Int 004b
+   1        D/1                 2 042,0              2 042,0           90° / 90°           Int 004b
+   1        D/1                 1 855,0              1 855,0           90° / 90°           Ext 001
+ 1x
+   1        D/1                 2 042,0              2 042,0           90° / 90°           Int 004b - Copie
+   1        G/2                 2 042,0              2 042,0           90° / 90°           Int 004b - Copie
+   1        G/2                 1 855,0              1 855,0           90° / 90°           Ext 001
+ 1x
+   2        G/2                 2 042,0              2 042,0           90° / 90°           Ext 011
+   1        H/8                 1 055,0              1 055,0           90° / 90°           Ext 011
+   1        H/4                   772,5                772,5           90° / 90°           Ext 001
+ 1x
+   1        G/2                 2 055,0              2 055,0           90° / 90°           Ext 001 - Copie
+   1        D/1                 2 055,0              2 055,0           90° / 90°           Ext 001 - Copie
+   1        B/7                 1 055,0              1 055,0           90° / 90°           Ext 011
+   1        B/3                   690,0                690,0           90° / 90°           Ext 011
+ 1x
+   2        D/1                 2 042,0              2 042,0           90° / 90°           Ext 011
+   1        H/4                   992,5                992,5           90° / 90°           Int 004b - Copie
+   1        B/3                   772,5                772,5           90° / 90°           Ext 001
+ 1x
+   1        G/2                 1 955,0              1 955,0           90° / 90°           Int 004b
+   1        D/1                 1 955,0              1 955,0           90° / 90°           Int 004b
+   1        B/3                   992,5                992,5           90° / 90°           Int 004b
+   1        B/3                   992,5                992,5           90° / 90°           Int 004b - Copie
+ 1x
+   1        D/1                 1 955,0              1 955,0           90° / 90°           Int 004b - Copie
+   1        G/2                 1 955,0              1 955,0           90° / 90°           Int 004b - Copie
+   1        D/1                 1 955,0              1 955,0           90° / 90°           Ext 011
+ 1x
+   1        D/5                 1 955,0              1 955,0           90° / 90°           Ext 011
+   1        G/2                 1 955,0              1 955,0           90° / 90°           Ext 011
+   1        G/6                 1 955,0              1 955,0           90° / 90°           Ext 011
+ 1x
+   1        H/4                   992,5                992,5           90° / 90°           Int 004b
+   2        B/3                   983,8                983,8           90° / 90°           Int 004b
+
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                          Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico          Page: 7
+  Débit optimisé                                                Date:
+                                                                Affaire:
+                                                                                           10/12/2026 / 07:43
+                                                                                           CL01 unico
+
+Quantité Orientation             Débit          Longueur               Coupe              Position / Lot
+   2        H/4                  983,8             983,8              90° / 90°           Int 004b
+   1        H/4                  972,5             972,5              90° / 90°           Ext 001 - Copie
+
+
+ 1x
+
+
+   1        B/3                  972,5                972,5           90° / 90°           Ext 001 - Copie
+   2        B/3                  883,8                883,8           90° / 90°           Int 004b - Copie
+   2        H/4                  883,8                883,8           90° / 90°           Int 004b - Copie
+   1        H/4                  872,5                872,5           90° / 90°           Int 004b - Copie
+   1        H/4                  412,5                412,5           90° / 90°           Ext 011
+
+
+ 1x
+
+
+   1        B/3                  872,5                872,5           90° / 90°           Int 004b
+   1        H/4                  872,5                872,5           90° / 90°           Int 004b
+   1        B/3                  872,5                872,5           90° / 90°           Int 004b - Copie
+   1        H/4                  690,0                690,0           90° / 90°           Ext 011
+   2        B/3                  412,5                412,5           90° / 90°           Ext 011
+   1        H/4                  412,5                412,5           90° / 90°           Ext 011
+   2        G/2                  328,0                328,0           90° / 90°           Int 004b - Copie
+   2        D/1                  328,0                328,0           90° / 90°           Int 004b - Copie
+ 1x
+   2        D/1                  228,0                228,0           90° / 90°           Int 004b
+   2        G/2                  228,0                228,0           90° / 90°           Int 004b
+
+
+
+
+                  forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                         Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico       Page: 8
+  Débit optimisé                                                 Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 07:43
+                                                                                            CL01 unico
+
+                       forster 963.302F.80                  renvois d'eau, Aluminium
+                                                            Trait. surface:
+                       1 Pce á 6 000 mm                     Largeur: 17,5 mm / Hauteur: 15,0
+                                                            Chutes: 4 095 mm = 68,3 % (y compris les chutes
+                                                            restantes)
+       Chutes utilisables: 600 mm           Epaisseur lame de scie: 8 mm                             Chutes d'extr.: 40 mm
+Quantité Orientation              Débit          Longueur               Coupe              Position / Lot
+ 1x
+   1          B                   952,5                952,5           90° / 90°           Int 004b
+   1          B                   952,5                952,5           90° / 90°           Int 004b - Copie
+
+
+
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                          Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico         Page: 9
+  Débit optimisé                                                 Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 07:43
+                                                                                            CL01 unico
+
+                       forster 984.800F.ND                  seuil
+                                                            Trait. surface:
+                       3 Pce á 3 000 mm                     Largeur: 70,0 mm / Hauteur: 17,0
+                                                            Chutes: 3 105 mm = 34,5 % (y compris les chutes
+                                                            restantes)
+       Chutes utilisables: 600 mm           Epaisseur lame de scie: 8 mm                              Chutes d'extr.: 40 mm
+Quantité Orientation              Débit          Longueur               Coupe              Position / Lot
+
+ 1x
+
+   1        B/4                 1 965,0              1 965,0           90° / 90°           Ext 011
+   1        B/5                   982,5                982,5           90° / 90°           Int 004b
+
+ 1x
+
+   1        B/3                 1 082,5              1 082,5           90° / 90°           Ext 001 - Copie
+   1        B/5                   982,5                982,5           90° / 90°           Int 004b - Copie
+
+ 1x
+
+   1        B/3                   882,5                882,5           90° / 90°           Ext 001
+
+
+
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                          Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico         Page: 10
+  Débit optimisé                                                 Date:
+                                                                 Affaire:
+                                                                                            10/12/2026 / 07:43
+                                                                                            CL01 unico
+
+                       forster 985.321F.ND                  recouvrement
+                                                            Trait. surface: Sans
+                       2 Pce á 3 000 mm                     Largeur: 50,0 mm / Hauteur: 7,4
+                                                            Chutes: 105 mm = 1,7 % (y compris les chutes restantes)
+       Chutes utilisables: 600 mm           Epaisseur lame de scie: 0 mm                             Chutes d'extr.: 0 mm
+Quantité Orientation              Débit          Longueur               Coupe              Position / Lot
+ 1x
+   1                            1 965,1              1 965,1           90° / 90°           Ext 011
+   1                              982,5                982,5           90° / 90°           Int 004b - Copie
+ 1x
+   1                            1 082,5              1 082,5           90° / 90°           Ext 001 - Copie
+   1                              982,5                982,5           90° / 90°           Int 004b
+   1                              882,5                882,5           90° / 90°           Ext 001
+
+
+
+
+                   forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                          Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico        Page: 11
+  Débit optimisé                                               Date:
+                                                               Affaire:
+                                                                                          10/12/2026 / 07:43
+                                                                                          CL01 unico
+
+
+Récapitulatif
+forster
+Numéro        Description                             Trait. surface        Quantité Longueur             Chutes   %
+                                                      Int./Ext.                         [mm]               [mm]
+531.751F.51   Forster UNICO                                                        4     6 000             5 836     24,3
+531.752F.51   Forster UNICO                                                        1     6 000             3 497     58,3
+533.751F.51   Forster UNICO                                                        4     6 000             6 648     27,7
+533.752F.51   Forster UNICO                                                        6     6 000             6 436     17,9
+533.753F.51   Forster UNICO                                                        4     6 000             4 961     20,7
+901.335F.80   Parclose aluminium                                                 12      6 000             6 427      8,9
+963.302F.80   renvois d'eau                                                        1     6 000             4 095     68,3
+984.800F.ND   seuil                                                                3     3 000             3 109     34,5
+985.321F.ND   recouvrement                            Sans                         2     3 000                 0      0,0
+
+
+
+
+                 forsterpro I Forster Systèmes de profilés SAS I FR-77127 Lieusaint I www.forstersystems.com
+                        Document édité par : Forster France le 10/12/2026 sous la référence : CL01 unico       Page: 12
+
