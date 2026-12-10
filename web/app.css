@@ -189,3 +189,7 @@ details.repliable > fieldset { margin-top: 6px; }
 .kb-intro p { margin: 0 0 6px; } .kb-intro ul { margin: 0 0 10px; }
 .t--serre td, .t--serre th { padding: 4px 8px; font-size: 13px; }
 .detail-ctl > td { background: var(--surface-050); }
+
+/* position exclue des documents */
+tr.exclue td:not(:first-child) { opacity: .45; }
+.chk-doc { width: 16px; height: 16px; cursor: pointer; }

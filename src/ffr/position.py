@@ -25,6 +25,7 @@ DEFAUT = {
     "vitrage": {"epaisseur": None, "description": "Sans vitrage", "parclose": None, "masse_m2": None,
                 "joint_int": None, "joint_ext": None},
     "sans": [], "ajouts": [], "statut": "brouillon", "notes": "",
+    "documents": True,   # False : position conservée dans l'affaire mais exclue de la génération des documents
     "traverses": [],   # traverses intermédiaires : [{"champ": id du champ, "cote": mm depuis le bas du champ}]
 }
 
@@ -58,6 +59,7 @@ def normaliser(p: dict) -> dict:
     for k in ("W", "H", "Hv", "Wvs", "Wvf"):
         p[k] = float(p[k] or 0)
     p["quantite"] = max(1, int(p["quantite"] or 1))
+    p["documents"] = p.get("documents") is not False
     p["paumelles"] = 2 if int(p["paumelles"] or 3) == 2 else 3
     f = cat.info_figure(p["figure"])
     if f["nb_vantaux"] == 1:

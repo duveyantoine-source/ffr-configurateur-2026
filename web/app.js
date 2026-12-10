@@ -309,10 +309,11 @@ function ongletPositions(s) {
   }
   $("#contenu").innerHTML = `
     ${s.erreurs.map((e) => `<div class="alerte">Position ${esc(e.repere)} non calculable : ${esc(e.erreur)}</div>`).join("")}
-    <table class="t"><thead><tr><th></th><th>Repère</th><th class="n">Qté</th><th>Série / figure</th><th>Dimensions L × H</th><th>Ferrures et remplissage</th>
+    <table class="t"><thead><tr><th title="Prendre en compte dans la génération des documents">Doc.</th><th></th><th>Repère</th><th class="n">Qté</th><th>Série / figure</th><th>Dimensions L × H</th><th>Ferrures et remplissage</th>
       <th>Statut</th><th class="n">Coût de revient unit.</th><th class="n">Prix de vente unit.</th><th class="n">Total</th><th></th></tr></thead>
     <tbody>${s.positions.map((c) => { const p = c.position; return `
-      <tr class="cliquable" data-id="${p.id}">
+      <tr class="cliquable${p.documents === false ? " exclue" : ""}" data-id="${p.id}">
+        <td><input type="checkbox" class="chk-doc" data-a="doc" ${p.documents === false ? "" : "checked"} title="Prendre en compte dans la génération des documents"></td>
         <td><div class="vignette">${c.svg}</div></td>
         <td><b>${esc(p.repere)}</b></td><td class="n">${p.quantite}</td>
         <td>${esc(p.serie)} · ${p.sens === "int" ? "ouverture intérieure" : "ouverture extérieure"} · figure ${esc(p.figure)}<div class="aide">${esc(c.figure.libelle)}</div></td>
@@ -326,13 +327,17 @@ function ongletPositions(s) {
           <button class="btn btn--off btn--petit" data-a="dupl" title="Dupliquer">Dupliquer</button>
           <button class="btn btn--danger btn--petit" data-a="suppr" title="Supprimer">✕</button></div></td>
       </tr>`; }).join("")}</tbody>
-    <tfoot><tr><td colspan="7">Total affaire (${s.positions.reduce((a, c) => a + c.position.quantite, 0)} châssis)</td>
+    <tfoot><tr><td colspan="8">Total affaire (${s.positions.reduce((a, c) => a + c.position.quantite, 0)} châssis)</td>
       <td class="n">${eur(s.total_cout_revient)}</td><td></td><td class="n">${eur(s.total_offre)}</td><td></td></tr></tfoot></table>
-    <p class="aide">Cliquez sur une position pour l'ouvrir. Le coût de revient intègre le taux de chute du débit optimisé global de l'affaire.</p>`;
+    <p class="aide">Cliquez sur une position pour l'ouvrir. Colonne « Doc. » : décochez une position pour l'exclure des documents (PDF, Excel, DXF, dossier) ; elle reste dans l'affaire et dans les totaux ci-dessus. Le coût de revient intègre le taux de chute du débit optimisé global de l'affaire.</p>`;
   $$("tr.cliquable").forEach((tr) => tr.onclick = async (e) => {
     const a = e.target.closest("[data-a]")?.dataset.a; const id = tr.dataset.id;
     if (!a) return (location.hash = `#/affaire/${pr.id}/position/${id}`);
     e.stopPropagation();
+    if (a === "doc") {
+      await api(`/projets/${pr.id}/positions/${id}`, { method: "PUT", body: { documents: e.target.checked } });
+      tr.classList.toggle("exclue", !e.target.checked); return;
+    }
     if (a === "dupl") { await api(`/projets/${pr.id}/positions/${id}/dupliquer`, { method: "POST" }); toast("Position dupliquée"); }
     if (a === "suppr") { if (!confirm("Supprimer cette position ?")) return; await api(`/projets/${pr.id}/positions/${id}`, { method: "DELETE" }); }
     if (a === "haut") {
@@ -352,6 +357,8 @@ function ongletDocuments(s) {
     ["bons", "Bons d'atelier", "Par position et par champ : profilés, coupes, parcloses, vitrages, ferrures, joints."],
     ["debit", "Débit optimisé", "Plan de coupe des barres optimisé sur l'ensemble des châssis de l'affaire, avec les chutes réutilisables."],
     ["plans", "Plans — élévations", "Élévation vue extérieure cotée, ferrures et remplissages, une page par position."],
+    ["parclosage_unico", "Parclosage Unico", "Composants de parclosage des positions Unico, regroupés par épaisseur de vitrage : récapitulatif, liste de coupe, détail par champ."],
+    ["parclosage_presto", "Parclosage Presto", "Composants de parclosage des positions Presto, regroupés par épaisseur de vitrage : récapitulatif, liste de coupe, détail par champ."],
   ];
   const blocs = docs.map(([k, t, d]) => {
     const [doc, q] = k.split("&");
@@ -359,14 +366,16 @@ function ongletDocuments(s) {
       <a class="btn btn--petit" target="_blank" href="/api/projets/${id}/documents/${doc}${q ? "?" + q : ""}">Ouvrir le PDF</a>
       <a class="btn btn--off btn--petit" href="/api/projets/${id}/documents/${doc}?telecharger=1${q ? "&" + q : ""}">Télécharger</a></div></div>`;
   }).join("");
+  const exclues = s.positions.filter((c) => c.position.documents === false);
   $("#contenu").innerHTML = `
-    ${s.positions.some((c) => c.position.statut !== "validée") ? `<div class="alerte">Certaines positions ne sont pas validées : les documents les incluent quand même.</div>` : ""}
+    ${exclues.length ? `<div class="alerte">${exclues.length} position${exclues.length > 1 ? "s" : ""} décochée${exclues.length > 1 ? "s" : ""}, exclue${exclues.length > 1 ? "s" : ""} des documents : ${exclues.map((c) => esc(c.position.repere)).join(", ")}.</div>` : ""}
+    ${s.positions.some((c) => c.position.statut !== "validée" && c.position.documents !== false) ? `<div class="alerte">Certaines positions ne sont pas validées : les documents les incluent quand même.</div>` : ""}
     <div class="docs">${blocs}
       <div class="doc"><b>Excel de l'affaire</b><span>Positions, nomenclature, besoin matière et débit (mise en page provisoire, en attendant le modèle Excel Forster).</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/excel">Télécharger .xlsx</a></div></div>
       <div class="doc"><b>Élévations DXF</b><span>Toutes les positions côte à côte, pour un logiciel de DAO, un calque par élément (dormant, vantail, vitrage, cotes…).</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/dxf">Télécharger .dxf</a></div></div>
-      <div class="doc" style="border-color:var(--brand-blue)"><b>Dossier complet</b><span>Les 5 PDF + Excel + DXF dans une archive.</span>
+      <div class="doc" style="border-color:var(--brand-blue)"><b>Dossier complet</b><span>Les PDF (dont parclosage Unico / Presto selon les séries présentes) + Excel + DXF dans une archive.</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/dossier">Télécharger .zip</a></div></div>
     </div>`;
 }

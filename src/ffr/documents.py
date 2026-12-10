@@ -1,4 +1,5 @@
-"""Documents PDF de l'affaire : offre, besoin matière, bons d'atelier, débit optimisé, plans d'élévation.
+"""Documents PDF de l'affaire : offre, besoin matière, bons d'atelier, débit optimisé, plans d'élévation,
+parclosage Unico et parclosage Presto (composants regroupés par épaisseur de vitrage).
 
 Chaque référence article est un lien cliquable vers sa page Docu Portal.
 """
@@ -440,10 +441,129 @@ def plans(affaire):
     return _construire("Plans — élévations", affaire, h, paysage=True)
 
 
+# ------------------------------------------------------------------ parclosage (une série par PDF)
+BOUTONS_PARCLOSE = ("906.579F.ND",)
+
+
+def _refs_parclosage(serie, pos):
+    """Références des composants de parclosage : parclose, joints de vitrage, pont de feuillure (abaque
+    data/vitrages.json, surcharges de la position comprises) et boutons de fixation des parcloses."""
+    vt = cat.vitrages()[serie]
+    refs = set(BOUTONS_PARCLOSE)
+    for src in [vt.get("roles", {})] + vt.get("lignes", []):
+        refs |= {v for k, v in src.items() if k in ("parclose", "joint_int", "joint_ext", "pont_feuillure") and v}
+    for v in vt.get("alternatives", {}).values():
+        refs |= set(v)
+    refs |= {pos["vitrage"].get(k) for k in ("parclose", "joint_int", "joint_ext") if pos["vitrage"].get(k)}
+    return refs
+
+
+def parclosage(affaire, serie):
+    """Bon de parclosage d'une série, regroupé par épaisseur de vitrage : récapitulatif des composants
+    (parcloses débitées, joints de vitrage, ponts de feuillure, boutons) puis détail par position et par champ."""
+    W = A4[0] - 30 * mm
+    calculs = [c for c in affaire["calculs"] if c["position"]["serie"] == serie]
+    nom_serie = {"unico": "forster unico", "presto": "forster presto"}.get(serie, serie)
+    h = [Paragraph(f"Parclosage {escape(nom_serie)}", S["titre"]), P(NOTA_FAB, "nota")]
+    if not calculs:
+        h.append(P(f"Aucune position {nom_serie} retenue pour les documents de cette affaire.", "txt"))
+        return _construire(f"Parclosage {serie.capitalize()}", affaire, h)
+    par_ep = {}
+    for c in calculs:
+        par_ep.setdefault(float(c["position"]["vitrage"]["epaisseur"]), []).append(c)
+    h.append(P("Épaisseurs de vitrage de l'affaire : " + ", ".join(f"{e:g} mm" for e in sorted(par_ep))
+               + ". Quantités = quantité par champ × nombre de champs identiques × quantité de la position.", "txt"))
+    for k, ep in enumerate(sorted(par_ep)):
+        if k:
+            h.append(PageBreak())
+        h.append(Paragraph(f"Vitrage {ep:g} mm", S["h2"]))
+        ligne = next((l for l in cat.vitrages()[serie]["lignes"] if float(l["epaisseur"]) == ep), None)
+        if ligne:
+            h.append(P(f"Abaque : parclose {ligne.get('parclose')} · joint intérieur {ligne.get('joint_int')} · "
+                       f"joint extérieur {ligne.get('joint_ext')}"
+                       + (f" · pont de feuillure {ligne['pont_feuillure']}" if ligne.get("pont_feuillure") else "")
+                       + f" ({ligne.get('statut', '')}, {ligne.get('source', '')})", "nota"))
+        else:
+            h.append(P(f"⚠ Épaisseur {ep:g} mm absente de l'abaque {serie} : composants repris de l'export par défaut, "
+                       "à vérifier.", "nota"))
+        recap, coupes, detail = {}, {}, []
+        for c in par_ep[ep]:
+            p, q = c["position"], c["position"]["quantite"]
+            refs = _refs_parclosage(serie, p)
+            for cid, pcs in c["champs"].items():
+                vit = [x for x in pcs if x["cat"] == "vitrage"]
+                comp = [x for x in pcs if x["cat"] == "parclose" or (x.get("ref") in refs and x["cat"] != "profile")]
+                if not vit and not any(x["cat"] == "parclose" for x in comp):
+                    continue
+                mult = max((x.get("mult") or 1) for x in pcs) if pcs else 1
+                for x in comp:
+                    m = (x.get("mult") or 1) * q
+                    r = recap.setdefault(x["ref"], {"designation": x.get("designation", ""), "pce": 0.0, "m": 0.0,
+                                                    "cat": x["cat"]})
+                    if x["cat"] == "parclose":
+                        n = (x.get("qte") or 1) * m
+                        r["pce"] += n
+                        r["m"] += n * float(x["longueur"]) / 1000
+                        cle = (x["ref"], float(x["longueur"]), tuple(x.get("coupe") or ()))
+                        coupes[cle] = coupes.get(cle, 0) + n
+                    elif x["cat"] == "joint":
+                        r["m"] += (x.get("metres") or 0) * m
+                    else:
+                        r["pce"] += (x.get("qte") or 1) * m
+                detail.append((p, cid, c["types_champs"].get(cid, ""), mult, vit, comp))
+        lg = []
+        for ref, r in sorted(recap.items(), key=lambda kv: ({"parclose": 0, "joint": 1}.get(kv[1]["cat"], 2), kv[0])):
+            qte = (f"{r['pce']:g} pce · {nb(r['m'], 2)} m" if r["cat"] == "parclose"
+                   else f"{nb(r['m'], 2)} m" if r["cat"] == "joint" else f"{r['pce']:g} pce")
+            lg.append([ref_section(ref, 8 * mm) if r["cat"] == "parclose" else ref_lien(ref), P(r["designation"]),
+                       P(qte, "petit_d")])
+        h += [Paragraph("Récapitulatif des composants", S["h3"]),
+              tableau(["Numéro", "Description", "Quantité"], lg, [36 * mm, W - 36 * mm - 36 * mm, 36 * mm], droites=(2,))]
+        if coupes:
+            lg = [[ref_lien(ref), P(nb(L, 1), "petit_d"), P(" - ".join(f"{a}°" for a in cp)), P(f"{n:g}", "petit_d")]
+                  for (ref, L, cp), n in sorted(coupes.items(), key=lambda kv: (kv[0][0], -kv[0][1]))]
+            h += [Paragraph("Liste de coupe des parcloses (toutes positions)", S["h3"]),
+                  tableau(["Numéro", "Longueur [mm]", "Coupe", "Pièces"], lg, [36 * mm, 30 * mm, 30 * mm, 24 * mm],
+                          droites=(1, 3))]
+        h.append(Paragraph("Détail par position et par champ", S["h3"]))
+        for p, cid, t, mult, vit, comp in detail:
+            bloc = [Paragraph(f"<b>{escape(p['repere'])}</b> × {p['quantite']} — "
+                                f"{escape(TITRES_CHAMP.get(t, t.capitalize()))} champ {escape(str(cid))}"
+                                + (f" (× {mult})" if mult > 1 else ""), S["txt"])]
+            lg = []
+            for x in vit:
+                lg.append([P(f"{x.get('qte', 1):g} Pce"), P("vitrage"), P(x["designation"]),
+                           P(f"{nb(x['largeur'], 0)} x {nb(x['hauteur'], 0)}", "petit_d"), P("")])
+            for x in comp:
+                if x["cat"] == "parclose":
+                    lg.append([P(f"{x.get('qte', 1):g} Pce"), ref_lien(x["ref"]), P(x["designation"]),
+                               P(nb(x["longueur"], 1), "petit_d"),
+                               P(" - ".join(f"{a}°" for a in (x.get("coupe") or [])) + f" {x.get('orientation') or ''}")])
+                elif x["cat"] == "joint":
+                    lg.append([P(f"{nb(x['metres'], 2)} m"), ref_lien(x["ref"]), P(x["designation"]), P(""), P("")])
+                else:
+                    lg.append([P(f"{x.get('qte', 1):g} pce"), ref_lien(x["ref"]), P(x["designation"]), P(""), P("")])
+            bloc.append(tableau(["Quantité", "Numéro", "Description", "Long. / cotes [mm]", "Coupe / orient."], lg,
+                                [18 * mm, 26 * mm, W - 18 * mm - 26 * mm - 30 * mm - 28 * mm, 30 * mm, 28 * mm],
+                                droites=(3,)))
+            h += [KeepTogether(bloc), Spacer(1, 2 * mm)]
+    return _construire(f"Parclosage {serie.capitalize()}", affaire, h)
+
+
+def parclosage_unico(affaire):
+    return parclosage(affaire, "unico")
+
+
+def parclosage_presto(affaire):
+    return parclosage(affaire, "presto")
+
+
 DOCUMENTS = {
     "offre": ("Offre", offre),
     "matiere": ("Besoin matiere", besoin_matiere),
     "bons": ("Bons d'atelier", bons_atelier),
     "debit": ("Debit optimise", debit),
     "plans": ("Plans", plans),
+    "parclosage_unico": ("Parclosage Unico", parclosage_unico),
+    "parclosage_presto": ("Parclosage Presto", parclosage_presto),
 }

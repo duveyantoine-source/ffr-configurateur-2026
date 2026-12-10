@@ -109,7 +109,9 @@ def document(a, doc, requete):
     if doc == "dossier":
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
-            for _, (titre, f) in DOCUMENTS.items():
+            for k, (titre, f) in DOCUMENTS.items():
+                if k.startswith("parclosage_") and not any(c["position"]["serie"] == k[11:] for c in a["calculs"]):
+                    continue   # pas de position de cette série : pas de PDF de parclosage
                 z.writestr(f"{nom} - {titre}.pdf", f(a))
             z.writestr(f"{nom} - affaire.xlsx", classeur(a))
             z.writestr(f"{nom} - elevations.dxf", dxf(a["calculs"]))
@@ -247,6 +249,10 @@ def _router(m, seg, rq, d, stock):
         c = next(c for c in a["calculs"] if c["position"]["id"] == pos["id"])
         return Reponse.json(_resume_calcul(c))
     if action == "documents" and n == 4 and m == "GET":
+        # seules les positions cochées « documents » entrent dans les PDF, l'Excel, le DXF et le dossier
+        pr = {**pr, "positions": [p for p in pr["positions"] if p.get("documents") is not False]}
+        if not pr["positions"]:
+            return Reponse.erreur("aucune position cochée pour les documents")
         return document(calculer_affaire(pr), seg[3], rq)
     if action == "positions":
         if n == 3 and m == "POST":

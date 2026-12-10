@@ -22,6 +22,10 @@ python app/serveur.py          # http://localhost:8765   (Windows : double-clic 
 | Bons d'atelier (PDF) | par position et par champ : profilés, coupes, orientations, parcloses, vitrages, ferrures, joints |
 | Débit optimisé (PDF) | optimisation globale multi-châssis, barres dessinées, chutes réutilisables |
 | Plans (PDF) | élévation vue extérieure cotée + ferrures + remplissages |
+| Parclosage Unico / Parclosage Presto (PDF) | par épaisseur de vitrage : récapitulatif des composants (parcloses, joints de vitrage, ponts de feuillure, boutons), liste de coupe des parcloses, détail par position et par champ |
+
+Page Positions de l'affaire : la case **Doc.** de chaque position indique si elle entre dans la génération des documents
+(PDF, Excel, DXF, dossier). Une position décochée reste dans l'affaire.
 | Excel | positions, nomenclature, besoin matière, débit (format provisoire : `src/ffr/excel.py`) |
 | DXF | élévations de toutes les positions (calques DORMANT / VANTAIL / VITRAGE / COTES) |
 
