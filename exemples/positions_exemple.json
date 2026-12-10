@@ -1,0 +1,4 @@
+[
+  {"repere": "P01", "serie": "unico", "sens": "int", "figure": "003", "W": 1800, "H": 2157, "Hv": 2100, "Wvs": 1000, "Wvf": 0, "qte": 2},
+  {"repere": "P02", "serie": "presto", "sens": "ext", "figure": "001", "W": 1073, "H": 2170, "Hv": 2120, "Wvs": 993}
+]

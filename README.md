@@ -54,3 +54,7 @@ Voir `docs/rapport_verification.md` : 77 positions, 4 359 lignes comparées, **0
 Les écarts « expliqués » viennent de l'export standard du 30/11/2026, antérieur à la mise à jour de la base LogiKal
 (joints 985.304/985.305 inversés sur vantail Unico, 987702 remplacé par 987.004/005/006, une seule pièce d'étanchéité
 985.631 ou 985.632 selon le côté du semi-fixe).
+
+## Exports
+
+- `python -m ffr.export_zusatzartikel exemples/positions_exemple.json -o zusatzartikel.xlsx` : liste Zusatzartikel (import LogiKal), voir `docs/methode.md`.

@@ -84,3 +84,21 @@ retient la combinaison de rouleaux la moins chère couvrant le besoin (à implé
 `data/packs_quincaillerie.json`, depuis « Serrure pour solution special V6.xlsx » (feuille Batimat eff, 9 configurations Unico) :
 critères (série, classement, verrouillage, contrôle d'accès, organe extérieur, anti-panique), articles du vantail principal
 par plage de hauteur de feuillure, articles du vantail secondaire, notes.
+
+## Export « Zusatzartikel » (import LogiKal)
+
+Gabarit : `sources/export/2020 - Import - EN - Zusatzartikel.xlsx` (16 colonnes, listes en `Tabelle2`).
+Module : `src/ffr/export_zusatzartikel.py` — `python -m ffr.export_zusatzartikel positions.json -o sortie.xlsx [--vitrages] [--detail] [--format-ref catalogue] [--couleur X]`.
+
+| Pièce moteur | Lenght [mm] | Quantity | Per Meter | Formula | Location | Angles | Price |
+|---|---|---|---|---|---|---|---|
+| profilé / parclose | longueur de coupe | qté × mult × qté position | 1 | Fixed Length | H→Top, B→Bottom, G→Left, D→Right, Ha→Free | coupe LogiKal (90/135) | €/m |
+| joint | mètres × 1000 (cumul par réf.) | qté position | 1 | Fixed Length | Free | — | €/m |
+| accessoire / ferrure | 0 | quantité | 1 si article au mètre | Fixed Length | Free | — | €/pce |
+| vitrage (option) | largeur | quantité | — | Fixed Length | Free | — | vide |
+
+Vitrage : Formula 2 = Fixed Height, Length 2 = hauteur (article de surface, réf. paramétrable, `VITRAGE` par défaut).
+Assembly Name = repère de position. Lignes identiques regroupées par position (sauf `--detail`).
+Contrôle préalable : cotes incohérentes avec les liens du gabarit (Wv = W − c, Hv = H − c) → erreur.
+
+À confirmer côté LogiKal : format du n° d'article attendu (réf. pointée ou n° catalogue compact), valeur de « Per Meter » (1 / Yes), usage de « Extension ».
