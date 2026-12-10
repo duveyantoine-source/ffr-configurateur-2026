@@ -1509,17 +1509,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -964.0,
-    "formule": "W - 964",
+    "constante": 80.0,
+    "formule": "Wvs + Wvf + 80",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -2347,17 +2348,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -964.0,
-    "formule": "W - 964",
+    "constante": 80.0,
+    "formule": "Wvs + Wvf + 80",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -5794,17 +5796,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -1927.0,
-    "formule": "W - 1927",
+    "constante": 80.0,
+    "formule": "Wvs + Wvf + 80",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -15722,17 +15725,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -964.0,
-    "formule": "W - 964",
+    "constante": 50.0,
+    "formule": "Wvs + Wvf + 50",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -20086,17 +20090,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -964.0,
-    "formule": "W - 964",
+    "constante": 80.0,
+    "formule": "Wvs + Wvf + 80",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -20924,17 +20929,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -964.0,
-    "formule": "W - 964",
+    "constante": 80.0,
+    "formule": "Wvs + Wvf + 80",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -24425,17 +24431,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -1927.0,
-    "formule": "W - 1927",
+    "constante": 80.0,
+    "formule": "Wvs + Wvf + 80",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -34340,17 +34347,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -964.0,
-    "formule": "W - 964",
+    "constante": 50.0,
+    "formule": "Wvs + Wvf + 50",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -38989,17 +38997,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -933.5,
-    "formule": "W - 933.5",
+    "constante": 90.0,
+    "formule": "Wvs + Wvf + 90",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -39937,17 +39946,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -933.5,
-    "formule": "W - 933.5",
+    "constante": 90.0,
+    "formule": "Wvs + Wvf + 90",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -43945,17 +43955,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -1907.5,
-    "formule": "W - 1907.5",
+    "constante": 90.0,
+    "formule": "Wvs + Wvf + 90",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -55725,17 +55736,18 @@
     "mult": 1,
     "present": "2/2",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -925.0,
-    "formule": "W - 925",
+    "constante": 70.0,
+    "formule": "Wvs + Wvf + 70",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "validée"
+    "origine": "corrigée",
+    "statut": "validée",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -60715,17 +60727,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -933.5,
-    "formule": "W - 933.5",
+    "constante": 90.0,
+    "formule": "Wvs + Wvf + 90",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -61690,17 +61703,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -933.5,
-    "formule": "W - 933.5",
+    "constante": 90.0,
+    "formule": "Wvs + Wvf + 90",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -65805,17 +65819,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -1907.5,
-    "formule": "W - 1907.5",
+    "constante": 90.0,
+    "formule": "Wvs + Wvf + 90",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",
@@ -77950,17 +77965,18 @@
     "mult": 1,
     "present": "1/1",
     "coefs": {
-     "W": 1.0,
+     "W": 0.0,
      "H": 0.0,
      "Hv": 0.0,
-     "Wvs": 0.0,
-     "Wvf": 0.0
+     "Wvs": 1.0,
+     "Wvf": 1.0
     },
-    "constante": -925.0,
-    "formule": "W - 925",
+    "constante": 70.0,
+    "formule": "Wvs + Wvf + 70",
     "ecart_max": 0.0,
-    "origine": "gabarit",
-    "statut": "déduite"
+    "origine": "corrigée",
+    "statut": "déduite",
+    "note": "traverse haute de la zone porte : dépend des vantaux (formule W - c déduite d'une seule largeur de châssis)"
    },
    {
     "champ": "0",

@@ -52,3 +52,23 @@ def test_imposte_plus_haute_ne_change_pas_la_porte(g):
     a = calculer(*g.split("|"), p["W"], p["H"], p["Hv"], p["Wvs"], p["Wvf"])
     b = calculer(*g.split("|"), p["W"], p["H"] + 300, p["Hv"], p["Wvs"], p["Wvf"])
     assert _porte(a, g) == _porte(b, g)
+
+
+CORRIGEES = sorted(g for g, x in R.items() if any(e.get("origine") == "corrigée" for e in x["pieces"]))
+
+
+def test_traverses_hautes_corrigees():
+    assert len(CORRIGEES) == 16
+
+
+@pytest.mark.parametrize("g", CORRIGEES)
+def test_fixe_plus_large_ne_change_pas_le_dessus_de_porte(g):
+    """La traverse haute de la zone porte (dormant H) ne dépend que des vantaux, pas de la largeur des fixes."""
+    p = _std(g)
+    a = calculer(*g.split("|"), p["W"], p["H"], p["Hv"], p["Wvs"], p["Wvf"])
+    b = calculer(*g.split("|"), p["W"] + 400, p["H"], p["Hv"], p["Wvs"], p["Wvf"])
+    c = calculer(*g.split("|"), p["W"], p["H"], p["Hv"], p["Wvs"] + 100, p["Wvf"])
+    ns = {e["n"] for e in R[g]["pieces"] if e.get("origine") == "corrigée"}
+    n7 = lambda r: [x["longueur"] for x in r["champs"]["0"] if x.get("n") in ns and x.get("orientation") == "H"]  # noqa: E731
+    assert n7(a) == n7(b) and len(n7(a)) == 1
+    assert n7(c)[0] == n7(a)[0] + 100
