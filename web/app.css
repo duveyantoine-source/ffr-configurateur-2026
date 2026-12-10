@@ -151,3 +151,5 @@ details.repliable > fieldset { margin-top: 6px; }
   border-radius: 50%; border: 1px solid #b42318; background: #fff; color: #b42318; cursor: pointer; }
 .suppr-traverse:hover { background: #b42318; color: #fff; }
 .dessin rect[data-traverse] { fill: #c3ccd8; }
+.ref-section { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ref-section img { width: 30px; height: 30px; object-fit: contain; background: #fff; border: 1px solid var(--border-200); border-radius: 3px; }

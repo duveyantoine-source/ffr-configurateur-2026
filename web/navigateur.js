@@ -9,6 +9,8 @@ const FICHIERS = [
   "src/ffr/elevation.py", "src/ffr/excel.py", "src/ffr/routeur.py", "src/ffr/navigateur.py",
   "regles/gabarits.json", "regles/joints.json", "regles/boutons.json", "regles/figures.json",
   "data/articles.json", "data/packs_quincaillerie.json", "data/vitrages.json", "web/assets/logo-forster.png",
+  // images de section des profilés (outils/sections_dxf.py)
+  "web/assets/profils/index.json", "web/assets/profils/032800.png", "web/assets/profils/032803.png", "web/assets/profils/032805.png", "web/assets/profils/032851.png", "web/assets/profils/032852.png", "web/assets/profils/032855.png", "web/assets/profils/531751.png", "web/assets/profils/531752.png", "web/assets/profils/533751.png", "web/assets/profils/533752.png", "web/assets/profils/533753.png", "web/assets/profils/901335.png", "web/assets/profils/963302.png", "web/assets/profils/984800.png",
 ];
 
 window.FFR_PY = {

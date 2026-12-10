@@ -274,6 +274,10 @@ def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float):
             xa, ya = T(a, b)
             if k == "text_v":
                 c.saveState(); c.translate(xa, ya); c.rotate(90); c.drawCentredString(0, 0, txt); c.restoreState()
+            elif anc == "end":
+                c.drawRightString(xa, ya, txt)
+            elif anc == "start":
+                c.drawString(xa, ya, txt)
             else:
                 c.drawCentredString(xa, ya, txt)
 

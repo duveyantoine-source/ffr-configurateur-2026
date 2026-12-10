@@ -137,3 +137,18 @@ def test_traverses_dans_documents_et_dxf(tmp_path):
     assert not a["erreurs"]
     for doc in ("bons", "plans", "matiere", "debit"):
         assert DOCUMENTS[doc][1](a)[:4] == b"%PDF"
+
+
+# ------------------------------------------------------------------ images de section
+def test_images_de_section_des_profiles():
+    from ffr import catalogue as cat
+    g = cat.gabarits()
+    refs = {e["ref"] for x in g.values() for e in x["pieces"] if e["cat"] in ("profile", "parclose")}
+    sans = sorted(r for r in refs if not cat.image_section(r))
+    assert sans == ["985.321F.ND"]           # cache EPDM : pas de DXF dans sources/dxf
+    assert cat.image_section("533.752F.51").name == "533752.png"
+    assert cat.image_section("533752") == cat.image_section("533.752F.51")
+    # toutes les images sont chargées par la version navigateur (Pyodide)
+    nav = (Path(__file__).resolve().parents[1] / "web/navigateur.js").read_text()
+    for nom in set(cat._index_sections().values()):
+        assert f"web/assets/profils/{nom}" in nav

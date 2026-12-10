@@ -89,6 +89,7 @@ def catalogue_json():
         "classements": {"effraction": ["", "CR2", "CR3"], "feu": ["", "E30", "EI30", "EI60", "EI90"]},
         "docuportal_base": config()["docuportal_base"],
         "couts_defaut": config()["couts_defaut"],
+        "sections": {k: "assets/profils/" + v for k, v in cat._index_sections().items()},
         "articles": {k: {"designation": v.get("designation"), "prix": v.get("prix"), "unite": v.get("unite_prix")}
                      for k, v in cat.articles().items()},
     }

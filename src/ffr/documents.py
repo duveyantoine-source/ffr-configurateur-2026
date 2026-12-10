@@ -16,6 +16,9 @@ from reportlab.lib.units import mm
 from reportlab.platypus import (BaseDocTemplate, CondPageBreak, Flowable, Frame, KeepTogether, NextPageTemplate,
                                 PageBreak, PageTemplate, Paragraph, Spacer, Table, TableStyle)
 
+from reportlab.platypus import Image as ImageRL
+
+from . import catalogue as cat
 from .config import config, lien_docuportal
 from .elevation import dessiner_pdf
 from .observations import RACINE
@@ -66,6 +69,19 @@ def ref_lien(ref, style="petit"):
         return Paragraph("", S[style])
     url = lien_docuportal(ref)
     return Paragraph(f'<a href="{escape(url)}" color="#1a0df4"><u>{escape(str(ref))}</u></a>', S[style])
+
+
+def ref_section(ref, taille=9 * mm, style="petit"):
+    """Référence cliquable précédée de la petite image de section du profilé (comme les documents LogiKal)."""
+    img = cat.image_section(ref)
+    if not img:
+        return ref_lien(ref, style)
+    t = Table([[ImageRL(str(img), width=taille, height=taille), ref_lien(ref, style)]],
+              colWidths=[taille + 1.5 * mm, None], hAlign="LEFT")
+    t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0),
+                           ("RIGHTPADDING", (0, 0), (-1, -1), 0), ("TOPPADDING", (0, 0), (-1, -1), 0),
+                           ("BOTTOMPADDING", (0, 0), (-1, -1), 0)]))
+    return t
 
 
 def P(txt, style="petit"):
@@ -242,13 +258,14 @@ def besoin_matiere(affaire):
     W = A4[0] - 30 * mm
     h = [Paragraph("Besoin matière", S["titre"]), P(f"Nom affaire : {affaire['projet']['nom']}", "txt"),
          Spacer(1, 2 * mm), Paragraph(escape(DISPO), S["bleu"]), P(NOTA_OFFRE, "nota")]
-    larg = [30 * mm, 26 * mm, W - 30 * mm - 26 * mm - 22 * mm * 3 - 18 * mm, 22 * mm, 18 * mm, 22 * mm, 22 * mm]
+    larg = [28 * mm, 34 * mm, W - 28 * mm - 34 * mm - 22 * mm * 3 - 18 * mm, 22 * mm, 18 * mm, 22 * mm, 22 * mm]
     for sec, items in m["sections"].items():
         if not items:
             continue
         lg = []
         for x in items:
-            lg.append([P(x["conditionnement"]), ref_lien(x["ref"]), P(x["designation"]),
+            lg.append([P(x["conditionnement"]), ref_section(x["ref"], 11 * mm) if sec == "Profilés" else ref_lien(x["ref"]),
+                       P(x["designation"]),
                        P(f"{nb(x['necessaire'], 2)} {x['unite']}", "petit_d"),
                        P(f"{nb(x.get('taux_chute', 0) * 100, 1)} %" if "taux_chute" in x else "", "petit_d"),
                        P(eur(x["prix_unitaire"]), "petit_d"), P(eur(x["total"]), "petit_d")])
@@ -307,12 +324,12 @@ def bons_atelier(affaire):
                                + (f" (× {mult})" if mult > 1 else ""), S["h3"]))
             prof = [x for x in pcs if x["cat"] in ("profile", "parclose")]
             if prof:
-                lg = [[P(f"{x.get('qte', 1):g} Pce"), ref_lien(x["ref"]), P(x["designation"]),
+                lg = [[P(f"{x.get('qte', 1):g} Pce"), ref_section(x["ref"], 8 * mm), P(x["designation"]),
                        P(nb(x["longueur"], 1), "petit_d"),
                        P(" - ".join(f"{a}°" for a in (x.get("coupe") or [])), "petit"),
                        P(f"{x.get('orientation') or ''}/{x.get('n') or ''}".strip("/"), "petit")] for x in prof]
                 h.append(tableau(["Quantité", "Numéro", "Description", "Longueur [mm]", "Coupe", "Orient. / N°"], lg,
-                                 [16 * mm, 26 * mm, W - 16 * mm - 26 * mm - 24 * mm - 26 * mm - 20 * mm, 24 * mm, 26 * mm, 20 * mm],
+                                 [16 * mm, 32 * mm, W - 16 * mm - 32 * mm - 24 * mm - 26 * mm - 20 * mm, 24 * mm, 26 * mm, 20 * mm],
                                  droites=(3,)))
             vit = [x for x in pcs if x["cat"] == "vitrage"]
             if vit:
@@ -348,16 +365,20 @@ def debit(affaire):
     h.append(tableau(["Numéro", "Description", "Quantité", "Longueur [mm]"], lg or [[P("—"), P(""), P(""), P("")]],
                      [30 * mm, W - 30 * mm - 40 * mm, 18 * mm, 22 * mm], droites=(2, 3)))
     h.append(Paragraph("Synthèse", S["h2"]))
-    lg = [[ref_lien(pr["ref"]), P(pr["designation"]), P(f"{pr['nb_barres']} x {pr['longueur_barre']:.0f}", "petit_d"),
+    lg = [[ref_section(pr["ref"], 8 * mm), P(pr["designation"]), P(f"{pr['nb_barres']} x {pr['longueur_barre']:.0f}", "petit_d"),
            P(pr["nb_pieces"], "petit_d"), P(nb(pr["metres_necessaires"], 2), "petit_d"),
            P(f"{nb(pr['taux_chute'] * 100, 1)} %", "petit_d")] for pr in d["profils"]]
     h.append(tableau(["Numéro", "Description", "Barres", "Pièces", "Nécessaire [m]", "Chutes"], lg,
-                     [28 * mm, W - 28 * mm - 26 * mm - 14 * mm - 24 * mm - 16 * mm, 26 * mm, 14 * mm, 24 * mm, 16 * mm],
+                     [32 * mm, W - 32 * mm - 26 * mm - 14 * mm - 24 * mm - 16 * mm, 26 * mm, 14 * mm, 24 * mm, 16 * mm],
                      droites=(2, 3, 4, 5)))
     for pr in d["profils"]:
-        h += [PageBreak(),
-              Paragraph(f'forster <a href="{escape(lien_docuportal(pr["ref"]))}" color="#1a0df4"><u>{escape(pr["ref"])}</u></a>'
-                        f" — {escape(pr['designation'])}", S["h2"]),
+        titre = Paragraph(f'forster <a href="{escape(lien_docuportal(pr["ref"]))}" color="#1a0df4"><u>{escape(pr["ref"])}</u></a>'
+                          f" — {escape(pr['designation'])}", S["h2"])
+        img = cat.image_section(pr["ref"])
+        if img:
+            titre = Table([[ImageRL(str(img), width=16 * mm, height=16 * mm), titre]], colWidths=[19 * mm, W - 19 * mm],
+                          style=TableStyle([("VALIGN", (0, 0), (-1, -1), "MIDDLE"), ("LEFTPADDING", (0, 0), (-1, -1), 0)]))
+        h += [PageBreak(), titre,
               P(f"{pr['nb_barres']} Pce à {pr['longueur_barre']:.0f} mm · chutes {nb(pr['taux_chute'] * 100, 1)} % · "
                 f"chutes utilisables ≥ {prm['chute_reutilisable']:.0f} mm · épaisseur lame de scie {prm['trait_scie']:g} mm · "
                 f"chute d'extrémité {prm['chute_extremite']:g} mm", "nota")]

@@ -39,8 +39,10 @@ function toast(msg) {
   clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), 2500);
 }
 
-function lienRef(ref) {
+function lienRef(ref, avecSection = false) {
   if (!ref) return "";
+  const img = avecSection && CAT.sections ? (CAT.sections[ref] || CAT.sections[CAT.articles[ref]?.ref]) : null;
+  if (img) return `<span class="ref-section"><img src="${esc(img)}" alt="" loading="lazy" title="Section ${esc(ref)}">${lienRef(ref)}</span>`;
   return `<a class="ref" href="${esc(CAT.docuportal_base + ref)}" target="_blank" rel="noopener" title="Ouvrir dans Docu Portal">${esc(ref)}</a>`;
 }
 
@@ -291,7 +293,7 @@ function ongletMatiere(s) {
   const m = s.matiere;
   const sec = Object.entries(m.sections).filter(([, v]) => v.length).map(([k, v]) => `
     <h3>${k}</h3><table class="t"><thead><tr><th>Conditionnement</th><th>Référence</th><th>Désignation</th><th class="n">Nécessaire</th><th class="n">Prix U</th><th class="n">Total</th></tr></thead>
-    <tbody>${v.map((x) => `<tr><td>${esc(x.conditionnement)}</td><td>${lienRef(x.ref)}</td><td>${esc(x.designation)}</td>
+    <tbody>${v.map((x) => `<tr><td>${esc(x.conditionnement)}</td><td>${lienRef(x.ref, k === "Profilés")}</td><td>${esc(x.designation)}</td>
       <td class="n">${nb(x.necessaire, 2)} ${x.unite}</td><td class="n">${eur(x.prix_unitaire)}</td><td class="n">${eur(x.total)}</td></tr>`).join("")}</tbody>
     <tfoot><tr><td colspan="5">Somme ${k.toLowerCase()}</td><td class="n">${eur(m.totaux[k])}</td></tr></tfoot></table>`).join("");
   $("#contenu").innerHTML = `${m.alertes.map((a) => `<div class="alerte">${esc(a)}</div>`).join("")}
@@ -302,7 +304,7 @@ function ongletMatiere(s) {
 function ongletDebit(s) {
   $("#contenu").innerHTML = `<table class="t"><thead><tr><th>Référence</th><th>Désignation</th><th class="n">Barres</th><th class="n">Pièces</th>
     <th class="n">Nécessaire</th><th class="n">Chute</th><th>Chutes réutilisables (mm)</th></tr></thead>
-    <tbody>${s.debit.map((d) => `<tr><td>${lienRef(d.ref)}</td><td>${esc(d.designation)}</td><td class="n">${d.nb_barres} × ${nb(d.longueur_barre)}</td>
+    <tbody>${s.debit.map((d) => `<tr><td>${lienRef(d.ref, true)}</td><td>${esc(d.designation)}</td><td class="n">${d.nb_barres} × ${nb(d.longueur_barre)}</td>
       <td class="n">${d.nb_pieces}</td><td class="n">${nb(d.metres_necessaires, 2)} m</td><td class="n">${nb(d.taux_chute * 100, 1)} %</td>
       <td class="aide">${d.chutes_restantes.map((x) => nb(x)).join(", ") || "—"}</td></tr>`).join("")}</tbody></table>
     <p class="aide">Plan de coupe détaillé : onglet Documents → Débit optimisé. Paramètres (trait de scie, chutes) : onglet Paramètres.</p>`;
@@ -722,7 +724,7 @@ function rendreDetail() {
         const cote = x.cat === "vitrage" ? `${nb(x.largeur)} × ${nb(x.hauteur)}` : x.longueur != null ? nb(x.longueur, 1) : "";
         const co = x.coupe ? `${x.coupe.join("°/")}° · ${x.orientation || ""}` : (x.origine || "");
         const sub = x.ref_standard ? ` <span class="aide" title="remplace ${esc(x.ref_standard)}">(subst.)</span>` : "";
-        return `<tr><td>${q}</td><td>${lienRef(x.ref)}${sub}</td><td>${esc(x.designation)}</td><td class="n">${cote}</td><td class="aide">${esc(co)}</td></tr>`;
+        return `<tr><td>${q}</td><td>${lienRef(x.ref, x.cat === "profile" || x.cat === "parclose")}${sub}</td><td>${esc(x.designation)}</td><td class="n">${cote}</td><td class="aide">${esc(co)}</td></tr>`;
       }).join("")}</tbody></table>`;
   }).join("");
 }
