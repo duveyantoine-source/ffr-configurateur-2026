@@ -53,7 +53,89 @@ def _boutons(table, longueurs):
     return tot
 
 
-def calculer(serie, sens, figure, W, H, Hv, Wvs, Wvf=0.0, paumelles=3, sans=()):
+# Traverse intermédiaire : profilé en T du dormant de la série (celui des impostes des gabarits LogiKal, orientation La)
+PROFIL_TRAVERSE = {"unico": "533.752F.51", "presto": "032.803F.50"}
+FACE_TRAVERSE = 50.0          # largeur vue du T 20/50
+FACE_CADRE = 50.0             # largeur vue indicative des profilés de cadre (schéma d'élévation)
+JEU_H = {"unico": 57.0, "presto": 50.0}   # hauteur vantail -> hauteur de la zone porte (gabarits)
+MARGE_VITRAGE_MIN = 100.0     # hauteur mini d'un volume de vitrage scindé
+
+
+def hauteur_champ(g, cid, p, serie):
+    """Hauteur de la zone d'un champ vitré (mm), mesurée comme sur l'élévation : vantail, fixe latéral ou imposte."""
+    pcs = [e for e in g["pieces"] if e["champ"] == cid]
+    if not pcs:
+        return None
+    if pcs[0]["type_champ"] == "porte":
+        return p["Hv"]
+    vh = next((e for e in pcs if e["cat"] == "vitrage_h" and "coefs" in e), None)
+    if vh and vh["coefs"]["H"]:
+        return p["H"] - p["Hv"] - JEU_H[serie]       # imposte
+    return p["Hv"] + JEU_H[serie]                    # fixe latéral (hauteur de la zone porte)
+
+
+def _appliquer_traverses(champs, traverses, g, p, serie, alertes):
+    """Scinde le vitrage des champs portant une traverse horizontale intermédiaire.
+
+    traverses : [{"champ": id, "cote": mm depuis le bas du champ (axe de la traverse)}].
+    Par traverse et par vitrage du champ (chaque vantail d'un champ porte à 2 vantaux) : un profilé de traverse
+    (longueur = clair de feuillure = longueur de la parclose horizontale), deux parcloses horizontales de plus ;
+    les parcloses verticales et le vitrage sont recoupés par volume. Joints, boutons et douilles qui dépendent des
+    parcloses / vitrages sont ensuite recalculés par les règles habituelles.
+    """
+    par = defaultdict(list)
+    for t in traverses or ():
+        par[str(t.get("champ"))].append(t.get("cote"))
+    for cid, cotes in par.items():
+        pcs = champs.get(cid)
+        vits = [x for x in pcs or [] if x["cat"] == "vitrage"]
+        Hc = hauteur_champ(g, cid, p, serie)
+        if not vits or not Hc:
+            alertes.append(f"traverse ignorée : champ {cid} sans remplissage")
+            continue
+        type_champ = next((x.get("type_champ") for x in pcs if x.get("type_champ")), None)
+        h0 = vits[0]["hauteur"]
+        m = (Hc - h0) / 2                                       # retrait du vitrage côté cadre
+        jeu = max(5.0, m - (FACE_CADRE - FACE_TRAVERSE / 2))    # même prise en feuillure côté traverse
+        lo, hi = m + jeu + MARGE_VITRAGE_MIN, Hc - m - jeu - MARGE_VITRAGE_MIN
+        ok = []
+        for c in cotes:
+            c = Hc / 2 if c in (None, "") else float(c)
+            if not lo <= c <= hi:
+                alertes.append(f"traverse champ {cid} : cote {c:.0f} hors plage [{lo:.0f} ; {hi:.0f}] mm, ramenée")
+                c = min(max(c, lo), hi)
+            ok.append(c)
+        ok.sort()
+        bas, hauteurs = m, []
+        for c in ok:
+            hauteurs.append(round(c - jeu - bas))
+            bas = c + jeu
+        hauteurs.append(round(Hc - m - bas))
+        neuf = []
+        for x in pcs:
+            if x["cat"] == "vitrage":
+                for h in hauteurs:
+                    neuf.append(dict(x, hauteur=h, surface=round(x["largeur"] * h / 1e6, 2), traverse=True))
+            elif x["cat"] == "parclose" and x.get("orientation") in ("D", "G"):
+                delta = x["longueur"] - h0
+                for h in hauteurs:
+                    neuf.append(dict(x, longueur=round(h + delta, 1), origine="traverse"))
+            else:
+                neuf.append(x)
+        horiz = [x for x in pcs if x["cat"] == "parclose" and x.get("orientation") in ("B", "H")]
+        for _ in ok:
+            for x in horiz:
+                neuf.append(dict(x, origine="traverse"))
+            for x in horiz:
+                if x.get("orientation") == "H":
+                    neuf.append({"ref": PROFIL_TRAVERSE[serie], "desc": "traverse intermédiaire", "orientation": "T",
+                                 "n": None, "coupe": [90, 90], "mult": x.get("mult", 1), "statut": "traverse",
+                                 "type_champ": type_champ, "cat": "profile", "longueur": x["longueur"], "qte": 1,
+                                 "origine": "traverse"})
+        champs[cid] = neuf
+
+
+def calculer(serie, sens, figure, W, H, Hv, Wvs, Wvf=0.0, paumelles=3, sans=(), traverses=()):
     """Retourne {"champs": {id: [pièces]}, "alertes": [...]}"""
     gab, joints, tables_b = regles()
     g = gab[f"{serie}|{sens}|{figure}"]
@@ -83,6 +165,8 @@ def calculer(serie, sens, figure, W, H, Hv, Wvs, Wvf=0.0, paumelles=3, sans=()):
         for l, h in zip(d.get("_l", []), d.get("_h", [])):
             champs[cid].append({"cat": "vitrage", "largeur": l, "hauteur": h, "qte": 1,
                                 "surface": round(l * h / 1e6, 2), "mult": 1})
+    if traverses:
+        _appliquer_traverses(champs, traverses, g, p, serie, alertes)
     differes_douilles = []
     for e, base in differes:
         cid, cat = e["champ"], e["cat"]

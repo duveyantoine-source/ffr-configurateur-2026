@@ -144,3 +144,10 @@ label.case input { width: auto; }
 details.repliable { margin-bottom: 12px; }
 details.repliable > summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 6px 0; }
 details.repliable > fieldset { margin-top: 6px; }
+.btn-traverse { position: absolute; z-index: 4; transform: translateX(-50%); font-size: 12px; padding: 3px 9px;
+  border-radius: 12px; border: 1px solid #1a0df4; background: #fff; color: #1a0df4; cursor: pointer; box-shadow: 0 1px 4px rgba(5,25,57,.2); }
+.btn-traverse:hover { background: #1a0df4; color: #fff; }
+.suppr-traverse { position: absolute; z-index: 4; width: 18px; height: 18px; line-height: 15px; padding: 0; font-size: 14px;
+  border-radius: 50%; border: 1px solid #b42318; background: #fff; color: #b42318; cursor: pointer; }
+.suppr-traverse:hover { background: #b42318; color: #fff; }
+.dessin rect[data-traverse] { fill: #c3ccd8; }

@@ -11,6 +11,34 @@ FACE_DORMANT = 50.0
 FACE_OUVRANT = 50.0
 
 
+def _ids_champs(calc: dict) -> dict:
+    """Champs du moteur (gabarit LogiKal) correspondant aux zones de l'élévation.
+
+    Retourne {"porte": id, "lat": [id gauche, id droite] ou [id], "imp_porte": id, "imp_lat": [ids]}.
+    Un champ « 1,3 » (fixes identiques, mult 2) couvre les deux zones symétriques.
+    """
+    p = calc["position"]
+    gab = cat.gabarits().get(f"{p['serie']}|{p['sens']}|{p['figure']}", {"pieces": []})
+    vit = {}
+    for e in gab["pieces"]:
+        if e["cat"] in ("vitrage_l", "vitrage_h") and "coefs" in e:
+            vit.setdefault(e["champ"], {})[e["cat"]] = e["coefs"]
+    out = {"porte": None, "lat": [], "imp_porte": None, "imp_lat": []}
+    for cid in sorted(vit, key=lambda c: [int(x) for x in c.split(",")]):
+        t = next(e["type_champ"] for e in gab["pieces"] if e["champ"] == cid)
+        h, l = vit[cid].get("vitrage_h", {}), vit[cid].get("vitrage_l", {})
+        if t == "porte":
+            out["porte"] = cid
+        elif h.get("H"):                 # imposte : au-dessus d'un fixe latéral (largeur en W) ou de la porte
+            if l.get("W"):
+                out["imp_lat"].append(cid)
+            else:
+                out["imp_porte"] = cid
+        else:
+            out["lat"].append(cid)
+    return out
+
+
 def geometrie(calc: dict) -> dict:
     p, f = calc["position"], calc["figure"]
     W, H, Hv, Wvs, Wvf = p["W"], p["H"], p["Hv"], p["Wvs"], p["Wvf"]
@@ -32,13 +60,16 @@ def geometrie(calc: dict) -> dict:
         xs = [0.0, x_porte + zone_w]
     elif n_lat == 1:
         xs = [0.0] if f["fixe_cote"] == "gauche" else [zone_w]
-    for x in xs:
-        champs.append({"type": "fixe", "x": x, "y": 0.0, "w": larg_fixe, "h": zone_h})
+    ids = _ids_champs(calc)
+    for i, x in enumerate(xs):
+        lat = ids["lat"]
+        cid = (lat[i] if len(lat) == len(xs) else lat[0]) if lat else None
+        champs.append({"type": "fixe", "x": x, "y": 0.0, "w": larg_fixe, "h": zone_h, "champ": cid})
     if f["impostes"]:
         # une imposte au-dessus de chaque colonne
-        cols = [(x_porte, zone_w)] + [(x, larg_fixe) for x in xs]
-        for x, w in sorted(cols):
-            champs.append({"type": "imposte", "x": x, "y": zone_h, "w": w, "h": H - zone_h})
+        cols = [(x_porte, zone_w, ids["imp_porte"])] + [(x, larg_fixe, (ids["imp_lat"] or [None])[0]) for x in xs]
+        for x, w, cid in sorted(cols, key=lambda c: c[0]):
+            champs.append({"type": "imposte", "x": x, "y": zone_h, "w": w, "h": H - zone_h, "champ": cid})
     # vantaux
     gauche = p["din"] == "G"
     vantaux = []
@@ -54,7 +85,7 @@ def geometrie(calc: dict) -> dict:
         else:
             charn = "G" if gauche else "D"
         vantaux.append({"role": role, "x": x, "y": 0.0, "w": w, "h": Hv,
-                        "charniere": charn})
+                        "charniere": charn, "champ": ids["porte"]})
         x += w
     traverses = []
     if f["impostes"]:
@@ -70,7 +101,8 @@ def geometrie(calc: dict) -> dict:
     return {"W": W, "H": H, "zone_porte": {"x": x_porte, "w": zone_w, "h": zone_h}, "champs": champs,
             "vantaux": vantaux, "traverses": traverses, "ouverture_vers_lecteur": p["sens"] == "ext",
             "pl": calc["passage_libre"], "Hv": Hv, "fixes": fixes,
-            "imposte": (H - zone_h) if f["impostes"] else 0.0, "liens": set(p.get("liens") or [])}
+            "imposte": (H - zone_h) if f["impostes"] else 0.0, "liens": set(p.get("liens") or []),
+            "traverses_int": list(p.get("traverses") or [])}
 
 
 # ------------------------------------------------------------------ primitives communes
@@ -97,6 +129,20 @@ def primitives(g: dict):
         if v["role"] == "service":
             hx = v["x"] + v["w"] - 90 if v["charniere"] == "G" else v["x"] + 90
             out.append(("line", hx, 1050 - 60, hx, 1050 + 60, "poignee"))
+    # traverses intermédiaires (cote = axe depuis le bas du champ) et zones survolables de l'éditeur
+    zones = [(c["x"], c["y"], c["w"], c["h"], c["champ"], FACE_DORMANT / 2 + 10) for c in g["champs"]]
+    zones += [(v["x"], v["y"], v["w"], v["h"], v["champ"], FACE_OUVRANT) for v in g["vantaux"]]
+    for i, t in enumerate(g.get("traverses_int") or []):
+        for x, y, w, h, cid, m in zones:
+            if cid != t["champ"]:
+                continue
+            c = t["cote"] if t.get("cote") is not None else h / 2
+            yy = y + min(max(c, 0), h)
+            out.append(("rect", x + m, yy - 25, w - 2 * m, 50, "traverse_int", ("tr", i)))
+            out.append(("text", x + w - m - 30, yy + 45, f"{c:.0f}", 0.025, "end", (f"tr{i}", c, False)))
+    for x, y, w, h, cid, m in zones:
+        if cid:
+            out.append(("zone", x, y, w, h, cid, h))
     # cotes (la clé identifie la cote éditable sur l'élévation de l'éditeur de position)
     off = max(W, H) * 0.10
     lies = g.get("liens") or set()
@@ -133,7 +179,7 @@ def _cote_v(y1, y2, x, txt, cle=None):
 def _bornes(prims):
     xs, ys = [], []
     for pr in prims:
-        if pr[0] == "rect":
+        if pr[0] in ("rect", "zone"):
             xs += [pr[1], pr[1] + pr[3]]; ys += [pr[2], pr[2] + pr[4]]
         elif pr[0] == "line":
             xs += [pr[1], pr[3]]; ys += [pr[2], pr[4]]
@@ -152,6 +198,7 @@ STYLES_SVG = {
     "ouverture_tirets": 'stroke="#003c75" stroke-width="{w}" stroke-dasharray="{d}"',
     "poignee": 'stroke="#051939" stroke-width="{t}" stroke-linecap="round"',
     "cote": 'stroke="#5b6b82" stroke-width="{w2}"',
+    "traverse_int": 'fill="#dde2e9" stroke="#051939" stroke-width="{w}"',
 }
 
 
@@ -167,9 +214,14 @@ def svg(calc: dict, largeur_px: int | None = None) -> str:
     els = []
     for pr in prims:
         if pr[0] == "rect":
-            _, x, y, ww, hh, st = pr
+            _, x, y, ww, hh, st = pr[:6]
+            data = f' data-traverse="{pr[6][1]}"' if len(pr) > 6 else ""
             els.append(f'<rect x="{x:.1f}" y="{-(y + hh):.1f}" width="{max(ww,0):.1f}" height="{max(hh,0):.1f}" '
-                       + STYLES_SVG[st].format(w=w, w2=w2, t=t, d=d) + "/>")
+                       + STYLES_SVG[st].format(w=w, w2=w2, t=t, d=d) + data + "/>")
+        elif pr[0] == "zone":
+            _, x, y, ww, hh, cid, hc = pr
+            els.append(f'<rect class="zone-champ" x="{x:.1f}" y="{-(y + hh):.1f}" width="{ww:.1f}" height="{hh:.1f}" '
+                       f'fill="none" pointer-events="none" data-champ="{cid}" data-hauteur="{hc:.1f}"/>')
         elif pr[0] == "line":
             _, xa, ya, xb, yb, st = pr
             els.append(f'<line x1="{xa:.1f}" y1="{-ya:.1f}" x2="{xb:.1f}" y2="{-yb:.1f}" '
@@ -199,10 +251,12 @@ def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float):
     oy = y + (h - (y1 - y0) * sc) / 2 - y0 * sc
     T = lambda a, b: (ox + a * sc, oy + b * sc)   # noqa: E731
     col = {"dormant": ("#dde2e9", "#051939"), "dormant_int": ("#ffffff", "#051939"),
-           "vantail": ("#dde2e9", "#051939"), "verre": ("#cfe3f7", "#003c75")}
+           "vantail": ("#dde2e9", "#051939"), "verre": ("#cfe3f7", "#003c75"), "traverse_int": ("#dde2e9", "#051939")}
     for pr in prims:
+        if pr[0] == "zone":
+            continue
         if pr[0] == "rect":
-            _, a, b, ww, hh, st = pr
+            _, a, b, ww, hh, st = pr[:6]
             fill, stroke = col[st]
             c.setFillColor(HexColor(fill)); c.setStrokeColor(HexColor(stroke)); c.setLineWidth(0.5)
             xa, ya = T(a, b)
@@ -236,7 +290,7 @@ def dxf(calcs: list[dict]) -> str:
 
     calque = {"dormant": "DORMANT", "dormant_int": "DORMANT", "vantail": "VANTAIL", "verre": "VITRAGE",
               "traverse": "DORMANT", "ouverture": "OUVERTURE", "ouverture_tirets": "OUVERTURE",
-              "poignee": "VANTAIL", "cote": "COTES"}
+              "poignee": "VANTAIL", "cote": "COTES", "traverse_int": "TRAVERSE"}
     dx = 0.0
     for calc in calcs:
         g = geometrie(calc)
@@ -244,8 +298,10 @@ def dxf(calcs: list[dict]) -> str:
         x0, y0, x1, y1 = _bornes(prims)
         ox = dx - x0
         for pr in prims:
+            if pr[0] == "zone":
+                continue
             if pr[0] == "rect":
-                _, a, b, w, h, st = pr
+                _, a, b, w, h, st = pr[:6]
                 L = calque[st]
                 a += ox
                 line(a, b, a + w, b, L); line(a + w, b, a + w, b + h, L)

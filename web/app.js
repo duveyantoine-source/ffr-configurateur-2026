@@ -561,7 +561,7 @@ function appliquerPL(axe, v) {
 }
 
 /* ---------------------------------------------------- cotes éditables directement sur l'élévation */
-const LIB_COTES = { W: "largeur hors tout", H: "hauteur hors tout", Hv: "hauteur vantail", Himp: "hauteur imposte",
+const LIB_COTES = { tr: "cote de la traverse (axe, depuis le bas du champ)", W: "largeur hors tout", H: "hauteur hors tout", Hv: "hauteur vantail", Himp: "hauteur imposte",
   Wvs: "largeur vantail de service", Wvf: "largeur semi-fixe", fixe_g: "largeur fixe latéral gauche", fixe_d: "largeur fixe latéral droit" };
 
 function brancherElevation() {
@@ -570,12 +570,51 @@ function brancherElevation() {
     const k = t.dataset.cote;
     t.classList.add("cote-edit"); if (t.dataset.liee) t.classList.add("cote-liee");
     const ti = document.createElementNS("http://www.w3.org/2000/svg", "title");
-    ti.textContent = `${LIB_COTES[k] || k} — cliquer pour modifier` + (t.dataset.liee ? " (cote liée : le hors tout suit)" : "")
+    ti.textContent = `${LIB_COTES[k] || LIB_COTES[k.replace(/\d+$/, "")] || k} — cliquer pour modifier` + (t.dataset.liee ? " (cote liée : le hors tout suit)" : "")
       + (k.startsWith("fixe") && CAT.figures[etat.edition.figure].fixes_lateraux === 2 ? " (les deux fixes restent symétriques)" : "");
     t.appendChild(ti);
     t.onclick = (e) => { e.stopPropagation(); editerCote(t, k, Number(t.dataset.valeur)); };
   });
   if (typeof brancherTraverses === "function") brancherTraverses(svg);
+}
+
+/* ---------------------------------------------------- traverses intermédiaires par champ vitré */
+function brancherTraverses(svg) {
+  const dessin = $("#dessin");
+  $$(".btn-traverse, .suppr-traverse", dessin).forEach((x) => x.remove());
+  const plus = document.createElement("button");
+  plus.type = "button"; plus.className = "btn-traverse"; plus.textContent = "+ traverse"; plus.hidden = true;
+  plus.title = "Ajouter une traverse horizontale intermédiaire dans ce champ (cote modifiable ensuite sur l'élévation)";
+  dessin.appendChild(plus);
+  const zones = $$("rect.zone-champ", svg);
+  let courante = null;
+  dessin.onmousemove = (e) => {
+    if (e.target === plus) return;
+    const z = zones.find((r) => { const b = r.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; });
+    if (!z) { plus.hidden = true; courante = null; return; }
+    if (z === courante && !plus.hidden) return;
+    courante = z;
+    const bd = dessin.getBoundingClientRect(), b = z.getBoundingClientRect();
+    plus.style.left = (b.left - bd.left + b.width / 2) + "px"; plus.style.top = (b.top - bd.top + Math.min(b.height * 0.25, 40)) + "px";
+    plus.hidden = false;
+  };
+  dessin.onmouseleave = () => { plus.hidden = true; courante = null; };
+  plus.onclick = (e) => {
+    e.stopPropagation(); if (!courante) return;
+    const hc = Number(courante.dataset.hauteur), p = etat.edition;
+    p.traverses = [...(p.traverses || []), { champ: courante.dataset.champ, cote: Math.round(hc / 2) }];
+    plus.hidden = true; toast(`Traverse ajoutée (champ ${courante.dataset.champ}, cote ${Math.round(hc / 2)} mm)`); marquer(true);
+  };
+  // bouton × au bout de chaque traverse dessinée
+  const bd = dessin.getBoundingClientRect();
+  $$("rect[data-traverse]", svg).forEach((r) => {
+    const b = r.getBoundingClientRect(), i = +r.dataset.traverse;
+    const x = document.createElement("button");
+    x.type = "button"; x.className = "suppr-traverse"; x.textContent = "×"; x.title = "Supprimer cette traverse";
+    x.style.left = (b.right - bd.left - 9) + "px"; x.style.top = (b.top - bd.top + b.height / 2 - 9) + "px";
+    x.onclick = (e) => { e.stopPropagation(); etat.edition.traverses.splice(i, 1); toast("Traverse supprimée"); marquer(true); };
+    dessin.appendChild(x);
+  });
 }
 
 function saisieSurDessin(ancre, valeur, valider, largeur = 80) {
@@ -610,6 +649,7 @@ function appliquerCote(k, v, actuelle) {
   else if (k === "H") p.H = v;
   else if (k === "Himp") p.H += d;
   else if (k === "fixe_g" || k === "fixe_d") p.W += d * f.fixes_lateraux;
+  else if (k.startsWith("tr")) { p.traverses[+k.slice(2)].cote = v; toast(`traverse : cote ${nb(v, 1)} mm depuis le bas du champ`); return marquer(true); }
   else if (k === "Hv") { if (lies.has("Hv")) p.H += d; else p.Hv = v; }
   else if (k === "Wvs" || k === "Wvf") {
     if (lies.has("Wv") && f.nb_vantaux === 1) p.W += d;
@@ -633,7 +673,7 @@ async function recalculer() {
     const premier = !etat.calc || etat.calc.position.id !== c.position.id;
     etat.calc = c;
     // la normalisation serveur fait foi pour les cotes liées et les valeurs par défaut
-    ["W", "H", "Hv", "Wvs", "Wvf", "din", "liens"].forEach((k) => (etat.edition[k] = c.position[k]));
+    ["W", "H", "Hv", "Wvs", "Wvf", "din", "liens", "traverses"].forEach((k) => (etat.edition[k] = c.position[k]));
     etat.edition.vitrage.epaisseur = c.position.vitrage.epaisseur;
     $("#dessin").innerHTML = c.svg;
     brancherElevation();
@@ -690,7 +730,7 @@ function rendreDetail() {
 async function sauver() {
   const p = etat.edition;
   const r = await api(`/projets/${etat.affaire.id}/positions/${p.id}`, { method: "PUT", body: p });
-  etat.edition = { ...p, ...r }; etat.sale = false;
+  Object.assign(p, r); etat.sale = false;   // même objet : les gestionnaires du formulaire et de l'élévation le référencent
   $("#etat-sauv").textContent = "enregistré"; toast(p.statut === "validée" ? "Position validée" : "Position enregistrée");
   const pr = await api(`/projets/${etat.affaire.id}`); etat.affaire = pr; navAffaire(pr);
 }
