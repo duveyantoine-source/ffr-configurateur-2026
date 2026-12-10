@@ -162,7 +162,60 @@ def pack(pid: str):
     return None
 
 
+def parclosage():
+    return _json("data/parclosage.json")
+
+
+def solutions_parclosage(serie: str, epaisseur: float, matiere: str | None = None) -> list[dict]:
+    """Combinaisons parclose + joint extérieur + joint intérieur donnant l'épaisseur de verre demandée
+    (tableaux Forster de vitrage à sec, data/parclosage.json), de la plus conseillée à la moins conseillée."""
+    t = parclosage()
+    st = t[serie]
+    matiere = matiere or t["matiere_defaut"]
+    ep = float(epaisseur)
+    pref = st["preference"]
+    out = []
+    for pc in st["parcloses"]:
+        ref = pc.get(matiere)
+        if not ref:
+            continue
+        for jext, ys in pc["y"].items():
+            for col, y in zip(st["colonnes_int"], ys):
+                if y is None or abs(float(y) - ep) > 0.5:
+                    continue
+                out.append({"parclose": ref, "matiere": matiere, "b": pc["b"], "joint_ext": jext,
+                            "a1": st["joints_ext"][jext], "joint_int": col["ref"], "a2": col["a2"], "y": y,
+                            "ecart": round(ep - float(y), 2),
+                            "pont_feuillure": (pc.get("pont_feuillure") or {}).get("defaut"),
+                            "trusquinage_mm": pc["trusquinage_mm"],
+                            "variantes": pc.get("acier_variantes", []) if matiere == "acier" else [],
+                            "statut": pc["alu_statut"] if matiere == "alu" else "tableau Forster"})
+    out.sort(key=lambda o: (abs(o["ecart"]), o["joint_ext"] != pref["joint_ext"], o["joint_int"] != pref["joint_int"],
+                            -o["b"], -o["a2"]))
+    vus, uniques = set(), []
+    for o in out:
+        k = (o["parclose"], o["joint_ext"], o["joint_int"])
+        if k not in vus:
+            vus.add(k)
+            uniques.append(o)
+    return uniques
+
+
+def plage_parclosage(serie: str) -> tuple[int, int]:
+    ys = [y for pc in parclosage()[serie]["parcloses"] for v in pc["y"].values() for y in v if y is not None]
+    return min(ys), max(ys)
+
+
 def options_vitrage(serie: str):
     v = vitrages()[serie]
-    return {"defaut": v["defaut"], "epaisseurs": [l["epaisseur"] for l in v["lignes"]],
-            "lignes": v["lignes"], "alternatives": v["alternatives"], "roles": v["roles"]}
+    t = parclosage()
+    lo, hi = plage_parclosage(serie)
+    st = t[serie]
+    refs = lambda m: sorted({pc[m] for pc in st["parcloses"] if pc.get(m)} | {r for pc in st["parcloses"] for r in (pc.get("acier_variantes") or []) if m == "acier"})
+    return {"defaut": v["defaut"], "epaisseurs": list(range(lo, hi + 1)),
+            "lignes": v["lignes"], "roles": v["roles"],
+            "matieres": t["matieres"], "matiere_defaut": t["matiere_defaut"],
+            "alternatives": {"parclose": sorted(set(refs("alu") + refs("acier") + refs("inox"))),
+                             "parclose_par_matiere": {m: refs(m) for m in t["matieres"]},
+                             "joint_int": sorted({c["ref"] for c in st["colonnes_int"]}),
+                             "joint_ext": sorted(st["joints_ext"])}}

@@ -309,10 +309,11 @@ function ongletPositions(s) {
   }
   $("#contenu").innerHTML = `
     ${s.erreurs.map((e) => `<div class="alerte">Position ${esc(e.repere)} non calculable : ${esc(e.erreur)}</div>`).join("")}
-    <table class="t"><thead><tr><th></th><th>Repère</th><th class="n">Qté</th><th>Série / figure</th><th>Dimensions L × H</th><th>Ferrures et remplissage</th>
+    <table class="t"><thead><tr><th title="Prendre en compte dans la génération des documents">Doc.</th><th></th><th>Repère</th><th class="n">Qté</th><th>Série / figure</th><th>Dimensions L × H</th><th>Ferrures et remplissage</th>
       <th>Statut</th><th class="n">Coût de revient unit.</th><th class="n">Prix de vente unit.</th><th class="n">Total</th><th></th></tr></thead>
     <tbody>${s.positions.map((c) => { const p = c.position; return `
-      <tr class="cliquable" data-id="${p.id}">
+      <tr class="cliquable${p.documents === false ? " exclue" : ""}" data-id="${p.id}">
+        <td><input type="checkbox" class="chk-doc" data-a="doc" ${p.documents === false ? "" : "checked"} title="Prendre en compte dans la génération des documents"></td>
         <td><div class="vignette">${c.svg}</div></td>
         <td><b>${esc(p.repere)}</b></td><td class="n">${p.quantite}</td>
         <td>${esc(p.serie)} · ${p.sens === "int" ? "ouverture intérieure" : "ouverture extérieure"} · figure ${esc(p.figure)}<div class="aide">${esc(c.figure.libelle)}</div></td>
@@ -326,13 +327,17 @@ function ongletPositions(s) {
           <button class="btn btn--off btn--petit" data-a="dupl" title="Dupliquer">Dupliquer</button>
           <button class="btn btn--danger btn--petit" data-a="suppr" title="Supprimer">✕</button></div></td>
       </tr>`; }).join("")}</tbody>
-    <tfoot><tr><td colspan="7">Total affaire (${s.positions.reduce((a, c) => a + c.position.quantite, 0)} châssis)</td>
+    <tfoot><tr><td colspan="8">Total affaire (${s.positions.reduce((a, c) => a + c.position.quantite, 0)} châssis)</td>
       <td class="n">${eur(s.total_cout_revient)}</td><td></td><td class="n">${eur(s.total_offre)}</td><td></td></tr></tfoot></table>
-    <p class="aide">Cliquez sur une position pour l'ouvrir. Le coût de revient intègre le taux de chute du débit optimisé global de l'affaire.</p>`;
+    <p class="aide">Cliquez sur une position pour l'ouvrir. Colonne « Doc. » : décochez une position pour l'exclure des documents (PDF, Excel, DXF, dossier) ; elle reste dans l'affaire et dans les totaux ci-dessus. Le coût de revient intègre le taux de chute du débit optimisé global de l'affaire.</p>`;
   $$("tr.cliquable").forEach((tr) => tr.onclick = async (e) => {
     const a = e.target.closest("[data-a]")?.dataset.a; const id = tr.dataset.id;
     if (!a) return (location.hash = `#/affaire/${pr.id}/position/${id}`);
     e.stopPropagation();
+    if (a === "doc") {
+      await api(`/projets/${pr.id}/positions/${id}`, { method: "PUT", body: { documents: e.target.checked } });
+      tr.classList.toggle("exclue", !e.target.checked); return;
+    }
     if (a === "dupl") { await api(`/projets/${pr.id}/positions/${id}/dupliquer`, { method: "POST" }); toast("Position dupliquée"); }
     if (a === "suppr") { if (!confirm("Supprimer cette position ?")) return; await api(`/projets/${pr.id}/positions/${id}`, { method: "DELETE" }); }
     if (a === "haut") {
@@ -352,6 +357,8 @@ function ongletDocuments(s) {
     ["bons", "Bons d'atelier", "Par position et par champ : profilés, coupes, parcloses, vitrages, ferrures, joints."],
     ["debit", "Débit optimisé", "Plan de coupe des barres optimisé sur l'ensemble des châssis de l'affaire, avec les chutes réutilisables."],
     ["plans", "Plans — élévations", "Élévation vue extérieure cotée, ferrures et remplissages, une page par position."],
+    ["parclosage_unico", "Parclosage Unico", "Composants de parclosage des positions Unico, regroupés par épaisseur de vitrage : récapitulatif, liste de coupe, détail par champ."],
+    ["parclosage_presto", "Parclosage Presto", "Composants de parclosage des positions Presto, regroupés par épaisseur de vitrage : récapitulatif, liste de coupe, détail par champ."],
   ];
   const blocs = docs.map(([k, t, d]) => {
     const [doc, q] = k.split("&");
@@ -359,14 +366,16 @@ function ongletDocuments(s) {
       <a class="btn btn--petit" target="_blank" href="/api/projets/${id}/documents/${doc}${q ? "?" + q : ""}">Ouvrir le PDF</a>
       <a class="btn btn--off btn--petit" href="/api/projets/${id}/documents/${doc}?telecharger=1${q ? "&" + q : ""}">Télécharger</a></div></div>`;
   }).join("");
+  const exclues = s.positions.filter((c) => c.position.documents === false);
   $("#contenu").innerHTML = `
-    ${s.positions.some((c) => c.position.statut !== "validée") ? `<div class="alerte">Certaines positions ne sont pas validées : les documents les incluent quand même.</div>` : ""}
+    ${exclues.length ? `<div class="alerte">${exclues.length} position${exclues.length > 1 ? "s" : ""} décochée${exclues.length > 1 ? "s" : ""}, exclue${exclues.length > 1 ? "s" : ""} des documents : ${exclues.map((c) => esc(c.position.repere)).join(", ")}.</div>` : ""}
+    ${s.positions.some((c) => c.position.statut !== "validée" && c.position.documents !== false) ? `<div class="alerte">Certaines positions ne sont pas validées : les documents les incluent quand même.</div>` : ""}
     <div class="docs">${blocs}
       <div class="doc"><b>Excel de l'affaire</b><span>Positions, nomenclature, besoin matière et débit (mise en page provisoire, en attendant le modèle Excel Forster).</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/excel">Télécharger .xlsx</a></div></div>
       <div class="doc"><b>Élévations DXF</b><span>Toutes les positions côte à côte, pour un logiciel de DAO, un calque par élément (dormant, vantail, vitrage, cotes…).</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/dxf">Télécharger .dxf</a></div></div>
-      <div class="doc" style="border-color:var(--brand-blue)"><b>Dossier complet</b><span>Les 5 PDF + Excel + DXF dans une archive.</span>
+      <div class="doc" style="border-color:var(--brand-blue)"><b>Dossier complet</b><span>Les PDF (dont parclosage Unico / Presto selon les séries présentes) + Excel + DXF dans une archive.</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/dossier">Télécharger .zip</a></div></div>
     </div>`;
 }
@@ -671,10 +680,12 @@ function rendreFormulaire() {
       <label class="c">Autre épaisseur (mm)<input name="vt.epaisseur" type="number" step="0.5" value="${p.vitrage.epaisseur}" ${ep === "autre" ? "" : "disabled"}></label>
       <label class="c">Description du remplissage<input name="vt.description" value="${esc(p.vitrage.description || "")}"></label>
       <label class="c">Poids du remplissage (kg/m²)<input name="vt.masse_m2" type="number" step="0.5" value="${p.vitrage.masse_m2 ?? ""}" placeholder="${nb(2.5 * p.vitrage.epaisseur, 1)} (2,5 kg/m² par mm)"></label>
-      <label class="c">Parclose<select name="vt.parclose">${options([["", "automatique"], ...vt.alternatives.parclose.map((r) => [r, r])], p.vitrage.parclose || "")}</select></label>
+      <label class="c">Matière de la parclose<select name="vt.matiere">${options(Object.entries(vt.matieres), p.vitrage.matiere || vt.matiere_defaut)}</select></label>
+      <label class="c">Parclose<select name="vt.parclose">${options([["", "automatique"], ...(vt.alternatives.parclose_par_matiere[p.vitrage.matiere || vt.matiere_defaut] || []).map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.parclose || "")}</select></label>
       <label class="c">Joint de vitrage intérieur<select name="vt.joint_int">${options([["", "automatique"], ...vt.alternatives.joint_int.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_int || "")}</select></label>
-      <label class="c large">Joint de vitrage extérieur<select name="vt.joint_ext">${options([["", "automatique"], ...vt.alternatives.joint_ext.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_ext || "")}</select></label></div>
-      <p class="aide">Parclose et joints « automatique » : choisis selon l'épaisseur du remplissage (tableau à compléter : seule l'épaisseur de l'export LogiKal est renseignée).</p></fieldset>
+      <label class="c">Joint de vitrage extérieur<select name="vt.joint_ext">${options([["", "automatique"], ...vt.alternatives.joint_ext.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_ext || "")}</select></label></div>
+      <div id="parclo-sol"></div>
+      <p class="aide">« Automatique » : parclose, joints et pont de feuillure tirés des tableaux Forster de vitrage à sec (épaisseur × matière). Cliquez une autre solution du tableau pour l'imposer.</p></fieldset>
     <fieldset class="z-ferr"><legend>Ferrures</legend><div class="champs champs--4">
       <label class="c">Sens DIN<select name="din">${options([["G", "DIN gauche"], ["D", "DIN droite"]], p.din)}</select></label>
       <label class="c">Paumelles par vantail<select name="paumelles">${options([[3, "3 (par défaut)"], [2, "2"]], p.paumelles)}</select></label>
@@ -722,7 +733,11 @@ function surSaisie(e) {
     if (e.type === "change") return marquer(true);
     return marquer();
   }
-  if (n === "vt.ep") { if (t.value !== "autre") p.vitrage.epaisseur = Number(t.value); return marquer(true); }
+  if (n === "vt.ep" || n === "vt.matiere") {
+    // nouvelle épaisseur ou matière : on repasse en choix automatique
+    if (n === "vt.matiere") p.vitrage.matiere = t.value; else if (t.value !== "autre") p.vitrage.epaisseur = Number(t.value);
+    p.vitrage.parclose = p.vitrage.joint_int = p.vitrage.joint_ext = null; return marquer(true);
+  }
   if (n.startsWith("vt.")) { p.vitrage[n.slice(3)] = t.type === "number" ? (t.value === "" ? null : Number(t.value)) : (t.value || null); return marquer(e.type === "change" && t.tagName === "SELECT"); }
   if (t.dataset.sans) {
     const s = new Set(p.sans || []); t.checked ? s.delete(t.dataset.sans) : s.add(t.dataset.sans); p.sans = [...s]; return marquer();
@@ -873,7 +888,26 @@ let _timer = null;
 function marquer(rerendre = false) {
   etat.sale = true; $("#etat-sauv").textContent = "modifications non enregistrées";
   clearTimeout(_timer);
-  _timer = setTimeout(async () => { await recalculer(); if (rerendre) { rendreFormulaire(); $("#etat-sauv").textContent = "modifications non enregistrées"; } }, rerendre ? 0 : 280);
+  _timer = setTimeout(async () => { await recalculer(); if (rerendre) { rendreFormulaire(); if (etat.calc) rendreParclosage(etat.calc); $("#etat-sauv").textContent = "modifications non enregistrées"; } }, rerendre ? 0 : 280);
+}
+
+function rendreParclosage(c) {
+  const el = $("#parclo-sol"); if (!el || !c.parclosage) return;
+  const { retenue: r, solutions: sols } = c.parclosage, p = etat.edition;
+  const d = (ref) => esc(CAT.articles[ref]?.designation || "");
+  el.innerHTML = r.parclose ? `<div class="ok" style="margin-top:6px"><b>Retenu${r.manuel ? " (choix manuel)" : ""} :</b>
+      parclose ${lienRef(r.parclose)} ${d(r.parclose)} · joint ext. ${lienRef(r.joint_ext)}${r.a1 ? ` (a1 = ${r.a1})` : ""} · joint int. ${lienRef(r.joint_int)}${r.a2 ? ` (a2 = ${r.a2})` : ""}
+      ${r.pont_feuillure ? ` · pont de feuillure ${lienRef(r.pont_feuillure)}` : ""}${r.trusquinage_mm ? ` · trusquinage ${esc(String(r.trusquinage_mm))} mm` : ""}</div>
+    ${sols.length > 1 ? `<table class="t t--serre" style="margin-top:6px"><thead><tr><th>Solutions du tableau (${nb(p.vitrage.epaisseur)} mm)</th><th>Joint ext.</th><th>Joint int.</th><th></th></tr></thead><tbody>
+      ${sols.map((s, i) => `<tr><td>${esc(s.parclose)} <span class="aide">b = ${s.b}</span></td><td>${esc(s.joint_ext)} <span class="aide">a1 = ${s.a1}</span></td>
+        <td>${esc(s.joint_int)} <span class="aide">a2 = ${s.a2}</span></td>
+        <td>${s.parclose === r.parclose && s.joint_ext === r.joint_ext && s.joint_int === r.joint_int ? '<span class="badge badge--ok">retenue</span>'
+          : `<button type="button" class="btn btn--off btn--petit" data-sol="${i}">Choisir</button>`}</td></tr>`).join("")}</tbody></table>` : ""}`
+    : `<div class="alerte" style="margin-top:6px">Aucune parclose ${esc((CAT.vitrages[p.serie].matieres[p.vitrage.matiere] || "").toLowerCase())} dans les tableaux Forster pour ${nb(p.vitrage.epaisseur)} mm.</div>`;
+  el.querySelectorAll("[data-sol]").forEach((b) => b.onclick = () => {
+    const s = sols[+b.dataset.sol];
+    Object.assign(p.vitrage, { parclose: s.parclose, joint_ext: s.joint_ext, joint_int: s.joint_int }); marquer(true);
+  });
 }
 
 async function recalculer() {
@@ -884,6 +918,8 @@ async function recalculer() {
     // la normalisation serveur fait foi pour les cotes liées et les valeurs par défaut
     ["W", "H", "Hv", "Wvs", "Wvf", "din", "liens", "traverses"].forEach((k) => (etat.edition[k] = c.position[k]));
     etat.edition.vitrage.epaisseur = c.position.vitrage.epaisseur;
+    etat.edition.vitrage.matiere = c.position.vitrage.matiere;
+    rendreParclosage(c);
     $("#dessin").innerHTML = c.svg;
     brancherElevation();
     $("#kpis").innerHTML = `<div class="kpi"><b>${nb(c.poids.total_kg, 0)} kg</b><span>poids du châssis (remplissage ${nb(c.poids.remplissages_kg, 0)} kg)</span></div>
@@ -891,7 +927,7 @@ async function recalculer() {
       <div class="kpi"><b>${eur(c.cout.prix_unitaire)}</b><span>prix de vente unitaire</span></div>
       <div class="kpi"><b style="color:${c.alertes.length ? "var(--warn)" : "var(--hl-green)"}">${c.alertes.length}</b><span>alerte${c.alertes.length > 1 ? "s" : ""}</span></div>`;
     rendreDetail();
-    if (premier) rendreFormulaire();
+    if (premier) { rendreFormulaire(); rendreParclosage(c); }
   } catch (e) {
     $("#detail").innerHTML = `<div class="alerte">Calcul impossible : ${esc(e.message)}</div>`;
   }

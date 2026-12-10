@@ -1,0 +1,455 @@
+{
+ "_source": {
+  "presto": "parclosage.pdf — forster presto 50, VP 3.8.22 / 3.8.23 (01/21), vitrage à sec EPDM, 1 parclose",
+  "unico": "parclosage unico.pdf — forster unico 6.7.2 / 6.7.3 (V1.0 02-26), vitrage à sec ; ponts de feuillure 6.7.2"
+ },
+ "_lecture": "y[joint extérieur][i] = épaisseur de verre obtenue avec la parclose (largeur b), le joint extérieur (a1) et la colonne i de joint intérieur (a2) ; null = combinaison impossible. Tableaux théoriques valables pour parcloses affleurées (trusquinage x).",
+ "_choix": "Solution automatique : joint extérieur préféré, puis joint intérieur préféré, puis parclose la plus large (b). Reproduit LogiKal : presto 9 mm = 901.335 + 905.312 + 905.317 ; unico 24 mm = 901.335 + 985.302 + 905.386 + 986.701.",
+ "matieres": {
+  "alu": "Aluminium",
+  "acier": "Acier (ZM)",
+  "inox": "Inox"
+ },
+ "matiere_defaut": "alu",
+ "unico": {
+  "joints_ext": {
+   "905.812F.ND": 2,
+   "985.302F.ND": 5
+  },
+  "colonnes_int": [
+   {
+    "ref": "905.884F.ND",
+    "a2": 3
+   },
+   {
+    "ref": "905.884F.ND",
+    "a2": 4
+   },
+   {
+    "ref": "905.385F.ND",
+    "a2": 5
+   },
+   {
+    "ref": "905.385F.ND",
+    "a2": 6
+   },
+   {
+    "ref": "905.386F.ND",
+    "a2": 7
+   },
+   {
+    "ref": "905.386F.ND",
+    "a2": 8
+   },
+   {
+    "ref": "905.387F.ND",
+    "a2": 9
+   },
+   {
+    "ref": "905.387F.ND",
+    "a2": 10
+   }
+  ],
+  "preference": {
+   "joint_ext": "985.302F.ND",
+   "joint_int": "905.386F.ND"
+  },
+  "parcloses": [
+   {
+    "b": 35,
+    "acier": "901.247F.51",
+    "acier_variantes": [],
+    "inox": "901.547F.62",
+    "alu": "901.336F.80",
+    "alu_statut": "tableau Forster",
+    "trusquinage_mm": 13,
+    "y": {
+     "905.812F.ND": [
+      27,
+      26,
+      25,
+      24,
+      23,
+      22,
+      21,
+      20
+     ],
+     "985.302F.ND": [
+      24,
+      23,
+      22,
+      21,
+      20,
+      null,
+      null,
+      null
+     ]
+    },
+    "pont_feuillure": {
+     "defaut": "986.701F.ND"
+    }
+   },
+   {
+    "b": 30,
+    "acier": "901.246F.51",
+    "acier_variantes": [
+     "901.206F.51"
+    ],
+    "inox": "901.546F.62",
+    "alu": "901.335F.80",
+    "alu_statut": "tableau Forster",
+    "trusquinage_mm": "10 / 13",
+    "y": {
+     "905.812F.ND": [
+      32,
+      31,
+      30,
+      29,
+      28,
+      27,
+      26,
+      25
+     ],
+     "985.302F.ND": [
+      29,
+      28,
+      27,
+      26,
+      25,
+      24,
+      23,
+      22
+     ]
+    },
+    "pont_feuillure": {
+     "defaut": "986.701F.ND"
+    }
+   },
+   {
+    "b": 25,
+    "acier": "901.228F.51",
+    "acier_variantes": [
+     "901.205F.51"
+    ],
+    "inox": "901.528F.62",
+    "alu": "901.328F.80",
+    "alu_statut": "tableau Forster",
+    "trusquinage_mm": "10 / 13",
+    "y": {
+     "905.812F.ND": [
+      37,
+      36,
+      35,
+      34,
+      33,
+      32,
+      31,
+      30
+     ],
+     "985.302F.ND": [
+      34,
+      33,
+      32,
+      31,
+      30,
+      29,
+      28,
+      27
+     ]
+    },
+    "pont_feuillure": {
+     "defaut": "986.702F.ND"
+    }
+   },
+   {
+    "b": 20,
+    "acier": "901.227F.51",
+    "acier_variantes": [
+     "901.204F.51"
+    ],
+    "inox": "901.527F.62",
+    "alu": "901.327F.80",
+    "alu_statut": "tableau Forster",
+    "trusquinage_mm": "10 / 13 (alu : 8)",
+    "y": {
+     "905.812F.ND": [
+      42,
+      41,
+      40,
+      39,
+      38,
+      37,
+      36,
+      35
+     ],
+     "985.302F.ND": [
+      39,
+      38,
+      37,
+      36,
+      35,
+      34,
+      33,
+      32
+     ]
+    },
+    "pont_feuillure": {
+     "defaut": "986.702F.ND",
+     "unico_hi": "986.704F.ND"
+    }
+   },
+   {
+    "b": 15,
+    "acier": "901.226F.51",
+    "acier_variantes": [],
+    "inox": "901.526F.62",
+    "alu": "901.326F.80",
+    "alu_statut": "tableau Forster",
+    "trusquinage_mm": 8,
+    "y": {
+     "905.812F.ND": [
+      47,
+      46,
+      45,
+      44,
+      43,
+      42,
+      41,
+      40
+     ],
+     "985.302F.ND": [
+      44,
+      43,
+      42,
+      41,
+      40,
+      39,
+      38,
+      37
+     ]
+    },
+    "pont_feuillure": {
+     "defaut": "986.702F.ND",
+     "unico_hi": "986.704F.ND"
+    }
+   }
+  ],
+  "hors_tableau": "vitrage par silicone (6.7.4, 20–54,5 mm, bandes 988.00x) non intégré"
+ },
+ "presto": {
+  "joints_ext": {
+   "905.312F.ND": 2,
+   "905.314F.ND": 5
+  },
+  "colonnes_int": [
+   {
+    "ref": "905.315F.ND",
+    "a2": 3
+   },
+   {
+    "ref": "905.315F.ND",
+    "a2": 4
+   },
+   {
+    "ref": "905.315F.ND",
+    "a2": 5
+   },
+   {
+    "ref": "905.316F.ND",
+    "a2": 4
+   },
+   {
+    "ref": "905.316F.ND",
+    "a2": 5
+   },
+   {
+    "ref": "905.316F.ND",
+    "a2": 6
+   },
+   {
+    "ref": "905.317F.ND",
+    "a2": 6
+   },
+   {
+    "ref": "905.317F.ND",
+    "a2": 7
+   },
+   {
+    "ref": "905.317F.ND",
+    "a2": 8
+   }
+  ],
+  "preference": {
+   "joint_ext": "905.312F.ND",
+   "joint_int": "905.317F.ND"
+  },
+  "parcloses": [
+   {
+    "b": 35,
+    "acier": "901.247F.51",
+    "acier_variantes": [],
+    "inox": "901.547F.62",
+    "alu": "901.336F.80",
+    "alu_statut": "déduite par largeur b (tableau Presto acier uniquement) ; seule 901.335 en 9 mm est validée par l'export LogiKal",
+    "trusquinage_mm": 13,
+    "y": {
+     "905.312F.ND": [
+      7,
+      6,
+      5,
+      6,
+      5,
+      4,
+      4,
+      null,
+      null
+     ],
+     "905.314F.ND": [
+      4,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
+    }
+   },
+   {
+    "b": 30,
+    "acier": "901.246F.51",
+    "acier_variantes": [],
+    "inox": "901.546F.62",
+    "alu": "901.335F.80",
+    "alu_statut": "déduite par largeur b (tableau Presto acier uniquement) ; seule 901.335 en 9 mm est validée par l'export LogiKal",
+    "trusquinage_mm": 13,
+    "y": {
+     "905.312F.ND": [
+      12,
+      11,
+      10,
+      11,
+      10,
+      9,
+      9,
+      8,
+      7
+     ],
+     "905.314F.ND": [
+      9,
+      8,
+      7,
+      8,
+      7,
+      6,
+      6,
+      5,
+      4
+     ]
+    }
+   },
+   {
+    "b": 25,
+    "acier": "901.228F.51",
+    "acier_variantes": [],
+    "inox": "901.528F.62",
+    "alu": "901.328F.80",
+    "alu_statut": "déduite par largeur b (tableau Presto acier uniquement) ; seule 901.335 en 9 mm est validée par l'export LogiKal",
+    "trusquinage_mm": 13,
+    "y": {
+     "905.312F.ND": [
+      17,
+      16,
+      15,
+      16,
+      15,
+      14,
+      14,
+      13,
+      12
+     ],
+     "905.314F.ND": [
+      14,
+      13,
+      12,
+      13,
+      12,
+      11,
+      11,
+      10,
+      9
+     ]
+    }
+   },
+   {
+    "b": 20,
+    "acier": "901.227F.51",
+    "acier_variantes": [],
+    "inox": "901.527F.62",
+    "alu": "901.327F.80",
+    "alu_statut": "déduite par largeur b (tableau Presto acier uniquement) ; seule 901.335 en 9 mm est validée par l'export LogiKal",
+    "trusquinage_mm": 13,
+    "y": {
+     "905.312F.ND": [
+      22,
+      21,
+      20,
+      21,
+      20,
+      19,
+      19,
+      18,
+      17
+     ],
+     "905.314F.ND": [
+      19,
+      18,
+      17,
+      18,
+      17,
+      16,
+      16,
+      15,
+      14
+     ]
+    }
+   },
+   {
+    "b": 15,
+    "acier": "901.226F.51",
+    "acier_variantes": [],
+    "inox": "901.526F.62",
+    "alu": "901.326F.80",
+    "alu_statut": "déduite par largeur b (tableau Presto acier uniquement) ; seule 901.335 en 9 mm est validée par l'export LogiKal",
+    "trusquinage_mm": 8,
+    "y": {
+     "905.312F.ND": [
+      27,
+      26,
+      25,
+      26,
+      25,
+      24,
+      24,
+      23,
+      22
+     ],
+     "905.314F.ND": [
+      24,
+      23,
+      22,
+      23,
+      22,
+      21,
+      21,
+      20,
+      19
+     ]
+    }
+   }
+  ],
+  "hors_tableau": "lignes masquées dans le PDF Presto (sous b=30, 25 et 20) non lues"
+ }
+}

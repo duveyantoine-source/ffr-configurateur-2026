@@ -50,8 +50,8 @@ def test_lien_docuportal_sur_chaque_reference():
 
 def test_epaisseur_hors_abaque_alerte():
     p = depuis_bibliotheque("unico|int|001")
-    p["vitrage"] = {"epaisseur": 30}
-    assert any("abaque" in a for a in calculer_position(p)["alertes"])
+    p["vitrage"] = {"epaisseur": 60}      # tableaux Forster unico à sec : 20–47 mm
+    assert any("aucune parclose" in a for a in calculer_position(p)["alertes"])
 
 
 def test_debit_respecte_barre_et_trait_de_scie():
