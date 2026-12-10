@@ -33,7 +33,9 @@ def _bases(pieces_champ, p):
     vit = [x for x in pieces_champ if x["cat"] == "vitrage"]
     U = sum(2 * h + w for w, h in vs)
     P = sum(2 * (w + h) for w, h in vs)
-    return {"somme_parcloses": sum(x["longueur"] for x in par),
+    a_joint = {"533.751F.51", "533.752F.51", "533.753F.51", "032.800F.50", "032.803F.50", "032.805F.50"}
+    return {"profils_a_joint": sum(x["longueur"] for x in pieces_champ if x["cat"] == "profile" and x["ref"] in a_joint),
+            "somme_parcloses": sum(x["longueur"] for x in par),
             "largeur_vitrages": sum(x["largeur"] for x in vit),
             "U_vantaux": U, "perimetre_vantaux": P, "largeur_vantaux": sum(w for w, _ in vs),
             "2Hv_plus_Wv": 2 * p["Hv"] + sum(w for w, _ in vs),
@@ -81,6 +83,7 @@ def calculer(serie, sens, figure, W, H, Hv, Wvs, Wvf=0.0, paumelles=3, sans=()):
         for l, h in zip(d.get("_l", []), d.get("_h", [])):
             champs[cid].append({"cat": "vitrage", "largeur": l, "hauteur": h, "qte": 1,
                                 "surface": round(l * h / 1e6, 2), "mult": 1})
+    differes_douilles = []
     for e, base in differes:
         cid, cat = e["champ"], e["cat"]
         if e["ref"] in sans:
@@ -96,9 +99,8 @@ def calculer(serie, sens, figure, W, H, Hv, Wvs, Wvf=0.0, paumelles=3, sans=()):
                 lg = e["valeurs"][0]
                 alertes.append(f"joint {e['ref']} champ {cid} : longueur reprise de l'export (pas de règle)")
             champs[cid].append(dict(base, cat="joint", metres=round(lg / 1000, 2)))
-        elif e.get("regle") == "douilles_vantail":
-            larg = [p["Wvs"]] + ([p["Wvf"]] if p["Wvf"] else [])
-            champs[cid].append(dict(base, cat=cat, qte=sum(3 if w >= e["seuil_mm"] else 2 for w in larg)))
+        elif e.get("regle") == "douilles":
+            differes_douilles.append((e, base))
         elif e.get("regle") == "boutons":
             lg = [x["longueur"] for x in champs[cid] if x["cat"] == "parclose"]
             champs[cid].append(dict(base, cat=cat, qte=_boutons(tables_b[serie], lg)))
@@ -107,4 +109,68 @@ def calculer(serie, sens, figure, W, H, Hv, Wvs, Wvf=0.0, paumelles=3, sans=()):
             if e["ref"] == REF_PAUMELLE:
                 q = q // 3 * paumelles
             champs[cid].append(dict(base, cat=cat, qte=q))
+    # douilles d'écoulement : n = ceil((L - 160) / 500) + 1 par vitrage drainé, L = largeur vitrage - 40
+    import math
+    def n_douilles(larg):
+        return max(1, math.ceil((larg - 40 - 160) / 500)) + 1
+    types = {e["champ"]: e["type_champ"] for e in g["pieces"]}
+    for e, base in differes_douilles:
+        if e["portee"] == "vantaux":
+            q = sum(n_douilles(x["largeur"]) for x in champs[e["champ"]] if x["cat"] == "vitrage")
+        else:
+            q = sum(n_douilles(x["largeur"]) * x.get("mult", 1) * (2 if "," in cid else 1)
+                    for cid, pcs in champs.items() if types.get(cid) == "fixe"
+                    for x in pcs if x["cat"] == "vitrage")
+        champs[e["champ"]].append(dict(base, cat="accessoire", qte=q))
     return {"gabarit": f"{serie}|{sens}|{figure}", "params": p, "champs": dict(champs), "alertes": alertes}
+
+
+# ---------------------------------------------------------------- contrôles
+POIDS_VITRAGE_KG_M2 = 25.0   # provisoire, en attendant la liste des vitrages (≈ 10 mm de verre)
+
+
+def _abaque(fh, fb):
+    fig = json.loads((RACINE / "regles/figures.json").read_text())["contraintes"]["paumelles"]["abaque_kg"]
+    FH, FB, C = fig["FH"], fig["FB"], fig["charges"]
+    if not (FH[0] <= fh <= FH[-1] and FB[0] <= fb <= FB[-1]):
+        if fh < FH[0] or fb < FB[0]:
+            fh, fb = max(fh, FH[0]), max(fb, FB[0])   # plus petit que le tableau : valeur du coin, côté sécurité
+        else:
+            return None
+    def interp(xs, x):
+        for i in range(len(xs) - 1):
+            if xs[i] <= x <= xs[i + 1]:
+                return i, (x - xs[i]) / (xs[i + 1] - xs[i])
+        return len(xs) - 2, 1.0
+    i, ti = interp(FH, fh); j, tj = interp(FB, fb)
+    c00, c01, c10, c11 = C[i][j], C[i][j + 1], C[i + 1][j], C[i + 1][j + 1]
+    return (c00 * (1 - ti) * (1 - tj) + c01 * (1 - ti) * tj + c10 * ti * (1 - tj) + c11 * ti * tj)
+
+
+def controles(res, paumelles=3, poids_vitrage_kg_m2=POIDS_VITRAGE_KG_M2):
+    """Poids des vantaux / abaque paumelles, demi-périmètre des vitrages de fixes."""
+    art = json.loads((RACINE / "data/articles.json").read_text())
+    gab, _, _ = regles()
+    types = {e["champ"]: e["type_champ"] for e in gab[res["gabarit"]]["pieces"]}
+    p = res["params"]
+    alertes = []
+    for cid, pcs in res["champs"].items():
+        if types.get(cid) == "porte":
+            larg = [p["Wvs"]] + ([p["Wvf"]] if p["Wvf"] else [])
+            kg = sum(x["longueur"] / 1000 * (art.get(x["ref"], {}).get("poids_kg_par_unite") or 0)
+                     for x in pcs if x["cat"] in ("profile", "parclose"))
+            kg += sum(x["largeur"] * x["hauteur"] / 1e6 * poids_vitrage_kg_m2 for x in pcs if x["cat"] == "vitrage")
+            kg_vantail = kg / len(larg)
+            for w in larg:
+                lim = _abaque(p["Hv"], w)
+                if lim is None:
+                    alertes.append(f"vantail {w:.0f} x {p['Hv']:.0f} hors abaque paumelles (FH ≤ 3000, FB ≤ 1400)")
+                elif kg_vantail > lim:
+                    alertes.append(f"vantail ≈ {kg_vantail:.0f} kg > charge admissible {lim:.0f} kg (abaque PDF320_0003)")
+            if paumelles == 2:
+                alertes.append("option 2 paumelles : vérifier l'abaque (établi pour 2 paumelles, hypothèse à confirmer)")
+        if types.get(cid) == "fixe":
+            for x in pcs:
+                if x["cat"] == "vitrage" and x["largeur"] + x["hauteur"] > 5000:
+                    alertes.append(f"fixe {cid} : demi-périmètre vitrage {x['largeur'] + x['hauteur']:.0f} mm > 5000 mm")
+    return alertes

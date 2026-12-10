@@ -51,6 +51,81 @@ def ajuster(X, y, tol, combos=None):
     return C[i], float(k[i]), float(dev[i])
 
 
+# ---------------------------------------------------------------- expressions physiques
+# Une cote débitée = une portée réelle + une constante de déduction. Les portées admises dépendent
+# du champ et de la direction de la pièce (largeur / hauteur), ce qui évite les combinaisons fortuites.
+def _v(**kw):
+    return np.array([kw.get(v, 0) for v in VARS], dtype=float)
+
+
+PORTEES = {
+    "W": _v(W=1), "H": _v(H=1), "Hv": _v(Hv=1), "Wvs": _v(Wvs=1), "Wvf": _v(Wvf=1),
+    "Wv": _v(Wvs=1, Wvf=1), "W-Wv": _v(W=1, Wvs=-1, Wvf=-1), "(W-Wv)/2": _v(W=0.5, Wvs=-0.5, Wvf=-0.5),
+    "H-Hv": _v(H=1, Hv=-1),
+}
+LARGEUR = ("B", "H", "La")
+HAUTEUR = ("D", "G", "Ha")
+
+
+def portees_admises(type_champ, cat, orientation):
+    if cat == "vitrage_l" or orientation in LARGEUR:
+        sens = "l"
+    elif cat == "vitrage_h" or orientation in HAUTEUR:
+        sens = "h"
+    else:
+        sens = None
+    if type_champ == "porte":
+        return ["Wvs", "Wvf", "Wv"] if sens == "l" else ["Hv"]
+    if sens == "l":
+        return ["W", "Wv", "W-Wv", "(W-Wv)/2", "Wvs"]
+    if sens == "h":
+        return ["H", "Hv", "H-Hv"]
+    return list(PORTEES)
+
+
+FIG_DEUX_FIXES = {"005", "006", "011", "012"}
+FIG_UN_FIXE = {"003", "003b", "004", "004b", "009", "009b", "010", "010b"}
+REFS_PORTE_DORMANT = {"533.751F.51", "533.752F.51", "533.753F.51", "032.800F.50", "032.803F.50", "032.805F.50",
+                      "984.800F.ND", "985.321F.ND"}
+
+
+def portees_largeur(figure, type_champ, piece, role_fixe=None):
+    """Portée en largeur selon le rôle de la pièce dans la figure (cf. docs/methode.md)."""
+    if type_champ == "porte":
+        return ["Wvs", "Wvf", "Wv"]
+    deux = figure in FIG_DEUX_FIXES
+    zone_fixe = "(W-Wv)/2" if deux else "W-Wv"
+    if type_champ == "fixe":
+        if role_fixe == "imposte_porte":
+            return ["Wv"]
+        return [zone_fixe] if (deux or figure in FIG_UN_FIXE) else ["W", "Wv"]
+    # dormant
+    coupe = tuple(piece.get("coupe") or ())
+    if piece.get("orientation") == "H" and coupe == (135, 135):
+        return ["W"]                       # traverse haute pleine largeur
+    if piece.get("ref") in REFS_PORTE_DORMANT:
+        return ["Wv"]                      # seuil, traverse d'imposte au-dessus de la porte
+    if deux or figure in FIG_UN_FIXE:
+        return [zone_fixe]                 # traverses basses / intermédiaires des fixes
+    return ["W", "Wv"]
+
+
+def ajuster_portee(X, y, tol, noms, preference=None):
+    """Meilleure portée + constante ; à égalité, `preference` (nom) l'emporte."""
+    res = []
+    for n in noms:
+        v = PORTEES[n]
+        r = y - X @ v
+        k = round(float(r.mean()), 1)
+        dev = float(np.abs(r - k).max())
+        if dev <= tol:
+            res.append((abs(k) - (1000 if n == preference else 0), n, v, k, dev))
+    if not res:
+        return None
+    _, n, v, k, dev = min(res, key=lambda t: t[0])
+    return v, k, dev
+
+
 def formule_txt(coefs, k):
     parts = []
     for c, v in zip(coefs, VARS):
@@ -62,6 +137,10 @@ def formule_txt(coefs, k):
 
 
 # ---------------------------------------------------------------- bases des joints
+# profilés de dormant « à joint » (feuillure de porte) : le joint de dormant les suit
+PROFILS_A_JOINT = {"533.751F.51", "533.752F.51", "533.753F.51", "032.800F.50", "032.803F.50", "032.805F.50"}
+
+
 def bases_joint(champ: dict, position: dict) -> dict:
     vit = [p for p in champ["pieces"] if p["cat"] == "vitrage"]
     par = [p for p in champ["pieces"] if p["cat"] == "parclose"]
@@ -75,9 +154,9 @@ def bases_joint(champ: dict, position: dict) -> dict:
         "2Hv_plus_Wv": 2 * vs[0]["hauteur"] + sum(v["largeur"] for v in vs) if vs else 0,
         "perimetre_vantaux_plus_2Hv_plus_Wv": sum(2 * (v["hauteur"] + v["largeur"]) for v in vs)
             + (2 * vs[0]["hauteur"] + sum(v["largeur"] for v in vs) if vs else 0),
-        **{f"profils:{r}": sum(p["longueur"] * p["qte"] for p in champ["pieces"]
-                               if p["cat"] == "profile" and p["ref"] == r)
-           for r in {p["ref"] for p in champ["pieces"] if p["cat"] == "profile"} if champ["type"] == "dormant"},
+        **({"profils_a_joint": sum(p["longueur"] * p["qte"] for p in champ["pieces"]
+                                    if p["cat"] == "profile" and p["ref"] in PROFILS_A_JOINT)}
+           if champ["type"] == "dormant" else {}),
     }
 
 
@@ -254,7 +333,8 @@ def deriver():
     pool_f = {}
     for ck, lst in pool.items():
         if len({tuple(a) for a, _ in lst}) > 1:
-            r = ajuster(np.array([a for a, _ in lst]), np.array([b for _, b in lst]), TOL[ck[3]])
+            r = ajuster_portee(np.array([a for a, _ in lst]), np.array([b for _, b in lst]), TOL[ck[3]],
+                               portees_admises(ck[2], ck[3], ck[5]))
             if r:
                 pool_f[ck] = r
 
@@ -264,6 +344,20 @@ def deriver():
         for p in positions:
             for slot, piece in p["slots"].items():
                 slots[slot].append((p, piece))
+        # rôle des champs fixes : imposte au-dessus de la porte = rangée imposte, largeur la plus proche du vantail
+        p0 = positions[0]
+        roles = {}
+        impostes = []
+        for ch in p0["position"]["champs"]:
+            if ch["type"] != "fixe":
+                continue
+            v = [x for x in ch["pieces"] if x["cat"] == "vitrage"]
+            if v and _cle_ligne(ch) == "imposte" and ch["nb_champs"] == 1:
+                impostes.append((abs(v[0]["largeur"] - p0["params"]["Wv"]), ch["id"]))
+        if impostes and gab[2] not in ("002", "008"):
+            roles[min(impostes)[1]] = "imposte_porte"
+        elif impostes:
+            roles[impostes[0][1]] = "imposte_porte"
         lignes = []
         for slot, lst in sorted(slots.items(), key=lambda kv: str(kv[0])):
             p0, pc0 = lst[0]
@@ -283,12 +377,25 @@ def deriver():
                     e["delardage_mm"] = round(pc0["max_dim"] - pc0["apres_delardage"], 1) if pc0.get("max_dim") else None
                 ck = cle_mutualisee(gab, slot, pc0)
                 r, origine = None, None
-                if ck in pool_f:
+                largeur_hors_porte = (t == "vitrage_l" or pc0.get("orientation") in LARGEUR) and slot[1] != "porte"
+                if ck in pool_f and not largeur_hors_porte:
                     co, k, dev = pool_f[ck]
                     if np.abs(y - (X @ co + k)).max() <= TOL[t]:
                         r, origine = pool_f[ck], "mutualisée"
                 if r is None:
-                    r, origine = ajuster(X, y, TOL[t]), "gabarit"
+                    pref = None
+                    if slot[1] == "porte" and t in ("parclose", "vitrage_l") and (pc0.get("orientation") in LARGEUR or t == "vitrage_l"):
+                        pref = "Wvf" if (slot[-1] == 0 and positions[0]["params"]["Wvf"]) else "Wvs"
+                    if slot[1] == "porte" and t == "profile" and pc0.get("orientation") in LARGEUR:
+                        ns = sorted(x["n"] for x in [pc for _, pc in lst] if x.get("n"))
+                        nport = sorted({pc["n"] for pp in positions[:1] for ch in pp["position"]["champs"]
+                                        if ch["type"] == "porte" for pc in ch["pieces"] if pc.get("n") and pc["cat"] == "profile"})
+                        pref = "Wvs" if (not positions[0]["params"]["Wvf"] or pc0["n"] <= nport[len(nport) // 2 - 1]) else "Wvf"
+                    noms = portees_admises(slot[1], t, pc0.get("orientation"))
+                    if t == "vitrage_l" or pc0.get("orientation") in LARGEUR:
+                        noms = portees_largeur(gab[2], slot[1], pc0, roles.get(slot[0]))
+                    r = ajuster_portee(X, y, TOL[t], noms, pref)
+                    origine = "gabarit"
                 if r is None:
                     e.update(statut="ECHEC", valeurs=y.tolist())
                 else:
@@ -312,10 +419,13 @@ def deriver():
                 vals = sorted(set(y.tolist()))
                 if e["ref"] == REF_BOUTON:
                     e.update(regle="boutons", statut="table")
-                elif e["ref"] == "900.100F.ND" and slot[1] == "porte":
-                    # douilles d'écoulement du vantail : 3 par vantail, 2 pour un vantail étroit
-                    # (Unico Ext 011 spé : vantail 820 mm -> 2 ; 893 mm et plus -> 3). Seuil provisoire 860 mm.
-                    e.update(regle="douilles_vantail", seuil_mm=860, statut="table")
+                elif e["ref"] == "900.100F.ND" and slot[1] in ("porte", "dormant"):
+                    # douilles d'écoulement (fiche montage Forster) : trous Ø10 à 80 mm des extrémités,
+                    # entraxe max 500 mm -> n = ceil((L - 160) / 500) + 1 par traverse basse drainée,
+                    # L = longueur de chambre ≈ largeur du vitrage - 40 mm (calé sur les 77 positions).
+                    # vantaux : compté sur le champ porte ; fixes et impostes : compté sur le dormant.
+                    e.update(regle="douilles", portee="vantaux" if slot[1] == "porte" else "fixes",
+                             statut="table")
                 elif len(vals) == 1:
                     e.update(qte=vals[0], statut="constante")
                 else:
@@ -323,6 +433,20 @@ def deriver():
                     e.update(qte=(recent or [lst[0][1]["valeur"]])[0], statut="variable",
                              valeurs=[{"position": p["nom"], "source": p["source"], "qte": pc["valeur"]} for p, pc in lst])
             lignes.append(e)
+        # pièces d'étanchéité du vantail semi-fixe Unico (fiche « Montage du joint, étanchéité porte ») :
+        # 985.631 si le semi-fixe est à gauche, 985.632 s'il est à droite — jamais les deux.
+        # Export récent Ext 011 DIN G -> 985.632 ; on en déduit DIN D -> 985.631.
+        din = next((c["din"] for c in positions[0]["position"]["champs"] if c["type"] == "porte"), None)
+        if gab[0] == "unico" and positions[0]["params"]["nb_vantaux"] == 2:
+            garder = "985.632F.ND" if din == "G" else "985.631F.ND"
+            etan = [e for e in lignes if e["ref"] in ("985.631F.ND", "985.632F.ND")]
+            if etan:
+                modele = etan[0]
+                for e in etan:
+                    lignes.remove(e)
+                lignes.append(dict(modele, ref=garder, qte=2, statut="constante",
+                                   desc="pièce d'étanchéité vantail semi-fixe",
+                                   note="selon position du semi-fixe (fiche montage Forster)"))
         # 987702 (article inactif LogiKal) -> 987.004 + 987.005 + 987.006 (analyse matière récente)
         for e in [e for e in lignes if e["ref"] == "987702"]:
             lignes.remove(e)
@@ -330,8 +454,16 @@ def deriver():
                 if not any(x["ref"] == r and x["champ"] == e["champ"] for x in lignes):
                     lignes.append(dict(e, cat="ferrure", ref=r, desc=d, qte=1, statut="constante",
                                        note="remplace 987702 (article inactif)"))
+        pr = positions[0]["params"]
+        liens = {}
+        if gab[2] in ("001", "002", "007", "008"):
+            liens["Wv"] = {"formule": "W - c", "c": round(pr["W"] - pr["Wv"], 1),
+                           "note": "pas de fixe latéral : la largeur des vantaux découle de W"}
+        if gab[2] not in ("002", "004", "004b", "006", "008", "010", "010b", "012"):
+            liens["Hv"] = {"formule": "H - c", "c": round(pr["H"] - pr["Hv"], 1),
+                           "note": "pas d'imposte : la hauteur du vantail découle de H"}
         regles["|".join(gab)] = {
-            "serie": gab[0], "sens": gab[1], "figure": gab[2],
+            "serie": gab[0], "sens": gab[1], "figure": gab[2], "liens": liens,
             "positions": [{"nom": p["nom"], "source": p["source"], "params": p["params"],
                            **({"realignement": p["realignement"]} if "realignement" in p else {})} for p in positions],
             "pieces": lignes}

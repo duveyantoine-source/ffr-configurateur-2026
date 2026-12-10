@@ -5,7 +5,9 @@
 - [x] Règles de débit des 64 gabarits (2 séries × 2 sens × 16 figures)
 - [x] Moteur de calcul d'une position
 - [x] Vérification sur les 77 positions exportées (0 écart non expliqué)
-- [x] Base articles 2026 (Masterlist) avec rouleaux de joints
+- [x] Base articles 2026 (Masterlist + tarif complémentaire) avec rouleaux de joints
+- [x] Packs de quincaillerie CR2/CR3 Unico
+- [x] Contrôles : abaque paumelles, demi-périmètre des fixes ≤ 5 m
 
 ## À faire
 1. Analyse matière : cumul multi-châssis, conditionnement (barres, UV, rouleaux optimisés), prix.
@@ -17,9 +19,8 @@
 6. Interface (phase 1 locale, 5 utilisateurs).
 
 ## Questions ouvertes
-- Joints de dormant (905.306 Presto, 985.304 Unico) : formule « approchée » ; une position spé avec un fixe plus large
-  en ouverture extérieure Presto permettrait de la confirmer.
-- 985.631F.ND (pièce d'étanchéité vantail dormant gauche) : présente dans l'export standard 2 vantaux Unico, absente
-  dans l'export récent Ext 011 — conservée pour l'instant.
-- Abaque paumelles : nombre de paumelles auquel correspond le tableau (hypothèse : 2).
-- Seuil des douilles d'écoulement (2 au lieu de 3) : 860 mm provisoire.
+- Abaque paumelles : nombre de paumelles auquel correspond le tableau (hypothèse : 2). Les packs CR prévoient 2 paumelles.
+- Prix manquants : 986.451, 986.453, 986.455 (serrures FUHR Autosafe 855).
+- Poids du vitrage pour le contrôle paumelles : 25 kg/m² provisoire, en attente de la liste des vitrages.
+- Figures validées uniquement sur cotes standard (1 148 lignes « déduites ») : une position spé par figure 005/006/009/010/011/012
+  confirmerait les déductions des fixes.

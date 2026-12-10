@@ -1,4 +1,13 @@
 {
+ "unico|dormant|985.304F.ND": {
+  "base": "profils_a_joint",
+  "facteur": 1.028,
+  "par_vantail": 0.0,
+  "constante": 9.8,
+  "ecart_max": 2.7,
+  "nb_obs": 37,
+  "donnees": "tout"
+ },
  "unico|porte|905.386F.ND": {
   "base": "somme_parcloses",
   "facteur": 1.025,
@@ -87,6 +96,15 @@
   "constante": 273.0,
   "ecart_max": 2.4,
   "nb_obs": 61,
+  "donnees": "tout"
+ },
+ "presto|dormant|905.306F.ND": {
+  "base": "profils_a_joint",
+  "facteur": 1.0285,
+  "par_vantail": 0.0,
+  "constante": 10.8,
+  "ecart_max": 6.8,
+  "nb_obs": 40,
   "donnees": "tout"
  },
  "presto|porte|905.306F.ND": {

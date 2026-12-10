@@ -1,6 +1,6 @@
 # Rapport de vérification des règles
 
-Positions LogiKal recalculées : **77** — lignes comparées : **4359** — écarts non expliqués : **0** — écarts expliqués (mise à jour base LogiKal) : **80**
+Positions LogiKal recalculées : **77** — lignes comparées : **4359** — écarts non expliqués : **0** — écarts expliqués (mise à jour base LogiKal) : **96**
 
 Tolérances : profilés et parcloses ±0,1 mm, vitrages ±1 mm, joints ±15 mm (édités au cm, allongement LogiKal ≈ 3 %).
 
@@ -8,11 +8,11 @@ Tolérances : profilés et parcloses ±0,1 mm, vitrages ±1 mm, joints ±15 mm (
 
 | Statut | Nombre | Signification |
 |---|---|---|
-| validée | 1624 | formule confirmée par au moins une variation de cote (positions « spé » ou mutualisation entre figures) |
+| validée | 1688 | formule confirmée par au moins une variation de cote (positions « spé » ou mutualisation entre figures) |
 | déduite | 1148 | formule cohérente avec les positions standard seulement (cotes standard PL 900 × 2100) |
-| constante | 670 | quantité fixe par figure (ferrures, accessoires) |
-| table | 234 | boutons autotaraudeurs selon la longueur des parcloses (regles/boutons.json) |
-| approchée | 64 | joints de dormant : formule linéaire ±10 mm, à confirmer |
+| constante | 598 | quantité fixe par figure (ferrures, accessoires) |
+| table | 290 | boutons autotaraudeurs selon la longueur des parcloses (regles/boutons.json) |
+| approchée | 0 | joints de dormant : formule linéaire ±10 mm, à confirmer |
 | variable / échec | 0 | à arbitrer (voir ci-dessous) |
 
 ## Résultat par position
@@ -69,15 +69,15 @@ Tolérances : profilés et parcloses ±0,1 mm, vitrages ±1 mm, joints ±15 mm (
 | unico/ext/004b | Ext 004b | unico | 71 | OK (2 expliqué(s)) |
 | unico/ext/005 | Ext 005 | unico | 59 | OK (2 expliqué(s)) |
 | unico/ext/006 | Ext 006 | unico | 74 | OK (2 expliqué(s)) |
-| unico/ext/007 | Ext 007 | unico | 47 | OK (3 expliqué(s)) |
-| unico/ext/008 | Ext 008 | unico | 63 | OK (3 expliqué(s)) |
-| unico/ext/009 | Ext 009 | unico | 63 | OK (3 expliqué(s)) |
-| unico/ext/009b | Ext 009b | unico | 63 | OK (3 expliqué(s)) |
-| unico/ext/010 | Ext 010 | unico | 90 | OK (3 expliqué(s)) |
-| unico/ext/010b | Ext 010b | unico | 90 | OK (3 expliqué(s)) |
-| unico/ext/011 | Ext 011 | unico | 66 | OK (3 expliqué(s)) |
+| unico/ext/007 | Ext 007 | unico | 47 | OK (4 expliqué(s)) |
+| unico/ext/008 | Ext 008 | unico | 63 | OK (4 expliqué(s)) |
+| unico/ext/009 | Ext 009 | unico | 63 | OK (4 expliqué(s)) |
+| unico/ext/009b | Ext 009b | unico | 63 | OK (4 expliqué(s)) |
+| unico/ext/010 | Ext 010 | unico | 90 | OK (4 expliqué(s)) |
+| unico/ext/010b | Ext 010b | unico | 90 | OK (4 expliqué(s)) |
+| unico/ext/011 | Ext 011 | unico | 66 | OK (4 expliqué(s)) |
 | unico/ext/011 | Ext 011 | unico_avec_cote_spé | 67 | OK |
-| unico/ext/012 | Ext 012 | unico | 93 | OK (3 expliqué(s)) |
+| unico/ext/012 | Ext 012 | unico | 93 | OK (4 expliqué(s)) |
 | unico/int/001 | Int 001 | unico | 29 | OK (2 expliqué(s)) |
 | unico/int/002 | Int 002 | unico | 45 | OK (2 expliqué(s)) |
 | unico/int/003 | Int 003 | unico | 45 | OK (2 expliqué(s)) |
@@ -88,17 +88,19 @@ Tolérances : profilés et parcloses ±0,1 mm, vitrages ±1 mm, joints ±15 mm (
 | unico/int/004b | Int 004b - Copie | unico_avec_cote_spé | 72 | OK |
 | unico/int/005 | Int 005 | unico | 60 | OK (2 expliqué(s)) |
 | unico/int/006 | Int 006 | unico | 75 | OK (2 expliqué(s)) |
-| unico/int/007 | Int 007 | unico | 49 | OK (3 expliqué(s)) |
-| unico/int/008 | Int 008 | unico | 65 | OK (3 expliqué(s)) |
-| unico/int/009 | Int 009 | unico | 65 | OK (3 expliqué(s)) |
-| unico/int/009b | Int 009b | unico | 65 | OK (3 expliqué(s)) |
-| unico/int/010 | Int 010 | unico | 92 | OK (3 expliqué(s)) |
-| unico/int/010b | Int 010b | unico | 92 | OK (3 expliqué(s)) |
-| unico/int/011 | Int 011 | unico | 68 | OK (3 expliqué(s)) |
-| unico/int/012 | Int 012 | unico | 95 | OK (3 expliqué(s)) |
+| unico/int/007 | Int 007 | unico | 49 | OK (4 expliqué(s)) |
+| unico/int/008 | Int 008 | unico | 65 | OK (4 expliqué(s)) |
+| unico/int/009 | Int 009 | unico | 65 | OK (4 expliqué(s)) |
+| unico/int/009b | Int 009b | unico | 65 | OK (4 expliqué(s)) |
+| unico/int/010 | Int 010 | unico | 92 | OK (4 expliqué(s)) |
+| unico/int/010b | Int 010b | unico | 92 | OK (4 expliqué(s)) |
+| unico/int/011 | Int 011 | unico | 68 | OK (4 expliqué(s)) |
+| unico/int/012 | Int 012 | unico | 95 | OK (4 expliqué(s)) |
 
 ## Écarts expliqués
 
+- `985.631F.ND` (export bons_unico.json) : pièces d'étanchéité semi-fixe : une seule référence selon la position du semi-fixe (fiche montage), l'ancien export listait les deux
+- `985.632F.ND` (export bons_unico.json) : idem 985.631
 - `987702` (export bons_unico.json) : article inactif remplacé par 987.004 + 987.005 + 987.006 (analyse matière récente, décision 10/12/2026)
 - `985.304F.ND` (export bons_unico.json) : base LogiKal mise à jour : longueurs 985.304 / 985.305 inversées sur le vantail (somme identique)
 - `985.305F.ND` (export bons_unico.json) : base LogiKal mise à jour : longueurs 985.304 / 985.305 inversées sur le vantail (somme identique)

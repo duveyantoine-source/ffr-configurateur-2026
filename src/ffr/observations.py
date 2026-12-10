@@ -34,6 +34,13 @@ def gabarit(serie: str, nom: str) -> tuple[str, str, str]:
 def parametres(pos: dict) -> dict:
     vantaux = [v for c in pos["champs"] if c["type"] == "porte" for v in c["vantaux"]]
     larg = sorted((v["largeur"] for v in vantaux), reverse=True)
+    # LogiKal arrondit la taille de vantail affichée (1002,5 -> 1 003) : on prend la longueur
+    # exacte de la traverse haute du vantail quand elle existe
+    hauts = sorted((p["longueur"] for c in pos["champs"] if c["type"] == "porte" for p in c["pieces"]
+                    if p["cat"] == "profile" and p.get("orientation") == "H"
+                    for _ in range(p["qte"])), reverse=True)
+    if len(hauts) == len(larg) and all(abs(a - b) <= 1 for a, b in zip(hauts, larg)):
+        larg = hauts
     return {
         "W": pos["largeur"], "H": pos["hauteur"],
         "Hv": vantaux[0]["hauteur"],

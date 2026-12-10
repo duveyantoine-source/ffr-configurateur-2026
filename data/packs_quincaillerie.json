@@ -1,0 +1,2703 @@
+[
+ {
+  "id": "Batimat eff:0",
+  "titre": "UNICO CR2 FUHR Autosafe 855",
+  "sous_titre": "UNICO CR2",
+  "criteres": {
+   "Série": [
+    "Unico"
+   ],
+   "Classement": [
+    "CR2"
+   ],
+   "Type de verrouillage": [
+    "Mecanique"
+   ],
+   "Contrôle d'acces": [
+    "Non"
+   ],
+   "Organe de manœuvre exterieur": [
+    "Béquille",
+    "Poigné de tirage / sans"
+   ],
+   "Type de sortie": [
+    "Sans anti panique"
+   ]
+  },
+  "descriptif": [
+   "FUHR Autosafe 855",
+   "Pêne demi-tour",
+   "Verrouillage manuel à clé 1 tour",
+   "Possibilité d’intégrer un rouleau."
+  ],
+  "vantail_principal": [
+   {
+    "libelle": "Serrure (haut. feuil.) 1893-2172",
+    "ref": "986451",
+    "qte": 1,
+    "hauteur_feuillure": [
+     1893,
+     2172
+    ]
+   },
+   {
+    "libelle": "Kit de gache DIN G",
+    "ref": "987709",
+    "qte": 1,
+    "hauteur_feuillure": [
+     1893,
+     2172
+    ]
+   },
+   {
+    "libelle": "Kit de gache DIN D",
+    "ref": "987710",
+    "qte": 1,
+    "hauteur_feuillure": [
+     1893,
+     2172
+    ]
+   },
+   {
+    "libelle": "Serrure (haut. feuil.) 2422-3000",
+    "ref": "986455",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2422,
+     3000
+    ]
+   },
+   {
+    "libelle": "Kit de gache DIN G",
+    "ref": "987709",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2422,
+     3000
+    ]
+   },
+   {
+    "libelle": "Kit de gache DIN D",
+    "ref": "987710",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2422,
+     3000
+    ]
+   },
+   {
+    "libelle": "Serrure (haut. feuil.) 2173-2421",
+    "ref": "986453",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2173,
+     2421
+    ]
+   },
+   {
+    "libelle": "Kit de gache DIN G",
+    "ref": "987709",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2173,
+     2421
+    ]
+   },
+   {
+    "libelle": "Kit de gache DIN D",
+    "ref": "987710",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2173,
+     2421
+    ]
+   },
+   {
+    "libelle": "Kit de fixation 1vtl",
+    "ref": "987079",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre int",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre ext",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Carré 8mm",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace face attaque",
+    "ref": "917031",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace intérieur",
+    "ref": "907353",
+    "qte": 1,
+    "hauteur_feuillure": null
+   }
+  ],
+  "vantail_secondaire": [
+   {
+    "libelle": "Gache haute",
+    "ref": "987025",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987021",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort de tringle",
+    "ref": "987022",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle haute",
+    "ref": "987004",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Crémone",
+    "ref": "987454",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle basse",
+    "ref": "987005",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort de tringle",
+    "ref": "987022",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987021",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache basse",
+    "ref": "987025",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Kit de fixation 2vtx",
+    "ref": "987080",
+    "qte": null,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   }
+  ],
+  "notes": [
+   "Dim max (vantaux)",
+   "1vtl",
+   "Hauteur",
+   "Largeur",
+   "Vitrage",
+   "Info complémentaire",
+   "Option en fonction des dimensions",
+   "Attention le kit de fixation 2 vantaux 987079 contient déjà le kit de fixation 1 vantail 987080"
+  ]
+ },
+ {
+  "id": "Batimat eff:6",
+  "titre": "UNICO CR2 anti apnnique FUHR Autosafe 855",
+  "sous_titre": "UNICO CR2 anti apnnique",
+  "criteres": {
+   "Série": [
+    "Unico"
+   ],
+   "Classement": [
+    "CR2"
+   ],
+   "Type de verrouillage": [
+    "Mecanique"
+   ],
+   "Contrôle d'acces": [
+    "Non"
+   ],
+   "Organe de manœuvre exterieur": [
+    "Béquille",
+    "Poigné de tirage / sans"
+   ],
+   "Type de sortie": [
+    "Anti panique sur vantail principal uniquement"
+   ]
+  },
+  "descriptif": [
+   "FUHR Autosafe 855",
+   "Pêne demi-tour",
+   "Verrouillage manuel à clé 1 tour",
+   "Possibilité d’intégrer un rouleau."
+  ],
+  "vantail_principal": [
+   {
+    "libelle": "Serrure E (haut. feuil.) 1893-2172",
+    "ref": "986420",
+    "qte": 1,
+    "hauteur_feuillure": [
+     1893,
+     2172
+    ]
+   },
+   {
+    "libelle": "Gache centrale DIN G",
+    "ref": "987019N",
+    "qte": 1,
+    "hauteur_feuillure": [
+     1893,
+     2172
+    ]
+   },
+   {
+    "libelle": "Gache centrale DIN D",
+    "ref": "987020",
+    "qte": 1,
+    "hauteur_feuillure": [
+     1893,
+     2172
+    ]
+   },
+   {
+    "libelle": "Gache complémentaire",
+    "ref": "987018",
+    "qte": 2,
+    "hauteur_feuillure": [
+     1893,
+     2172
+    ]
+   },
+   {
+    "libelle": "Serrure E (haut. feuil.) 2173-2421",
+    "ref": "986422",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2173,
+     2421
+    ]
+   },
+   {
+    "libelle": "Gache centrale DIN G",
+    "ref": "987019N",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2173,
+     2421
+    ]
+   },
+   {
+    "libelle": "Gache centrale DIN D",
+    "ref": "987020",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2173,
+     2421
+    ]
+   },
+   {
+    "libelle": "Gache complémentaire",
+    "ref": "987018",
+    "qte": 2,
+    "hauteur_feuillure": [
+     2173,
+     2421
+    ]
+   },
+   {
+    "libelle": "Serrure E (haut. feuil.) 2422-2700",
+    "ref": "986424",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2422,
+     2700
+    ]
+   },
+   {
+    "libelle": "Gache centrale DIN G",
+    "ref": "987019N",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2422,
+     2700
+    ]
+   },
+   {
+    "libelle": "Gache centrale DIN D",
+    "ref": "987020",
+    "qte": 1,
+    "hauteur_feuillure": [
+     2422,
+     2700
+    ]
+   },
+   {
+    "libelle": "Gache complémentaire",
+    "ref": "987018",
+    "qte": 2,
+    "hauteur_feuillure": [
+     2422,
+     2700
+    ]
+   },
+   {
+    "libelle": "Kit de fixation 1vtl",
+    "ref": "987079",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre int",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre ext",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Carré 8mm",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace face attaque",
+    "ref": "917031",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace intérieur",
+    "ref": "907353",
+    "qte": 1,
+    "hauteur_feuillure": null
+   }
+  ],
+  "vantail_secondaire": [
+   {
+    "libelle": "Gache haute",
+    "ref": "987025",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987021",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort de tringle",
+    "ref": "987022",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle haute",
+    "ref": "987004",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Crémone",
+    "ref": "987454",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle basse",
+    "ref": "987005",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort de tringle",
+    "ref": "987022",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987021",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache basse",
+    "ref": "987025",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Kit de fixation 2vtx",
+    "ref": "987080",
+    "qte": null,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   }
+  ],
+  "notes": [
+   "Dim max (vantaux)",
+   "1vtl",
+   "Hauteur",
+   "Largeur",
+   "Vitrage",
+   "Info complémentaire",
+   "Option en fonction des dimensions",
+   "Attention le kit de fixation 2 vantaux 987079 contient déjà le kit de fixation 1 vantail 987080"
+  ]
+ },
+ {
+  "id": "Batimat eff:12",
+  "titre": "UNICO CR3 ISEO classique",
+  "sous_titre": "UNICO CR3",
+  "criteres": {
+   "Série": [
+    "Unico"
+   ],
+   "Classement": [
+    "CR3"
+   ],
+   "Type de verrouillage": [
+    "Mecanique"
+   ],
+   "Contrôle d'acces": [
+    "Non"
+   ],
+   "Organe de manœuvre exterieur": [
+    "Béquille",
+    "Poigné de tirage / sans"
+   ],
+   "Type de sortie": [
+    "Sans anti panique"
+   ]
+  },
+  "descriptif": [
+   "ISEO classique",
+   "Pêne demi-tour",
+   "Verrouillage manuel à clé 1 tour",
+   "Possibilité d’intégrer un rouleau."
+  ],
+  "vantail_principal": [
+   {
+    "libelle": "Serrure",
+    "ref": "FFR315",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache centrale",
+    "ref": "FFR316",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache haute et basse",
+    "ref": "FFR294",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation serrure",
+    "ref": "987039",
+    "qte": null,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre int",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre ext",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Carré 8mm",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace face attaque",
+    "ref": "917031",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace intérieur",
+    "ref": "907353",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Option rouleau",
+    "ref": null,
+    "qte": null,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rouleau",
+    "ref": "FFR321",
+    "qte": 1,
+    "hauteur_feuillure": null
+   }
+  ],
+  "vantail_secondaire": [
+   {
+    "libelle": "Gache haute",
+    "ref": "987025",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987021",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort de tringle",
+    "ref": "987022",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle haute",
+    "ref": "987004",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Crémone",
+    "ref": "987454",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle basse",
+    "ref": "987005",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort de tringle",
+    "ref": "987022",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987021",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache basse",
+    "ref": "987025",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "987081",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   }
+  ],
+  "notes": [
+   "Dim max (vantaux)",
+   "1vtl",
+   "Hauteur",
+   "Largeur",
+   "Vitrage",
+   "P5A",
+   "Info complémentaire",
+   "Option"
+  ]
+ },
+ {
+  "id": "Batimat eff:18",
+  "titre": "UNICO CR3 ISEO Easy / Easy Exit",
+  "sous_titre": "UNICO CR3",
+  "criteres": {
+   "Série": [
+    "Unico"
+   ],
+   "Classement": [
+    "CR3"
+   ],
+   "Type de verrouillage": [
+    "Automatique"
+   ],
+   "Contrôle d'acces": [
+    "Non"
+   ],
+   "Organe de manœuvre exterieur": [
+    "Béquille",
+    "Poigné de tirage / sans"
+   ],
+   "Type de sortie": [
+    "Sans anti panique",
+    "Anti panique sur vantail principal uniquement"
+   ]
+  },
+  "descriptif": [
+   "ISEO Easy / Easy Exit",
+   "Pêne demi-tour",
+   "Verrouillage automatique à la fermeture de la porte",
+   "3 fonctions d’utilisation (sélecteur sur la têtière avec un loquet à mettre en position 0-1-2) :",
+   "0 – standard soit verrouillage auto",
+   "1- light avec uniquement utilisation du pêne demi-tour",
+   "2 – free tout pêne rentré.",
+   "Existe en fonction sortie libre -> Exit"
+  ],
+  "vantail_principal": [
+   {
+    "libelle": "SerrureDIN D",
+    "ref": "FFR297",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Serrure DIN G",
+    "ref": "FFR298",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Ou",
+    "ref": null,
+    "qte": null,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Serrure exit DIN D",
+    "ref": "FFR299",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Serrure exit DIN G",
+    "ref": "FFR300",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache centrale DIN D",
+    "ref": "FFR307",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache centrale DIN G",
+    "ref": "FFR306",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache haute et basse",
+    "ref": "FFR294",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation serrure",
+    "ref": "987039",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre int",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre ext",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Carré 8mm (9mm pour exit)",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace face attaque",
+    "ref": "917031",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace intérieur",
+    "ref": "907353",
+    "qte": 1,
+    "hauteur_feuillure": null
+   }
+  ],
+  "vantail_secondaire": [
+   {
+    "libelle": "Gache haute",
+    "ref": "987025",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987021",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort de tringle",
+    "ref": "987022",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle haute",
+    "ref": "987004",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Crémone",
+    "ref": "987454",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle basse",
+    "ref": "987005",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort de tringle",
+    "ref": "987022",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987021",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache basse",
+    "ref": "987025",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "987081",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   }
+  ],
+  "notes": [
+   "Dim max (vantaux)",
+   "1vtl",
+   "Hauteur",
+   "Largeur",
+   "Vitrage",
+   "P5A",
+   "En anti-panique CS21 de chez Riou glasse"
+  ]
+ },
+ {
+  "id": "Batimat eff:24",
+  "titre": "UNICO CR3 ISEO eMotion / eMotion Exit",
+  "sous_titre": "UNICO CR3",
+  "criteres": {
+   "Série": [
+    "Unico"
+   ],
+   "Classement": [
+    "CR3"
+   ],
+   "Type de verrouillage": [
+    "Automatique"
+   ],
+   "Contrôle d'acces": [
+    "Oui"
+   ],
+   "Organe de manœuvre exterieur": [
+    "Béquille",
+    "Poigné de tirage / sans"
+   ],
+   "Type de sortie": [
+    "Sans anti panique",
+    "Anti panique sur vantail principal uniquement"
+   ]
+  },
+  "descriptif": [
+   "ISEO eMotion / eMotion Exit",
+   "Verrouillage automatique à la fermeture de la porte",
+   "Contrôle d’accès en entrée et sortie",
+   "Déverrouillage à la clé et possibilité de sur verrouillage à la clé pour désactiver le contrôle d’accès.",
+   "Existe en fonction sortie libre -> Exit, dans ce cas pas de possibilité de sur verrouillag"
+  ],
+  "vantail_principal": [
+   {
+    "libelle": "SerrureDIN D",
+    "ref": "FFR254",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Serrure DIN G",
+    "ref": "FFR255",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Ou",
+    "ref": null,
+    "qte": null,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Serrure exit DIN D",
+    "ref": "FFR256",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Serrure exit DIN G",
+    "ref": "FFR257",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache centrale DIN D",
+    "ref": "FFR307",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache centrale DIN G",
+    "ref": "FFR306",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache haute et basse",
+    "ref": "FFR294",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation serrure",
+    "ref": "987039",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre int",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre ext",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Carré 8mm (9mm pour exit)",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace face attaque",
+    "ref": "917031",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace intérieur",
+    "ref": "907353",
+    "qte": 1,
+    "hauteur_feuillure": null
+   }
+  ],
+  "vantail_secondaire": [
+   {
+    "libelle": "Gache haute",
+    "ref": "987025",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987021",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort de tringle",
+    "ref": "987022",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle haute",
+    "ref": "987004",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Crémone",
+    "ref": "987454",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle basse",
+    "ref": "987005",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort de tringle",
+    "ref": "987022",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987021",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache basse",
+    "ref": "987025",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "987081",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   }
+  ],
+  "notes": [
+   "Dim max (vantaux)",
+   "1vtl",
+   "Hauteur",
+   "Largeur",
+   "Vitrage",
+   "P5A",
+   "En anti-panique CS21 de chez Riou glasse"
+  ]
+ },
+ {
+  "id": "Batimat eff:30",
+  "titre": "UNICO CR3 EFF 319N / 519N / 819N",
+  "sous_titre": "UNICO CR3",
+  "criteres": {
+   "Série": [
+    "Unico"
+   ],
+   "Classement": [
+    "CR3"
+   ],
+   "Type de verrouillage": [
+    "Automatique"
+   ],
+   "Contrôle d'acces": [
+    "Oui",
+    "Non"
+   ],
+   "Organe de manœuvre exterieur": [
+    "Béquille",
+    "Poigné de tirage / sans"
+   ],
+   "Type de sortie": [
+    "Sans anti panique",
+    "Anti panique sur vantail principal uniquement"
+   ]
+  },
+  "descriptif": [
+   "EFF 319N / 519N / 819N",
+   "319N Serrure classique",
+   "519N Serrure motorisée",
+   "819N Serrure béquille controlée"
+  ],
+  "vantail_principal": [
+   {
+    "libelle": "319N NE",
+    "ref": "FFR213",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "819N",
+    "ref": "FFR227",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "519N",
+    "ref": "FFR210",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "319N NB",
+    "ref": "FFR311",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation serrure*",
+    "ref": "987094 / 987095",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis Fixation serrure",
+    "ref": "957326",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Kit de gache",
+    "ref": "FFR211",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache centrale *",
+    "ref": "987098 / 987099",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache haute / basse",
+    "ref": "987089",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 350mm (906484)",
+    "ref": "FFR278",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 350mm",
+    "ref": "FFR279",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 550mm (906485)",
+    "ref": "FFR216",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 550mm",
+    "ref": "FFR218",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 850mm (906486)",
+    "ref": "906486",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 550mm",
+    "ref": "907095",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre int",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre ext **",
+    "ref": null,
+    "qte": "1/0",
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Carré 9mm",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace face attaque",
+    "ref": "917031",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace intérieur",
+    "ref": "907353",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "987087",
+    "qte": 3,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "977002",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure vitrage ***",
+    "ref": "917060",
+    "qte": "1/2",
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfore coffre de serrure",
+    "ref": "987088",
+    "qte": 3,
+    "hauteur_feuillure": null
+   }
+  ],
+  "vantail_secondaire": [
+   {
+    "libelle": "Gache haute",
+    "ref": "957072",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987010",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Douille de raccordement",
+    "ref": "987029",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "907015",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle haute",
+    "ref": "987000",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Crémone",
+    "ref": "987454",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle basse",
+    "ref": "987007",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987024",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache basse",
+    "ref": "987052",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "987081",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "986080",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort",
+    "ref": "987034",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfore coffre de serrure",
+    "ref": "987088",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "977002",
+    "qte": 6,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure vitrage",
+    "ref": "917060",
+    "qte": 1,
+    "hauteur_feuillure": null
+   }
+  ],
+  "notes": [
+   "Dim max (passage libre)",
+   "1vtl",
+   "Hauteur",
+   "Largeur",
+   "Vitrage",
+   "P8B",
+   "Info complémentaire",
+   "* Référence en fonction de Din D /  G ET de Ouverture INT / EXT",
+   "** Pas de manœuvre En anti-panique CS21extérieur dans le cas des serrures NE de chez Riou glasse",
+   "*** Quantité en fonction du type de manœuvre 1 pour une béquille / 2 pour un pushbar",
+   "Option en fonction des dimensions"
+  ]
+ },
+ {
+  "id": "Batimat eff:134",
+  "titre": "UNICO CR3 319N Serrure classique ap 1vtl",
+  "sous_titre": "UNICO CR3",
+  "criteres": {
+   "Série": [
+    "Unico"
+   ],
+   "Classement": [
+    "CR3"
+   ],
+   "Type de verrouillage": [
+    "Automatique"
+   ],
+   "Contrôle d'acces": [
+    "Oui",
+    "Non"
+   ],
+   "Organe de manœuvre exterieur": [
+    "Béquille",
+    "Poigné de tirage / sans"
+   ],
+   "Type de sortie": [
+    "Sans anti panique",
+    "Anti panique sur vantail principal uniquement"
+   ]
+  },
+  "descriptif": [
+   "319N Serrure classique ap 1vtl"
+  ],
+  "vantail_principal": [
+   {
+    "libelle": "319N NE",
+    "ref": "FFR213",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "",
+    "ref": "FFR227",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "",
+    "ref": "FFR210",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "319N NB",
+    "ref": "FFR311",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation serrure*",
+    "ref": "987094 / 987095",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis Fixation serrure",
+    "ref": "957326",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Kit de gache",
+    "ref": "FFR211",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache centrale *",
+    "ref": "987098 / 987099",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache haute / basse",
+    "ref": "987089",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 350mm (906484)",
+    "ref": "FFR278",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 350mm",
+    "ref": "FFR279",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 550mm (906485)",
+    "ref": "FFR216",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 550mm",
+    "ref": "FFR218",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 850mm (906486)",
+    "ref": "906486",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 550mm",
+    "ref": "907095",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre int",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre ext **",
+    "ref": null,
+    "qte": "1/0",
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Carré 9mm",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace face attaque",
+    "ref": "917031",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace intérieur",
+    "ref": "907353",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "987087",
+    "qte": 3,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "977002",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure vitrage ***",
+    "ref": "917060",
+    "qte": "1/2",
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfore coffre de serrure",
+    "ref": "987088",
+    "qte": 3,
+    "hauteur_feuillure": null
+   }
+  ],
+  "vantail_secondaire": [
+   {
+    "libelle": "Gache haute",
+    "ref": "957072",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987010",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Douille de raccordement",
+    "ref": "987029",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "907015",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle haute",
+    "ref": "987000",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Crémone",
+    "ref": "987454",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle basse",
+    "ref": "987007",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987024",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache basse",
+    "ref": "987052",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "987081",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "986080",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort",
+    "ref": "987034",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfore coffre de serrure",
+    "ref": "987088",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "977002",
+    "qte": 6,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure vitrage",
+    "ref": "917060",
+    "qte": 1,
+    "hauteur_feuillure": null
+   }
+  ],
+  "notes": [
+   "Dim max (passage libre)",
+   "1vtl",
+   "Hauteur",
+   "Largeur",
+   "Vitrage",
+   "P8B",
+   "Info complémentaire",
+   "* Référence en fonction de Din D /  G ET de Ouverture INT / EXT",
+   "** Pas de manœuvre En anti-panique CS21extérieur dans le cas des serrures NE de chez Riou glasse",
+   "*** Quantité en fonction du type de manœuvre 1 pour une béquille / 2 pour un pushbar",
+   "Option en fonction des dimensions"
+  ]
+ },
+ {
+  "id": "Batimat eff:146",
+  "titre": "UNICO CR3 519N Serrure motorisée ap 1vtl",
+  "sous_titre": "UNICO CR3",
+  "criteres": {
+   "Série": [
+    "Unico"
+   ],
+   "Classement": [
+    "CR3"
+   ],
+   "Type de verrouillage": [
+    "Automatique"
+   ],
+   "Contrôle d'acces": [
+    "Oui",
+    "Non"
+   ],
+   "Organe de manœuvre exterieur": [
+    "Béquille",
+    "Poigné de tirage / sans"
+   ],
+   "Type de sortie": [
+    "Sans anti panique",
+    "Anti panique sur vantail principal uniquement"
+   ]
+  },
+  "descriptif": [
+   "519N Serrure motorisée ap 1vtl"
+  ],
+  "vantail_principal": [
+   {
+    "libelle": "",
+    "ref": "FFR213",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "",
+    "ref": "FFR227",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "519N",
+    "ref": "FFR210",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "319N NB",
+    "ref": "FFR311",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation serrure*",
+    "ref": "987094 / 987095",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis Fixation serrure",
+    "ref": "957326",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Kit de gache",
+    "ref": "FFR211",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache centrale *",
+    "ref": "987098 / 987099",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache haute / basse",
+    "ref": "987089",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 350mm (906484)",
+    "ref": "FFR278",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 350mm",
+    "ref": "FFR279",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 550mm (906485)",
+    "ref": "FFR216",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 550mm",
+    "ref": "FFR218",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 850mm (906486)",
+    "ref": "906486",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 550mm",
+    "ref": "907095",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre int",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre ext **",
+    "ref": null,
+    "qte": "1/0",
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Carré 9mm",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace face attaque",
+    "ref": "917031",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace intérieur",
+    "ref": "907353",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "987087",
+    "qte": 3,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "977002",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure vitrage ***",
+    "ref": "917060",
+    "qte": "1/2",
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfore coffre de serrure",
+    "ref": "987088",
+    "qte": 3,
+    "hauteur_feuillure": null
+   }
+  ],
+  "vantail_secondaire": [
+   {
+    "libelle": "Gache haute",
+    "ref": "957072",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987010",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Douille de raccordement",
+    "ref": "987029",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "907015",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle haute",
+    "ref": "987000",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Crémone",
+    "ref": "987454",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle basse",
+    "ref": "987007",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987024",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache basse",
+    "ref": "987052",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "987081",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "986080",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort",
+    "ref": "987034",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfore coffre de serrure",
+    "ref": "987088",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "977002",
+    "qte": 6,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure vitrage",
+    "ref": "917060",
+    "qte": 1,
+    "hauteur_feuillure": null
+   }
+  ],
+  "notes": [
+   "Dim max (passage libre)",
+   "1vtl",
+   "Hauteur",
+   "Largeur",
+   "Vitrage",
+   "P8B",
+   "Info complémentaire",
+   "* Référence en fonction de Din D /  G ET de Ouverture INT / EXT",
+   "** Pas de manœuvre En anti-panique CS21extérieur dans le cas des serrures NE de chez Riou glasse",
+   "*** Quantité en fonction du type de manœuvre 1 pour une béquille / 2 pour un pushbar",
+   "Option en fonction des dimensions"
+  ]
+ },
+ {
+  "id": "Batimat eff:158",
+  "titre": "UNICO CR3 819N Serrure béquille controlée ap 1vtl",
+  "sous_titre": "UNICO CR3",
+  "criteres": {
+   "Série": [
+    "Unico"
+   ],
+   "Classement": [
+    "CR3"
+   ],
+   "Type de verrouillage": [
+    "Automatique"
+   ],
+   "Contrôle d'acces": [
+    "Oui",
+    "Non"
+   ],
+   "Organe de manœuvre exterieur": [
+    "Béquille",
+    "Poigné de tirage / sans"
+   ],
+   "Type de sortie": [
+    "Sans anti panique",
+    "Anti panique sur vantail principal uniquement"
+   ]
+  },
+  "descriptif": [
+   "819N Serrure béquille controlée ap 1vtl"
+  ],
+  "vantail_principal": [
+   {
+    "libelle": "",
+    "ref": "FFR213",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "",
+    "ref": "FFR227",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "",
+    "ref": "FFR210",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "319N NB",
+    "ref": "FFR311",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation serrure*",
+    "ref": "987094 / 987095",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis Fixation serrure",
+    "ref": "957326",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Kit de gache",
+    "ref": "FFR211",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache centrale *",
+    "ref": "987098 / 987099",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache haute / basse",
+    "ref": "987089",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 350mm (906484)",
+    "ref": "FFR278",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 350mm",
+    "ref": "FFR279",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 550mm (906485)",
+    "ref": "FFR216",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 550mm",
+    "ref": "FFR218",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "4eme points 850mm (906486)",
+    "ref": "906486",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "gache 4eme points 550mm",
+    "ref": "907095",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation gache",
+    "ref": "987089",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation 4eme points*",
+    "ref": "987096 / 987097",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Vis de fixation 4eme point",
+    "ref": "957327",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre int",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Manœuvre ext **",
+    "ref": null,
+    "qte": "1/0",
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Carré 9mm",
+    "ref": null,
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace face attaque",
+    "ref": "917031",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Rosace intérieur",
+    "ref": "907353",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "987087",
+    "qte": 3,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "977002",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure vitrage ***",
+    "ref": "917060",
+    "qte": "1/2",
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfore coffre de serrure",
+    "ref": "987088",
+    "qte": 3,
+    "hauteur_feuillure": null
+   }
+  ],
+  "vantail_secondaire": [
+   {
+    "libelle": "Gache haute",
+    "ref": "957072",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987010",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Douille de raccordement",
+    "ref": "987029",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "907015",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle haute",
+    "ref": "987000",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Crémone",
+    "ref": "987454",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Tringle basse",
+    "ref": "987007",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Guide de tringle",
+    "ref": "987024",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Gache basse",
+    "ref": "987052",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "987081",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation",
+    "ref": "986080",
+    "qte": 8,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Paumelles",
+    "ref": "907662",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Pions anti dégondage",
+    "ref": "987712",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Fixation pions anti dégondage",
+    "ref": "987072",
+    "qte": 2,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfort",
+    "ref": "987034",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Renfore coffre de serrure",
+    "ref": "987088",
+    "qte": 1,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure",
+    "ref": "977002",
+    "qte": 6,
+    "hauteur_feuillure": null
+   },
+   {
+    "libelle": "Limitateur de feuillure vitrage",
+    "ref": "917060",
+    "qte": 1,
+    "hauteur_feuillure": null
+   }
+  ],
+  "notes": [
+   "Dim max (passage libre)",
+   "1vtl",
+   "Hauteur",
+   "Largeur",
+   "Vitrage",
+   "P8B",
+   "Info complémentaire",
+   "* Référence en fonction de Din D /  G ET de Ouverture INT / EXT",
+   "** Pas de manœuvre En anti-panique CS21extérieur dans le cas des serrures NE de chez Riou glasse",
+   "*** Quantité en fonction du type de manœuvre 1 pour une béquille / 2 pour un pushbar",
+   "Option en fonction des dimensions"
+  ]
+ }
+]

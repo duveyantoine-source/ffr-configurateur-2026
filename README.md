@@ -13,7 +13,8 @@ Prochaines étapes : offre, analyse matière, débit optimisé multi-châssis, p
 | `sources/texte/` | exports LogiKal convertis en texte (`pdftotext -layout`) : dossiers d'étude, de fabrication, plans |
 | `sources/masterlist/` | Masterlist FR 2026 (désignations, prix, conditionnements, poids) |
 | `data/extrait/` | bons d'atelier structurés (JSON), une entrée par position |
-| `data/articles.json` | base articles utilisée par les règles (prix 2026, unité, colisage, barre, poids, rouleaux de joints) |
+| `data/articles.json` | base articles (Masterlist 2026 prioritaire, tarif complémentaire sinon) : prix, unité, colisage, barre, poids, rouleaux de joints |
+| `data/packs_quincaillerie.json` | packs de quincaillerie des solutions classées CR2/CR3 |
 | `regles/gabarits.json` | règles par gabarit `série|sens|figure` : une ligne par pièce, formule ou quantité, statut de validation |
 | `regles/joints.json` | modèles de longueur des joints (base × facteur + constante) |
 | `regles/boutons.json` | nombre de boutons autotaraudeurs selon la longueur de parclose |
@@ -30,7 +31,8 @@ export PYTHONPATH=src
 
 python -m ffr.parse_logikal sources/texte/FFR_Dossier_de_fabrication_unico.txt > data/extrait/bons_unico.json
 python -m ffr.derivation      # regénère regles/*.json
-python -m ffr.articles        # regénère data/articles.json depuis la Masterlist
+python -m ffr.quincaillerie   # regénère data/packs_quincaillerie.json
+python -m ffr.articles        # regénère data/articles.json (Masterlist + tarif complémentaire)
 python -m ffr.verification    # recalcule les 77 positions -> docs/rapport_verification.md
 python -m pytest -q tests
 ```
@@ -49,5 +51,6 @@ Conversion passage libre → vantail : `regles/figures.json` (Unico : vantail = 
 ## État de la vérification
 
 Voir `docs/rapport_verification.md` : 77 positions, 4 359 lignes comparées, **0 écart non expliqué**.
-Les 80 écarts « expliqués » viennent de l'export standard du 30/11/2026, antérieur à la mise à jour de la base LogiKal
-(joints 985.304/985.305 inversés sur vantail Unico, article inactif 987702 remplacé par 987.004/005/006).
+Les écarts « expliqués » viennent de l'export standard du 30/11/2026, antérieur à la mise à jour de la base LogiKal
+(joints 985.304/985.305 inversés sur vantail Unico, 987702 remplacé par 987.004/005/006, une seule pièce d'étanchéité
+985.631 ou 985.632 selon le côté du semi-fixe).

@@ -11,7 +11,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 2.85,
   "statut": "Sans",
-  "materiau": "Acier brut"
+  "materiau": "Acier brut",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "032.800F.50"
  },
  "032.803F.50": {
   "catalogue": "32803",
@@ -25,7 +27,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 3.3,
   "statut": "Sans",
-  "materiau": "Acier brut"
+  "materiau": "Acier brut",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "032.803F.50"
  },
  "032.805F.50": {
   "catalogue": "32805",
@@ -39,7 +43,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 3.3,
   "statut": "Sans",
-  "materiau": "Acier brut"
+  "materiau": "Acier brut",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "032.805F.50"
  },
  "032.851F.50": {
   "catalogue": "32851",
@@ -53,7 +59,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 2.72,
   "statut": "Sans",
-  "materiau": "Acier brut"
+  "materiau": "Acier brut",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "032.851F.50"
  },
  "032.852F.50": {
   "catalogue": "32852",
@@ -67,7 +75,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 3.17,
   "statut": "Sans",
-  "materiau": "Acier brut"
+  "materiau": "Acier brut",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "032.852F.50"
  },
  "032.855F.50": {
   "catalogue": "32855",
@@ -81,7 +91,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 3.62,
   "statut": "Sans",
-  "materiau": "Acier brut"
+  "materiau": "Acier brut",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "032.855F.50"
  },
  "531.751F.51": {
   "catalogue": "531751",
@@ -95,7 +107,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 3.92,
   "statut": "Sans",
-  "materiau": "Acier Zinc-Magnésium"
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "531.751F.51"
  },
  "531.752F.51": {
   "catalogue": "531752",
@@ -109,7 +123,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 4.36,
   "statut": "Sans",
-  "materiau": "Acier Zinc-Magnésium"
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "531.752F.51"
  },
  "533.751F.51": {
   "catalogue": "533751",
@@ -123,7 +139,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 3.99,
   "statut": "Sans",
-  "materiau": "Acier Zinc-Magnésium"
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "533.751F.51"
  },
  "533.752F.51": {
   "catalogue": "533752",
@@ -137,7 +155,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 4.43,
   "statut": "Sans",
-  "materiau": "Acier Zinc-Magnésium"
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "533.752F.51"
  },
  "533.753F.51": {
   "catalogue": "533753",
@@ -151,7 +171,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 4.43,
   "statut": "Sans",
-  "materiau": "Acier Zinc-Magnésium"
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "533.753F.51"
  },
  "900.100F.ND": {
   "catalogue": "900100",
@@ -165,7 +187,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "900.100F.ND"
  },
  "901.335F.80": {
   "catalogue": "901335",
@@ -179,7 +203,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 0.41,
   "statut": "Sans",
-  "materiau": "Aluminium"
+  "materiau": "Aluminium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.335F.80"
  },
  "905.306F.ND": {
   "catalogue": "905306",
@@ -194,6 +220,7 @@
   "poids_kg_par_unite": 0.05,
   "statut": "Sans",
   "materiau": "Sans",
+  "source_prix": "masterlist 2026",
   "rouleaux": [
    {
     "ref": "905.306F.ND",
@@ -206,7 +233,8 @@
     "prix_m": 1.62,
     "designation": "Joint de battue rouleau 25 m (EPDM noir) (ex FFR.003F)"
    }
-  ]
+  ],
+  "ref_demandee": "905.306F.ND"
  },
  "905.312F.ND": {
   "catalogue": "905312",
@@ -221,6 +249,7 @@
   "poids_kg_par_unite": 0.06,
   "statut": "Sans",
   "materiau": "Sans",
+  "source_prix": "masterlist 2026",
   "rouleaux": [
    {
     "ref": "905.312F.ND",
@@ -233,7 +262,8 @@
     "prix_m": 4.05,
     "designation": "Joint de vitrage extérieur 2mm rouleau 25 m (ex FFR.005F)"
    }
-  ]
+  ],
+  "ref_demandee": "905.312F.ND"
  },
  "905.317F.ND": {
   "catalogue": "905317",
@@ -248,6 +278,7 @@
   "poids_kg_par_unite": 0.1,
   "statut": "Sans",
   "materiau": "Sans",
+  "source_prix": "masterlist 2026",
   "rouleaux": [
    {
     "ref": "905.317F.ND",
@@ -260,7 +291,8 @@
     "prix_m": 2.87,
     "designation": "Joint de vitrage intérieur 6-8mm rouleau 25 m (ex FFR.008F)"
    }
-  ]
+  ],
+  "ref_demandee": "905.317F.ND"
  },
  "905.386F.ND": {
   "catalogue": "905386",
@@ -275,6 +307,7 @@
   "poids_kg_par_unite": 0.14,
   "statut": "Sans",
   "materiau": "Sans",
+  "source_prix": "masterlist 2026",
   "rouleaux": [
    {
     "ref": "905.386F.ND",
@@ -287,7 +320,8 @@
     "prix_m": 3.74,
     "designation": "Joint de vitrage intérieur 7-8mm rouleau 25 m (ex FFR.033F)"
    }
-  ]
+  ],
+  "ref_demandee": "905.386F.ND"
  },
  "905.702F.ND": {
   "catalogue": "905702",
@@ -301,7 +335,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "905.702F.ND"
  },
  "905.703F.ND": {
   "catalogue": "905703",
@@ -315,7 +351,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "905.703F.ND"
  },
  "906.579F.ND": {
   "catalogue": "906579",
@@ -329,7 +367,25 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "906.579F.ND"
+ },
+ "906486": {
+  "catalogue": "906486",
+  "ref": "906.486F.ND",
+  "designation": "Extension de serrure 800 mm",
+  "prix": 690.73,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 1.21,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "906486"
  },
  "907.662F.ND": {
   "catalogue": "907662",
@@ -343,7 +399,73 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.47,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "907.662F.ND"
+ },
+ "907015": {
+  "catalogue": "907015",
+  "ref": "907.015F.ND",
+  "designation": "Attache de tringle avec guidage, RC3, pour crémone à levier",
+  "prix": 88.53,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.25,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "907015"
+ },
+ "907095": {
+  "catalogue": "907095",
+  "ref": "907.095F.ND",
+  "designation": "Gâche pour serrure secondaire, serrure multipoint RC3",
+  "prix": 104.87,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.19,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "907095"
+ },
+ "907353": {
+  "catalogue": "907353",
+  "ref": "907.353F.ND",
+  "designation": "Rosace CP, ronde, fixation invisible (Inox poli mat)",
+  "prix": 15.18,
+  "unite_prix": "Pce(s)",
+  "colisage": 2.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.05,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "907353"
+ },
+ "907662": {
+  "catalogue": "907662",
+  "ref": "907.662F.ND",
+  "designation": "Paumelle à souder, en 2 parties, réglable en hauteur (Acier)",
+  "prix": 31.42,
+  "unite_prix": "Pce(s)",
+  "colisage": 2.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.47,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "907662"
  },
  "916.320F.ND": {
   "catalogue": "9163XL",
@@ -357,7 +479,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Acier brut"
+  "materiau": "Acier brut",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "916.320F.ND"
  },
  "916.322F.ND": {
   "catalogue": "9163XR",
@@ -371,7 +495,89 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Acier brut"
+  "materiau": "Acier brut",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "916.322F.ND"
+ },
+ "917031": {
+  "catalogue": "917031",
+  "ref": "917.031F.ND",
+  "designation": "Rosace CP, ronde, pour RC2-3 (Inox poli mat)",
+  "prix": 228.44,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.22,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "917031"
+ },
+ "917060": {
+  "catalogue": "917060",
+  "ref": "917.060F.ND",
+  "designation": "Limiteur de feuillure de vitrage",
+  "prix": 26.51,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.07,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "917060"
+ },
+ "957072": {
+  "catalogue": "957072",
+  "ref": "957.072F.ND",
+  "designation": "Kit de gâches pour vtl semi-fixe, fuego light EI90, presto",
+  "prix": 86.85,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.09,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "957072"
+ },
+ "957326": {
+  "catalogue": "957326",
+  "ref": "957.326F.ND",
+  "designation": "Kit de fixation serrure multipoint de sécurité et gâches",
+  "prix": 73.55,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.08,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "957326"
+ },
+ "957327": {
+  "catalogue": "957327",
+  "ref": "957.327F.ND",
+  "designation": "Kit de fixation extension serrure multipoint de sécurité",
+  "prix": 36.95,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.03,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "957327"
  },
  "963.302F.80": {
   "catalogue": "963302",
@@ -385,7 +591,9 @@
   "longueur_barre_mm": 6000.0,
   "poids_kg_par_unite": 0.18,
   "statut": "Sans",
-  "materiau": "Aluminium"
+  "materiau": "Aluminium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "963.302F.80"
  },
  "975.301F.ND": {
   "catalogue": "975301",
@@ -400,13 +608,31 @@
   "poids_kg_par_unite": 0.08,
   "statut": "Non tenu stock",
   "materiau": "Sans",
+  "source_prix": "masterlist 2026",
   "rouleaux": [
    {
     "ref": "975.301F.ND",
     "metres": 100.0,
     "prix_m": 2.3
    }
-  ]
+  ],
+  "ref_demandee": "975.301F.ND"
+ },
+ "977002": {
+  "catalogue": "977002",
+  "ref": "977.002F.ND",
+  "designation": "Limiteur de feuillure dormant/vantail, avec fixations (Inox)",
+  "prix": 13.8,
+  "unite_prix": "Pce(s)",
+  "colisage": 10.0,
+  "type": "Ferrure",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.03,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "977002"
  },
  "984.800F.ND": {
   "catalogue": "984800",
@@ -420,7 +646,9 @@
   "longueur_barre_mm": 3000.0,
   "poids_kg_par_unite": 1.81,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "984.800F.ND"
  },
  "985.302F.ND": {
   "catalogue": "985302",
@@ -435,6 +663,7 @@
   "poids_kg_par_unite": 0.07,
   "statut": "Sans",
   "materiau": "Sans",
+  "source_prix": "masterlist 2026",
   "rouleaux": [
    {
     "ref": "985.302F.ND",
@@ -447,7 +676,8 @@
     "prix_m": 4.8,
     "designation": "Joint de vitrage extérieur 5mm rouleau 25 m (ex FFR.013F)"
    }
-  ]
+  ],
+  "ref_demandee": "985.302F.ND"
  },
  "985.304F.ND": {
   "catalogue": "985304",
@@ -462,6 +692,7 @@
   "poids_kg_par_unite": 0.11,
   "statut": "Sans",
   "materiau": "Sans",
+  "source_prix": "masterlist 2026",
   "rouleaux": [
    {
     "ref": "985.304F.ND",
@@ -474,7 +705,8 @@
     "prix_m": 2.5,
     "designation": "Recouvrement de feuillure rouleau 25 m (ex FFR.036F)"
    }
-  ]
+  ],
+  "ref_demandee": "985.304F.ND"
  },
  "985.305F.ND": {
   "catalogue": "985305",
@@ -489,6 +721,7 @@
   "poids_kg_par_unite": 0.05,
   "statut": "Sans",
   "materiau": "Sans",
+  "source_prix": "masterlist 2026",
   "rouleaux": [
    {
     "ref": "985.305F.ND",
@@ -501,7 +734,8 @@
     "prix_m": 2.5,
     "designation": "Recouvrement de feuillure rouleau 34 m (ex FFR.016F)"
    }
-  ]
+  ],
+  "ref_demandee": "985.305F.ND"
  },
  "985.321F.ND": {
   "catalogue": "985321",
@@ -516,13 +750,15 @@
   "poids_kg_par_unite": 0.99,
   "statut": "Sans",
   "materiau": "Sans",
+  "source_prix": "masterlist 2026",
   "rouleaux": [
    {
     "ref": "985.321F.ND",
     "metres": 3.0,
     "prix_m": 15.7
    }
-  ]
+  ],
+  "ref_demandee": "985.321F.ND"
  },
  "985.631F.ND": {
   "catalogue": "985631",
@@ -536,7 +772,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "985.631F.ND"
  },
  "985.632F.ND": {
   "catalogue": "985632",
@@ -550,7 +788,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "985.632F.ND"
  },
  "986.701F.ND": {
   "catalogue": "986701",
@@ -564,7 +804,73 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.02,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "986.701F.ND"
+ },
+ "986080": {
+  "catalogue": "986080",
+  "ref": "986.080F.ND",
+  "designation": "Plaque de montage à souder",
+  "prix": 4.62,
+  "unite_prix": "Pce(s)",
+  "colisage": 10.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.1,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "986080"
+ },
+ "986420": {
+  "catalogue": "986420",
+  "ref": "986420",
+  "designation": "Serrure 3 pts CP, RC2, AP E, axe 35, DIN G/D, L = 1893-2172",
+  "prix": 960.6,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 5.0,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "986420"
+ },
+ "986422": {
+  "catalogue": "986422",
+  "ref": "986422",
+  "designation": "Serrure 3 pts CP, RC2, AP E, axe 35, DIN G/D, L = 2173-2421",
+  "prix": 1043.79,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 5.0,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "986422"
+ },
+ "986424": {
+  "ref": "986.424F.ND",
+  "ref_revision": "986.424F.ND.A",
+  "designation": "986424 multiple lock, 3 point, PC, RC2, DIN left/right, anti-panic function E, backset 35 mm, forend 29.5 mm CrNi, FH 2422-2700 mm, unico",
+  "prix": 991.8934017286208,
+  "unite_prix": "SU",
+  "colisage": 1.0,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "986424"
  },
  "987.004F.ND": {
   "catalogue": "987004",
@@ -578,7 +884,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.64,
   "statut": "Non tenu stock",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987.004F.ND"
  },
  "987.005F.ND": {
   "catalogue": "987005",
@@ -592,7 +900,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.58,
   "statut": "Non tenu stock",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987.005F.ND"
  },
  "987.006F.ND": {
   "catalogue": "987006",
@@ -606,7 +916,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.07,
   "statut": "Non tenu stock",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987.006F.ND"
  },
  "987.010F.ND": {
   "catalogue": "987010",
@@ -620,7 +932,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.05,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987.010F.ND"
  },
  "987.011F.ND": {
   "catalogue": "987011",
@@ -634,7 +948,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.03,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987.011F.ND"
  },
  "987.051F.ND": {
   "catalogue": "987051",
@@ -648,7 +964,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.11,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987.051F.ND"
  },
  "987.071F.ND": {
   "catalogue": "987071",
@@ -662,7 +980,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987.071F.ND"
  },
  "987.072F.ND": {
   "catalogue": "987072",
@@ -676,7 +996,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.01,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987.072F.ND"
  },
  "987.454F.ND": {
   "catalogue": "987454",
@@ -690,7 +1012,537 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.68,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987.454F.ND"
+ },
+ "987000": {
+  "catalogue": "987000",
+  "ref": "987.000F.ND",
+  "designation": "Tringle de verrouillage haute, Ø 10 mm",
+  "prix": 78.43,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.8,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987000"
+ },
+ "987004": {
+  "catalogue": "987004",
+  "ref": "987.004F.ND",
+  "designation": "Tringle vers le haut, Ø 10 mm, L = 2000 mm, unico",
+  "prix": 68.32,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.64,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987004"
+ },
+ "987005": {
+  "catalogue": "987005",
+  "ref": "987.005F.ND",
+  "designation": "Tringle vers le bas, Ø 10 mm, L = 1420 mm, unico",
+  "prix": 23.56,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.58,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987005"
+ },
+ "987007": {
+  "catalogue": "987007",
+  "ref": "987.007F.ND",
+  "designation": "Tringle vers le bas, Ø 10 mm, L = 950 mm, unico",
+  "prix": 20.99,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.28,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987007"
+ },
+ "987010": {
+  "catalogue": "987010",
+  "ref": "987.010F.ND",
+  "designation": "Guide tringle pour coupe en onglet",
+  "prix": 15.65,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.05,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987010"
+ },
+ "987018": {
+  "catalogue": "987018",
+  "ref": "987.018F.ND",
+  "designation": "Gâche pour grande serrure secondaire, serrure multipoint",
+  "prix": 37.78,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.4,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987018"
+ },
+ "987019N": {
+  "catalogue": "987019",
+  "ref": "987.019F.ND",
+  "designation": "Gâche pour serrure principale, serrure multipoint, DIN G",
+  "prix": 61.87,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.25,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987019N"
+ },
+ "987020": {
+  "catalogue": "987020",
+  "ref": "987.020F.ND",
+  "designation": "Gâche pour serrure principale, serrure multipoint, DIN D",
+  "prix": 61.88,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.25,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987020"
+ },
+ "987021": {
+  "catalogue": "987021",
+  "ref": "987.021F.ND",
+  "designation": "Guide de tringle, haut/bas, unico RC2-3",
+  "prix": 36.61,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.1,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987021"
+ },
+ "987022": {
+  "catalogue": "987022",
+  "ref": "987.022F.ND",
+  "designation": "Renfort pour tringle de verrouillage, Ø 16 mm, L = 120 mm",
+  "prix": 71.45,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.11,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987022"
+ },
+ "987024": {
+  "catalogue": "987024",
+  "ref": "987.024F.ND",
+  "designation": "Guide de tringle bas avec plaque à souder",
+  "prix": 63.57,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.13,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987024"
+ },
+ "987025": {
+  "catalogue": "987025",
+  "ref": "987.025F.ND",
+  "designation": "Gâche pour verrouillage supplémentaire du vtl semi-fixe",
+  "prix": 20.7,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.05,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987025"
+ },
+ "987029": {
+  "catalogue": "987029",
+  "ref": "987.029F.ND",
+  "designation": "Manchon de raccordement pour guide de tringle haut, RC3",
+  "prix": 10.33,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.02,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987029"
+ },
+ "987034": {
+  "catalogue": "987034",
+  "ref": "987.034F.ND",
+  "designation": "Plaque à souder de renfort du prof.",
+  "prix": 15.76,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.05,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987034"
+ },
+ "987039": {
+  "catalogue": "987039",
+  "ref": "987.039F.ND",
+  "designation": "Kit de fixation 1 vantail, unico E30/EW30",
+  "prix": 115.81,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.88,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987039"
+ },
+ "987052": {
+  "ref": "987.052F.ND",
+  "ref_revision": "987.052F.ND.A",
+  "designation": "987052 adjustable floor covering bush",
+  "prix": 47.455955452631585,
+  "unite_prix": "SU",
+  "colisage": 1.0,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "987052"
+ },
+ "987072": {
+  "catalogue": "987072",
+  "ref": "987.072F.ND",
+  "designation": "Attache de guidage, pour serrure de maintien (Acier)",
+  "prix": 3.49,
+  "unite_prix": "Pce(s)",
+  "colisage": 10.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.01,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987072"
+ },
+ "987079": {
+  "catalogue": "987079",
+  "ref": "987.079F.ND",
+  "designation": "Kit de fixation, 1 vantail, unico RC2/RC3",
+  "prix": 178.2,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.95,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987079"
+ },
+ "987080": {
+  "catalogue": "987080",
+  "ref": "987.080F.ND",
+  "designation": "Kit de fixation, 2 vantaux, unico RC2/RC3",
+  "prix": 206.09,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 1.1,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987080"
+ },
+ "987081": {
+  "catalogue": "987081",
+  "ref": "987.081F.ND",
+  "designation": "Pièce de fixation (Acier)",
+  "prix": 3.8,
+  "unite_prix": "Pce(s)",
+  "colisage": 10.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.02,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987081"
+ },
+ "987087": {
+  "catalogue": "987087",
+  "ref": "987.087F.ND",
+  "designation": "Dispositif anti-rotation pour serrure multipoint",
+  "prix": 1.55,
+  "unite_prix": "Pce(s)",
+  "colisage": 4.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.01,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987087"
+ },
+ "987088": {
+  "catalogue": "987088",
+  "ref": "987.088F.ND",
+  "designation": "Tôle à souder de sécurité pour boîtier de serrure (Inox)",
+  "prix": 1.71,
+  "unite_prix": "Pce(s)",
+  "colisage": 5.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.01,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987088"
+ },
+ "987089": {
+  "catalogue": "987089",
+  "ref": "987.089F.ND",
+  "designation": "Barre de fixation pour gâche de serrure secondaire (Inox)",
+  "prix": 19.03,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.21,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987089"
+ },
+ "987094": {
+  "catalogue": "987094",
+  "ref": "987.094F.ND",
+  "designation": "Barre de fixation pour serrure multipoint, DIN G (Inox)",
+  "prix": 159.46,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 1.36,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987094"
+ },
+ "987095": {
+  "catalogue": "987095",
+  "ref": "987.095F.ND",
+  "designation": "Barre de fixation pour serrure multipoint, DIN D (Inox)",
+  "prix": 159.46,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 1.36,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987095"
+ },
+ "987096": {
+  "catalogue": "987096",
+  "ref": "987.096F.ND",
+  "designation": "Barre de fixation pour extension, DIN G (Inox)",
+  "prix": 42.64,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.85,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987096"
+ },
+ "987097": {
+  "catalogue": "987097",
+  "ref": "987.097F.ND",
+  "designation": "Barre de fixation pour extension, DIN D (Inox)",
+  "prix": 42.64,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.85,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987097"
+ },
+ "987098": {
+  "catalogue": "987098",
+  "ref": "987.098F.ND",
+  "designation": "Barre de fixation pour gâche, DIN D (Inox)",
+  "prix": 26.78,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.28,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987098"
+ },
+ "987099": {
+  "catalogue": "987099",
+  "ref": "987.099F.ND",
+  "designation": "Barre de fixation pour gâche, DIN G (Inox)",
+  "prix": 26.78,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.28,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987099"
+ },
+ "987454": {
+  "catalogue": "987454",
+  "ref": "987.454F.ND",
+  "designation": "Crémone à levier manuelle, axe 35, têtière inox",
+  "prix": 83.21,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.68,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987454"
+ },
+ "987709": {
+  "catalogue": "987709",
+  "ref": "987.709F.ND",
+  "designation": "Kit de gâches, gauche, 1 et 2 vantaux, unico RC2-3",
+  "prix": 172.47,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure (Set)",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 1.3,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987709"
+ },
+ "987710": {
+  "catalogue": "987710",
+  "ref": "987.710F.ND",
+  "designation": "Kit de gâches, droite, 1 et 2 vantaux, unico RC2-3",
+  "prix": 172.47,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure (Set)",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 1.3,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987710"
+ },
+ "987712": {
+  "catalogue": "987712",
+  "ref": "987.712F.ND",
+  "designation": "Goujon de sécurité, unico RC2-3, unico E30 (Inox)",
+  "prix": 57.29,
+  "unite_prix": "Pce(s)",
+  "colisage": 1.0,
+  "type": "Ferrure",
+  "groupe_remise": "P14",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.5,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "987712"
  },
  "988.001F.ND": {
   "catalogue": "988001",
@@ -705,13 +1557,15 @@
   "poids_kg_par_unite": 0.02,
   "statut": "Sans",
   "materiau": "Sans",
+  "source_prix": "masterlist 2026",
   "rouleaux": [
    {
     "ref": "988.001F.ND",
     "metres": 100.0,
     "prix_m": 0.69
    }
-  ]
+  ],
+  "ref_demandee": "988.001F.ND"
  },
  "FFR018FND": {
   "catalogue": "FFR018FND",
@@ -725,7 +1579,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "FFR018FND"
  },
  "FFR019FND": {
   "catalogue": "FFR019FND",
@@ -739,7 +1595,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "FFR019FND"
  },
  "FFR042FND": {
   "catalogue": "FFR042FND",
@@ -753,7 +1611,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "FFR042FND"
  },
  "FFR045FND": {
   "catalogue": "FFR045FND",
@@ -767,7 +1627,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "FFR045FND"
  },
  "FFR046FND": {
   "catalogue": "FFR046FND",
@@ -781,7 +1643,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "FFR046FND"
  },
  "FFR049FND": {
   "catalogue": "FFR049FND",
@@ -795,7 +1659,9 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "FFR049FND"
  },
  "FFR050FND": {
   "catalogue": "FFR050FND",
@@ -809,6 +1675,376 @@
   "longueur_barre_mm": null,
   "poids_kg_par_unite": 0.0,
   "statut": "Sans",
-  "materiau": "Sans"
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "FFR050FND"
+ },
+ "FFR210": {
+  "ref": "FFR.210F.ND",
+  "ref_revision": "FFR.210F.ND.A",
+  "designation": "SERR.OSYS 519N Axe35 Entraxe92 Carré9 FonctionE 24V",
+  "prix": 3359.9527000000003,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR210"
+ },
+ "FFR211": {
+  "ref": "FFR.211F.ND",
+  "ref_revision": "FFR.211F.ND.A",
+  "designation": "TETIERE CONTRE PARTIE PLATE 3 PARTIES X19N 6MM",
+  "prix": 210.8513,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR211"
+ },
+ "FFR213": {
+  "ref": "FFR.213F.ND",
+  "ref_revision": "FFR.213F.ND.A",
+  "designation": "SERR.OSYS 319N E Axe35 Entraxe92 Carré9 FonctionE 1V",
+  "prix": 1559.7804999999998,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR213"
+ },
+ "FFR216": {
+  "ref": "FFR.216F.ND",
+  "ref_revision": "FFR.216F.ND.A",
+  "designation": "RALLONGE de 550MM POUR 4EME POINTS",
+  "prix": 302.5728,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR216"
+ },
+ "FFR218": {
+  "ref": "FFR.218F.ND",
+  "ref_revision": "FFR.218F.ND.A",
+  "designation": "TETIERE CONTRE PARTIE RALLONGE 550MM 4ème POINT x19N 6mm",
+  "prix": 82.25580000000001,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR218"
+ },
+ "FFR227": {
+  "ref": "FFR.227F.ND",
+  "ref_revision": "FFR.227F.ND.A",
+  "designation": "SERR.OSYS 819N Axe35 Entraxe92 Carré9 FonctionE 12/24V 1V",
+  "prix": 2329.5407,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR227"
+ },
+ "FFR254": {
+  "ref": "FFR.254F.ND",
+  "ref_revision": "FFR.254F.ND.A",
+  "designation": "SERRURE ISEO MULTIBLINDO E-MOTION 2300X24X6 TU A45 EA92 DIN D",
+  "prix": 1137.8719,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR254"
+ },
+ "FFR255": {
+  "ref": "FFR.255F.ND",
+  "ref_revision": "FFR.255F.ND.A",
+  "designation": "SERRURE ISEO MULTIBLINDO E-MOTION 2300X24X6 TU A45 EA92 DIN G",
+  "prix": 1137.8719,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR255"
+ },
+ "FFR256": {
+  "ref": "FFR.256F.ND",
+  "ref_revision": "FFR.256F.ND.A",
+  "designation": "SERRURE ISEO MULTIBLINDO E-MOTION EXIT 2300X24X6 TU A35 EA92 DIN D",
+  "prix": 1192.6885,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR256"
+ },
+ "FFR257": {
+  "ref": "FFR.257F.ND",
+  "ref_revision": "FFR.257F.ND.A",
+  "designation": "SERRURE ISEO MULTIBLINDO E-MOTION EXIT 2300X24X6 TU A35 EA92 DIN G",
+  "prix": 1192.6885,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR257"
+ },
+ "FFR278": {
+  "ref": "FFR.278F.ND",
+  "ref_revision": "FFR.278F.ND.A",
+  "designation": "RALLONGE de 350MM POUR 4EME POINTS",
+  "prix": 395.11830000000003,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR278"
+ },
+ "FFR279": {
+  "ref": "FFR.279F.ND",
+  "ref_revision": "FFR.279F.ND.A",
+  "designation": "TETIERE CONTRE PARTIE RALLONGE 350MM 4ème POINT x19N 6mm",
+  "prix": 88.4667,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR279"
+ },
+ "FFR294": {
+  "ref": "FFR.294F.ND",
+  "ref_revision": "FFR.294F.ND.A",
+  "designation": "Gâche multiblindo haute et basse - 033171",
+  "prix": 22.8454,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR294"
+ },
+ "FFR297": {
+  "ref": "FFR.297F.ND",
+  "ref_revision": "FFR.297F.ND.A",
+  "designation": "SERRURE ISEO MULTIBLINDO EASY 1860X24X6 TET.U A35 ENTR. 92 MM D",
+  "prix": 419.43660000000006,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR297"
+ },
+ "FFR298": {
+  "ref": "FFR.298F.ND",
+  "ref_revision": "FFR.298F.ND.A",
+  "designation": "SERRURE ISEO MULTIBLINDO EASY 1860X24X6 TET.U A35 ENTR. 92 MM G",
+  "prix": 419.43660000000006,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR298"
+ },
+ "FFR299": {
+  "ref": "FFR.299F.ND",
+  "ref_revision": "FFR.299F.ND.A",
+  "designation": "SERRURE ISEO MULTIBLINDO EASY EXIT 2300X24X6 TU A45 EA 92MM DIN D",
+  "prix": 440.73699999999997,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR299"
+ },
+ "FFR300": {
+  "ref": "FFR.300F.ND",
+  "ref_revision": "FFR.300F.ND.A",
+  "designation": "SERRURE ISEO MULTIBLINDO EASY EXIT 2300X24X6 TU A45 EA 92MM DIN G",
+  "prix": 440.73699999999997,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR300"
+ },
+ "FFR306": {
+  "ref": "FFR.306F.ND",
+  "ref_revision": "FFR.306F.ND.A",
+  "designation": "Gâche multiblindo centrale DIN Gauche - 033232",
+  "prix": 23.885700000000003,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR306"
+ },
+ "FFR307": {
+  "ref": "FFR.307F.ND",
+  "ref_revision": "FFR.307F.ND.A",
+  "designation": "Gâche multiblindo centrale DIN Droite - 033233",
+  "prix": 23.885700000000003,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR307"
+ },
+ "FFR311": {
+  "ref": "FFR.311F.ND",
+  "ref_revision": "FFR.311F.ND.A",
+  "designation": "SERR.OSYS 319N B Axe35 Entraxe92 Carré9 FonctionE 1V",
+  "prix": 1792.1382,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR311"
+ },
+ "FFR315": {
+  "ref": "FFR.315F.ND",
+  "ref_revision": "FFR.315F.ND.A",
+  "designation": "MULTIBLINDO 795501 3 PTS E35 24X6 FR U L=1860 INOX - 795501352",
+  "prix": 193.08380000000002,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR315"
+ },
+ "FFR316": {
+  "ref": "FFR.316F.ND",
+  "ref_revision": "FFR.316F.ND.A",
+  "designation": "GACHE CENTRALE FERMEE + CALES pour MB classic - 038079",
+  "prix": 20.0335,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR316"
+ },
+ "FFR321": {
+  "ref": "FFR.321F.ND",
+  "ref_revision": "FFR.321F.ND.A",
+  "designation": "Pêne à rouleau Iseo axe 35 pour MB Classique",
+  "prix": 12.782300000000001,
+  "unite_prix": "Pc",
+  "colisage": null,
+  "type": "Accessoires",
+  "stock": "Non Stocké",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": null,
+  "statut": "Non Stocké",
+  "source_prix": "tarif complémentaire 06/2026",
+  "ref_demandee": "FFR321"
  }
 }

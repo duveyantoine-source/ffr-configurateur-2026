@@ -14,6 +14,8 @@ from .observations import RACINE, charger, emplacements
 # Écarts expliqués : l'export standard du 30/11/2026 est antérieur à la mise à jour de la base LogiKal
 # utilisée pour les positions « spé » (10/12/2026). Les règles suivent la base la plus récente.
 CONNUS = {
+    ("bons_unico.json", "985.631F.ND"): "pièces d'étanchéité semi-fixe : une seule référence selon la position du semi-fixe (fiche montage), l'ancien export listait les deux",
+    ("bons_unico.json", "985.632F.ND"): "idem 985.631",
     ("bons_unico.json", "987702"): "article inactif remplacé par 987.004 + 987.005 + 987.006 (analyse matière récente, décision 10/12/2026)",
     ("bons_unico.json", "985.304F.ND"): "base LogiKal mise à jour : longueurs 985.304 / 985.305 inversées sur le vantail (somme identique)",
     ("bons_unico.json", "985.305F.ND"): "base LogiKal mise à jour : longueurs 985.304 / 985.305 inversées sur le vantail (somme identique)",
