@@ -243,7 +243,7 @@ def offre(affaire, interne=True):
                   + [P(eur(affaire["total_cout_revient"]), "petit_d"), P(eur(affaire["total_offre"]), "petit_d")])
         w = (W - 22 * mm - 10 * mm) / 8
         h.append(tableau(["Position", "Qté", "Profilés", "Joints", "Quinc.", "Access.", "Vitrage", "M.O.",
-                          "Coût revient U", "Prix vente U"], lg, [22 * mm, 10 * mm] + [w] * 8, droites=tuple(range(1, 10))))
+                          "Coût de revient unit.", "Prix de vente unit."], lg, [22 * mm, 10 * mm] + [w] * 8, droites=tuple(range(1, 10))))
         manq = sorted({r for c in affaire["calculs"] for r in c["cout"]["prix_manquants"]})
         if manq:
             h += [Spacer(1, 3 * mm), P("Prix manquants (comptés à 0) : " + ", ".join(manq), "nota")]

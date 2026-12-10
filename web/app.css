@@ -160,3 +160,32 @@ details.repliable > fieldset { margin-top: 6px; }
 .ref-section { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .ref-section img { width: 30px; height: 30px; object-fit: contain; background: #fff; border: 1px solid var(--border-200); border-radius: 3px; }
 /* éditeur : identification et typologie en bande haute */
+
+/* case « Base de connaissances » sous le logo */
+.nav__case { display: block; margin: 4px 0 6px; padding: 10px 12px; border: 1px solid #2a4570; border-radius: var(--radius-md);
+  color: #fff; text-decoration: none; background: var(--navy-800); }
+.nav__case b { display: block; font-weight: 500; font-size: 14px; }
+.nav__case span { font-size: 12px; color: #b9c5da; }
+.nav__case:hover, .nav__case.actif { background: var(--navy-700); border-color: var(--hl-blue); }
+
+/* page Base de connaissances */
+.filtres-base { margin-bottom: 10px; }
+.filtres-base input, .filtres-base select { height: 36px; padding: 4px 10px; border: 1px solid var(--border-300); border-radius: var(--radius-sm); font: inherit; }
+.sommaire { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.sommaire a { font-size: 13px; padding: 3px 10px; border-radius: 12px; background: var(--surface-000); border: 1px solid var(--border-200); text-decoration: none; color: var(--corporate-blue); }
+.sommaire a.vide { opacity: .4; pointer-events: none; }
+.kb-section { margin-bottom: 14px; scroll-margin-top: 12px; }
+.kb-section h2 { margin-top: 0; }
+.kb-section h4 { font: 500 15px/22px var(--font-sans); margin: 16px 0 6px; color: var(--title-blue); }
+.kb-section code { font-size: 13px; background: var(--surface-100); padding: 0 4px; border-radius: 3px; }
+.t-defile { overflow-x: auto; }
+.statut { display: inline-block; font-size: 12px; line-height: 18px; padding: 0 7px; border-radius: 9px; background: var(--border-200); }
+.statut--confirmee { background: #dff0ee; color: #1f5f5c; }
+.statut--observee { background: #e8edff; color: #2a3f99; }
+.statut--variable { background: var(--warn-bg); color: var(--warn); }
+.champs--4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1100px) { .champs--4 { grid-template-columns: repeat(2, 1fr); } }
+.filtres-base select { width: auto; }
+.kb-intro p { margin: 0 0 6px; } .kb-intro ul { margin: 0 0 10px; }
+.t--serre td, .t--serre th { padding: 4px 8px; font-size: 13px; }
+.detail-ctl > td { background: var(--surface-050); }

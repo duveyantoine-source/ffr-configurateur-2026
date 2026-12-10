@@ -15,6 +15,7 @@ from urllib.parse import unquote
 
 from . import catalogue as cat
 from .config import config
+from .connaissances import connaissances
 from .documents import DOCUMENTS
 from .elevation import dxf, svg
 from .excel import classeur
@@ -136,6 +137,8 @@ def _router(m, seg, rq, d, stock):
     n = len(seg)
     if seg == ["catalogue"] and m == "GET":
         return Reponse.json(catalogue_json())
+    if seg == ["connaissances"] and m == "GET":
+        return Reponse.json(connaissances())
     if n == 2 and seg[0] == "bibliotheque" and seg[1].endswith(".svg"):
         try:
             c = calculer_position(depuis_bibliotheque(seg[1][:-4]))

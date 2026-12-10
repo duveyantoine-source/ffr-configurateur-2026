@@ -160,7 +160,7 @@ def calculer(serie, sens, figure, W, H, Hv, Wvs, Wvf=0.0, paumelles=3, sans=(), 
         base = {k: e.get(k) for k in ("ref", "desc", "orientation", "n", "coupe", "mult", "statut", "type_champ")}
         if cat in ("profile", "parclose"):
             if "coefs" not in e:
-                alertes.append(f"règle absente : {cid} {cat} {e['ref']}")
+                alertes.append(f"pas de règle de calcul pour {e['ref']} ({cat}, champ {cid}) : pièce non chiffrée")
                 continue
             champs[cid].append(dict(base, cat=cat, longueur=round(_lin(e, p), 1), qte=1,
                                     **({"delardage_mm": e["delardage_mm"]} if e.get("delardage_mm") else {})))
@@ -258,13 +258,13 @@ def controles(res, paumelles=3, poids_vitrage_kg_m2=POIDS_VITRAGE_KG_M2):
             for w in larg:
                 lim = _abaque(p["Hv"], w)
                 if lim is None:
-                    alertes.append(f"vantail {w:.0f} x {p['Hv']:.0f} hors abaque paumelles (FH ≤ 3000, FB ≤ 1400)")
+                    alertes.append(f"vantail {w:.0f} x {p['Hv']:.0f} hors abaque paumelles (hauteur ≤ 3000, largeur ≤ 1400 mm)")
                 elif kg_vantail > lim:
-                    alertes.append(f"vantail ≈ {kg_vantail:.0f} kg > charge admissible {lim:.0f} kg (abaque PDF320_0003)")
+                    alertes.append(f"vantail ≈ {kg_vantail:.0f} kg > charge admissible {lim:.0f} kg (abaque paumelles 907.662)")
             if paumelles == 2:
-                alertes.append("option 2 paumelles : vérifier l'abaque (établi pour 2 paumelles, hypothèse à confirmer)")
+                alertes.append("option 2 paumelles : charge admissible à confirmer (hypothèse retenue : abaque établi pour 2 paumelles)")
         if types.get(cid) == "fixe":
             for x in pcs:
                 if x["cat"] == "vitrage" and x["largeur"] + x["hauteur"] > 5000:
-                    alertes.append(f"fixe {cid} : demi-périmètre vitrage {x['largeur'] + x['hauteur']:.0f} mm > 5000 mm")
+                    alertes.append(f"fixe {cid} : demi-périmètre du vitrage (largeur + hauteur) {x['largeur'] + x['hauteur']:.0f} mm > 5000 mm")
     return alertes
