@@ -452,10 +452,10 @@ function rendreFormulaire() {
       <label class="c">Vantail de service${lies.has("Wv") && f.nb_vantaux === 1 ? " (lié)" : ""}<input name="Wvs" type="number" step="0.5" value="${p.Wvs}" ${lies.has("Wv") && f.nb_vantaux === 1 ? "disabled" : ""}></label>
       <label class="c">Semi-fixe${f.nb_vantaux === 1 ? " (—)" : lies.has("Wv") ? " (lié)" : ""}<input name="Wvf" type="number" step="0.5" value="${p.Wvf}" ${f.nb_vantaux === 1 || lies.has("Wv") ? "disabled" : ""}></label>
       <div></div>
-      <label class="c">Passage libre largeur<input id="pl-l" type="number" step="1" placeholder="saisir pour recalculer"></label>
-      <label class="c">Passage libre hauteur<input id="pl-h" type="number" step="1" placeholder="saisir pour recalculer"></label>
+      <label class="c">Passage libre largeur<input id="pl-l" type="number" step="1" value="${etat.calc ? Math.round(etat.calc.passage_libre.largeur) : ""}"></label>
+      <label class="c">Passage libre hauteur<input id="pl-h" type="number" step="1" value="${etat.calc ? Math.round(etat.calc.passage_libre.hauteur) : ""}"></label>
       <div class="aide" id="pl-info" style="align-self:end"></div></div>
-      <p class="aide">${lies.size ? "Sans fixe latéral / sans imposte, les cotes de vantail découlent des cotes hors tout. " : ""}Saisir un passage libre recalcule les cotes du vantail et du châssis.</p></fieldset>
+      <p class="aide">${lies.size ? "Sans fixe latéral / sans imposte, les cotes de vantail découlent des cotes hors tout. " : ""}Passage libre et cotes sont liés dans les deux sens : modifier la largeur / hauteur hors tout met à jour le passage libre, saisir un passage libre recalcule le vantail et le hors tout.</p></fieldset>
     <fieldset><legend>Ouverture et ferrage</legend><div class="champs">
       <label class="c">Sens DIN<select name="din">${options([["G", "DIN G (gauche)"], ["D", "DIN D (droite)"]], p.din)}</select></label>
       <label class="c">Paumelles par vantail<select name="paumelles">${options([[3, "3 (par défaut)"], [2, "2"]], p.paumelles)}</select></label></div></fieldset>
@@ -574,9 +574,14 @@ async function recalculer() {
     // la normalisation serveur fait foi pour les cotes liées et les valeurs par défaut
     ["W", "H", "Hv", "Wvs", "Wvf", "din", "liens"].forEach((k) => (etat.edition[k] = c.position[k]));
     etat.edition.vitrage.epaisseur = c.position.vitrage.epaisseur;
-    ["Hv", "Wvs", "Wvf"].forEach((k) => { const i = $(`#f-pos [name=${k}]`); if (i && i.disabled) i.value = c.position[k]; });
     $("#dessin").innerHTML = c.svg;
-    $("#pl-info").textContent = `PL actuel ${nb(c.passage_libre.largeur)} × ${nb(c.passage_libre.hauteur)}`;
+    $("#pl-info").textContent = c.figure.nb_vantaux === 2 ? `vantail de service : PL ${nb(c.passage_libre.largeur_service)}` : "";
+    // passage libre affiché en permanence (valeur calculée), sauf pendant la saisie
+    [["#pl-l", c.passage_libre.largeur], ["#pl-h", c.passage_libre.hauteur]].forEach(([sel, v]) => {
+      const i = $(sel); if (i && document.activeElement !== i) i.value = Math.round(v);
+    });
+    // cotes du formulaire synchronisées avec la normalisation (cotes liées) et l'édition sur l'élévation
+    ["W", "H", "Hv", "Wvs", "Wvf"].forEach((k) => { const i = $(`#f-pos [name=${k}]`); if (i && document.activeElement !== i) i.value = c.position[k]; });
     $("#kpis").innerHTML = `<div class="kpi"><b>${nb(c.poids.total_kg, 0)} kg</b><span>poids (vitrage ${nb(c.poids.remplissages_kg, 0)} kg)</span></div>
       <div class="kpi"><b>${eur(c.cout.cout_revient)}</b><span>coût de revient U</span></div>
       <div class="kpi"><b>${eur(c.cout.prix_unitaire)}</b><span>prix de vente U</span></div>
