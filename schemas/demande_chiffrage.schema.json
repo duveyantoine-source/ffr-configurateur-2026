@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ffr-demande-chiffrage/v1",
+  "title": "Demande de chiffrage soft FFR",
+  "description": "Faits relevés dans un mail client et ses pièces jointes (skill Claude « extraction-demande-ffr »). Le skill relève, il ne déduit pas le système : les règles Forster sont appliquées par src/ffr/demande.py.",
+  "type": "object",
+  "required": ["format", "version", "positions"],
+  "properties": {
+    "format": {"const": "ffr-demande-chiffrage"},
+    "version": {"const": 1},
+    "source": {
+      "type": "object",
+      "properties": {
+        "objet": {"type": "string"},
+        "expediteur": {"type": "string"},
+        "date_mail": {"type": ["string", "null"], "description": "AAAA-MM-JJ"},
+        "pieces_jointes": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "client": {
+      "type": "object",
+      "properties": {
+        "societe": {"type": "string"}, "interlocuteur": {"type": "string"}, "telephone": {"type": "string"},
+        "email": {"type": "string"}, "adresse": {"type": "string"}, "code_postal": {"type": "string"},
+        "ville": {"type": "string"}
+      }
+    },
+    "affaire": {
+      "type": "object",
+      "properties": {
+        "reference_chantier": {"type": "string"},
+        "secteur_commercial": {"type": ["string", "null"]},
+        "date_formulaire": {"type": ["string", "null"]},
+        "date_reponse_souhaitee": {"type": ["string", "null"]},
+        "plan_souhaite": {"type": "array", "items": {"enum": ["DWG", "PDF"]}}
+      }
+    },
+    "formulaire": {
+      "description": "Cases du formulaire Forster telles que cochées (false si non cochée). Sans formulaire : ce que le texte dit explicitement.",
+      "type": "object",
+      "properties": {
+        "serie_isolee": {"type": "boolean"},
+        "serie_non_isolee": {"type": "boolean"},
+        "serie_fine": {"type": "boolean"},
+        "pare_balles": {"type": "boolean"},
+        "classe_pare_balles": {"type": ["string", "null"], "description": "FB1 à FB6"},
+        "anti_effraction": {"type": "boolean"},
+        "classe_anti_effraction": {"type": ["string", "null"], "description": "CR1 à CR4"},
+        "inox": {"type": "boolean"},
+        "classification_feu": {"type": ["string", "null"], "pattern": "^(E|EI)(30|60|90|120)$"}
+      }
+    },
+    "commun": {
+      "type": "object",
+      "properties": {
+        "ouverture": {"enum": ["interieure", "exterieure", null]},
+        "epaisseur_remplissage_mm": {"type": ["number", "null"]},
+        "parclose": {"enum": ["alu", "acier", null]},
+        "paumelles_type": {"enum": ["soudees", "vissees", "cachees", null]},
+        "anti_pince_doigts": {"type": "array", "items": {"enum": ["cote_rotation", "cote_verrouillage"]}},
+        "vantail_principal": {
+          "type": "object",
+          "properties": {
+            "ventouses": {"type": "boolean"}, "serrure_1_point": {"type": "boolean"},
+            "serrure_3_points": {"type": "boolean"}, "pene_demi_tour": {"type": "boolean"},
+            "pene_rouleau": {"type": "boolean"}, "ferme_porte_applique": {"type": "boolean"},
+            "ferme_porte_encastre": {"type": "boolean"}, "pivot_linteau": {"type": "boolean"},
+            "anti_panique": {"type": "boolean"}, "push_bar": {"type": "boolean"}
+          }
+        },
+        "vantail_secondaire": {
+          "type": "object",
+          "properties": {
+            "cremone_pompier": {"type": "boolean"}, "verrou_encastre": {"type": "boolean"},
+            "ferme_porte_applique": {"type": "boolean"}, "ferme_porte_encastre": {"type": "boolean"},
+            "pivot_linteau": {"type": "boolean"}, "anti_panique": {"type": "boolean"}, "push_bar": {"type": "boolean"}
+          }
+        }
+      }
+    },
+    "positions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["repere", "quantite", "nb_vantaux"],
+        "properties": {
+          "repere": {"type": "string"},
+          "quantite": {"type": "integer", "minimum": 1},
+          "nb_vantaux": {"enum": [1, 2]},
+          "fixe_lateral": {"enum": ["aucun", "gauche", "droite", "deux"], "description": "vue extérieure"},
+          "imposte": {"type": "boolean"},
+          "largeur_mm": {"type": ["number", "null"]},
+          "hauteur_mm": {"type": ["number", "null"]},
+          "type_cotes": {"enum": ["hors_tout", "tableau", "passage_libre", "inconnu"]},
+          "cotes_approx": {"type": "boolean", "description": "« environ », « ~ »…"},
+          "pointe_triangle_vue_ext": {"enum": ["gauche", "droite", null], "description": "côté où se rejoignent les traits d'ouverture sur l'élévation vue extérieure"},
+          "cote_paumelles_vue_ext": {"enum": ["gauche", "droite", null], "description": "1 vantail ; déduit du croquis par l'import si la pointe est renseignée"},
+          "cote_vantail_service_vue_ext": {"enum": ["gauche", "droite", null], "description": "2 vantaux"},
+          "ouverture": {"enum": ["interieure", "exterieure", null], "description": "si différente de commun.ouverture"},
+          "classification_feu": {"type": ["string", "null"], "description": "si différente du formulaire"},
+          "classe_anti_effraction": {"type": ["string", "null"]},
+          "epaisseur_remplissage_mm": {"type": ["number", "null"]},
+          "formulaire": {"type": "object", "description": "cases propres à cette position (même clés que formulaire)"},
+          "traverses_vantail": {"type": "array", "items": {"type": "object", "properties": {"hauteur_mm": {"type": ["number", "null"], "description": "depuis le bas du champ vitré"}}}},
+          "citation": {"type": "string", "description": "extrait du mail ou description du croquis qui justifie la position"},
+          "confiance": {"enum": ["haute", "moyenne", "basse"]}
+        }
+      }
+    },
+    "manquant": {"type": "array", "items": {"type": "string"}, "description": "informations nécessaires au chiffrage absentes de la demande : questions à poser au client"},
+    "hypotheses": {"type": "array", "items": {"type": "string"}},
+    "remarques": {"type": "array", "items": {"type": "string"}}
+  }
+}

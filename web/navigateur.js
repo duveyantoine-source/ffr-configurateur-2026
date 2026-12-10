@@ -6,7 +6,7 @@ const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
 const FICHIERS = [
   "src/ffr/__init__.py", "src/ffr/observations.py", "src/ffr/moteur.py", "src/ffr/catalogue.py", "src/ffr/config.py",
   "src/ffr/position.py", "src/ffr/debit.py", "src/ffr/matiere.py", "src/ffr/projet.py", "src/ffr/documents.py",
-  "src/ffr/elevation.py", "src/ffr/excel.py", "src/ffr/routeur.py", "src/ffr/navigateur.py", "src/ffr/connaissances.py",
+  "src/ffr/elevation.py", "src/ffr/excel.py", "src/ffr/routeur.py", "src/ffr/navigateur.py", "src/ffr/connaissances.py", "src/ffr/demande.py",
   "docs/base_connaissances_dossiers_fabrication.md",
   "regles/gabarits.json", "regles/joints.json", "regles/boutons.json", "regles/figures.json",
   "data/articles.json", "data/packs_quincaillerie.json", "data/vitrages.json", "web/assets/logo-forster.png",

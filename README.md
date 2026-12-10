@@ -45,6 +45,20 @@ Stockage : un JSON par affaire dans `data/projets/` (ou `FFR_PROJETS`). `Stockag
 | `app/serveur.py`, `web/` | API Flask et interface (HTML/CSS/JS sans build) |
 
 
+## Import d'une demande de devis (mail analysé par Claude)
+
+1. Dans Claude, avec le skill `extraction-demande-ffr` (`skills/extraction-demande-ffr/SKILL.md`), donner le mail
+   (.msg, .eml ou texte) : Claude relève les faits (cases du formulaire Forster, croquis, cotes) et produit un JSON
+   `ffr-demande-chiffrage` (`schemas/demande_chiffrage.schema.json`).
+2. soft FFR → Affaires → **Importer une demande (mail analysé)** → Analyser : `src/ffr/demande.py` applique les règles
+   Forster (cases → Unico / Presto / Fuego Light / XS, cotes → hors-tout, pointe du triangle → DIN) et affiche
+   positions retenues, positions à chiffrer à la main (systèmes hors configurateur), alertes et questions au client.
+3. Créer l'affaire : positions au statut brouillon, demande d'origine conservée dans l'affaire (`demande`).
+
+API : `POST /api/demandes/analyse` (rapport, sans écriture), `POST /api/demandes/import` (crée l'affaire).
+Phase 2 : seul l'étape 1 change (appel de l'API Claude par une fonction serveur), le format reste le même.
+Lecture d'un .msg sans dépendance : `python outils/lire_msg.py mail.msg dossier_pj`. Exemples : `exemples/demande_*.json`.
+
 ## Arborescence
 
 | Dossier | Contenu |

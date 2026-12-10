@@ -131,7 +131,8 @@ async function vueAffaires() {
   $("#vue").innerHTML = `
     <div class="entete"><div><div class="overline">soft FFR</div><h1>Affaires</h1>
       <div class="muted">Créez une affaire, ajoutez des positions depuis la bibliothèque de figures, puis éditez les documents de l'affaire.</div></div>
-      <div class="barre"><label class="btn btn--off" for="import-aff">Importer une affaire (.json)</label>
+      <div class="barre"><button class="btn btn--off" id="import-dem" title="Fichier JSON produit par le skill Claude d'extraction des demandes de devis">Importer une demande (mail analysé)</button>
+        <label class="btn btn--off" for="import-aff">Importer une affaire (.json)</label>
         <input type="file" id="import-aff" accept=".json,application/json" hidden>
         <button class="btn" id="nouvelle">+ Nouvelle affaire</button></div></div>
     ${MODE_NAVIGATEUR ? `<div class="alerte" style="margin-bottom:16px">Version navigateur (test) : les affaires sont enregistrées dans ce navigateur uniquement. Utilisez Exporter / Importer pour les échanger.</div>` : ""}
@@ -153,11 +154,89 @@ async function vueAffaires() {
   });
   $$(".affaire").forEach((el) => el.onclick = () => (location.hash = `#/affaire/${el.dataset.id}`));
   $("#nouvelle").onclick = () => modaleAffaire();
+  $("#import-dem").onclick = () => modaleDemande();
   $("#import-aff").onchange = async (e) => {
     const f = e.target.files[0]; if (!f) return;
     try { const n = await api("/projets/import", { method: "POST", body: JSON.parse(await f.text()) }); location.hash = `#/affaire/${n.id}`; }
     catch (err) { toast("Import impossible : " + err.message); }
   };
+}
+
+/* ------------------------------------------------------------------ demande de chiffrage (mail analysé par Claude) */
+function modaleDemande() {
+  const m = $("#modale"); m.className = "modale"; m.hidden = false;
+  m.innerHTML = `<div class="modale__boite"><div class="modale__tete"><h3 style="margin:0">Importer une demande de chiffrage</h3>
+      <button class="btn btn--off" id="annuler">Fermer</button></div>
+    <div class="modale__corps">
+      <p class="aide">Collez le JSON produit par le skill Claude « extraction-demande-ffr » (ou choisissez le fichier .json), puis analysez :
+        les règles Forster (cases du formulaire → système, cotes, DIN) sont appliquées ici, avant toute création.</p>
+      <div class="barre" style="margin-bottom:8px"><label class="btn btn--off" for="dem-fichier">Choisir un fichier .json</label>
+        <input type="file" id="dem-fichier" accept=".json,application/json" hidden>
+        <button class="btn" id="dem-analyser">Analyser</button></div>
+      <textarea id="dem-json" rows="8" style="width:100%;font-family:monospace;font-size:12px" placeholder='{"format": "ffr-demande-chiffrage", ...}'></textarea>
+      <div id="dem-rapport" style="margin-top:12px"></div>
+    </div></div>`;
+  $("#annuler").onclick = fermerModale;
+  $("#dem-fichier").onchange = async (e) => { const f = e.target.files[0]; if (f) { $("#dem-json").value = await f.text(); analyserDemande(); } };
+  $("#dem-analyser").onclick = analyserDemande;
+  $("#dem-json").focus();
+}
+
+function lireDemande() {
+  const t = $("#dem-json").value.trim().replace(/^```(json)?/, "").replace(/```$/, "");
+  return JSON.parse(t);
+}
+
+async function analyserDemande() {
+  const z = $("#dem-rapport");
+  let d;
+  try { d = lireDemande(); } catch (err) { z.innerHTML = `<div class="alerte">JSON illisible : ${esc(err.message)}</div>`; return; }
+  let r;
+  try { r = await api("/demandes/analyse", { method: "POST", body: d }); }
+  catch (err) { z.innerHTML = `<div class="alerte">${esc(err.message)}</div>`; return; }
+  const cl = r.client || {}, af = r.affaire || {};
+  const ligne = (l) => `<tr><td><b>${esc(l.repere)}</b></td><td class="n">${l.quantite}</td><td>${esc(l.systeme_libelle)}</td>
+      <td>${esc(l.figure || "—")}${l.sens ? " · " + (l.sens === "int" ? "int." : "ext.") : ""}</td>
+      <td>${l.W ? `${nb(l.W)} × ${nb(l.H)}` : (l.cotes || []).map((x) => nb(x)).join(" × ")}</td>
+      <td>${l.din ? "DIN " + (l.din === "D" ? "droite" : "gauche") : "—"}${l.classement?.effraction ? " · " + esc(l.classement.effraction) : ""}${l.classement?.feu ? " · " + esc(l.classement.feu) : ""}</td>
+      <td class="aide">${[...(l.notes_regles || []), ...(l.alertes || []), l.motif].filter(Boolean).map(esc).join("<br>")}
+        ${l.citation ? `<div style="font-style:italic">« ${esc(l.citation)} »</div>` : ""}</td>
+      <td>${l.confiance ? `<span class="badge${l.confiance === "basse" ? " badge--warn" : ""}">${esc(l.confiance)}</span>` : ""}</td></tr>`;
+  const tete = `<thead><tr><th>Repère</th><th class="n">Qté</th><th>Système</th><th>Figure</th><th>Cotes</th><th>Options</th><th>Règles, alertes, source</th><th>Confiance</th></tr></thead>`;
+  z.innerHTML = `
+    <div class="carte" style="margin-bottom:12px"><b>${esc(af.reference_chantier || r.source?.objet || "Demande")}</b>
+      <div class="muted">${esc(cl.societe || "client ?")}${cl.interlocuteur ? " · " + esc(cl.interlocuteur) : ""}${cl.ville ? " · " + esc(cl.ville) : ""}
+        ${af.date_reponse_souhaitee ? " · réponse souhaitée le " + esc(af.date_reponse_souhaitee) : ""}</div>
+      ${(r.remarques || []).map((x) => `<div class="aide">${esc(x)}</div>`).join("")}</div>
+    ${r.retenues.length ? `<h4>Positions créées dans le configurateur (${r.retenues.length})</h4><table class="t">${tete}<tbody>${r.retenues.map(ligne).join("")}</tbody></table>` : ""}
+    ${r.manuelles.length ? `<h4>À chiffrer à la main (${r.manuelles.length})</h4><table class="t">${tete}<tbody>${r.manuelles.map(ligne).join("")}</tbody></table>` : ""}
+    ${r.manquant.length ? `<h4>Questions au client</h4>${r.manquant.map((x) => `<div class="alerte">${esc(x)}</div>`).join("")}` : ""}
+    ${r.hypotheses.length ? `<h4>Hypothèses retenues</h4>${r.hypotheses.map((x) => `<div class="ok" style="margin:4px 0">${esc(x)}</div>`).join("")}` : ""}
+    <div class="barre" style="justify-content:flex-end;margin-top:12px">
+      <span class="aide" style="margin-right:auto">Les positions sont créées au statut brouillon : vérifiez-les et choisissez les packs dans l'éditeur.</span>
+      <button class="btn" id="dem-creer">Créer l'affaire</button></div>`;
+  $("#dem-creer").onclick = async () => {
+    try { const n = await api("/demandes/import", { method: "POST", body: d }); fermerModale(); location.hash = `#/affaire/${n.id}`; }
+    catch (err) { toast("Création impossible : " + err.message); }
+  };
+}
+
+function panneauDemande(pr) {
+  const d = pr.demande; if (!d) return "";
+  const nbq = (d.manquant || []).length, nbm = (d.chiffrage_manuel || []).length;
+  return `<details class="carte" style="margin-bottom:12px" ${nbm && !pr.positions.length ? "open" : ""}>
+    <summary><b>Demande d'origine</b> <span class="aide">${esc(d.source?.objet || "")}</span>
+      ${nbm ? `<span class="badge badge--warn">${nbm} position${nbm > 1 ? "s" : ""} à chiffrer à la main</span>` : ""}
+      ${nbq ? `<span class="badge badge--warn">${nbq} question${nbq > 1 ? "s" : ""} au client</span>` : ""}</summary>
+    <div style="margin-top:10px">
+      <div class="muted">${esc(d.client?.societe || "")}${d.client?.interlocuteur ? " · " + esc(d.client.interlocuteur) : ""}${d.client?.email ? " · " + esc(d.client.email) : ""}${d.client?.telephone ? " · " + esc(d.client.telephone) : ""}</div>
+      ${nbm ? `<h4>À chiffrer à la main</h4><table class="t"><thead><tr><th>Repère</th><th class="n">Qté</th><th>Système</th><th>Cotes</th><th>Motif</th></tr></thead><tbody>
+        ${d.chiffrage_manuel.map((l) => `<tr><td><b>${esc(l.repere)}</b></td><td class="n">${l.quantite}</td><td>${esc(l.systeme_libelle)}</td>
+          <td>${(l.cotes || []).map((x) => nb(x)).join(" × ")}</td><td class="aide">${esc(l.motif)}${l.citation ? `<div style="font-style:italic">« ${esc(l.citation)} »</div>` : ""}</td></tr>`).join("")}</tbody></table>` : ""}
+      ${(d.alertes || []).length ? `<h4>Alertes de l'import</h4>${d.alertes.map((a) => `<div class="alerte"><b>${esc(a.repere)}</b> : ${[...a.notes, ...a.alertes].map(esc).join(" · ")}</div>`).join("")}` : ""}
+      ${nbq ? `<h4>Questions au client</h4>${d.manquant.map((x) => `<div class="alerte">${esc(x)}</div>`).join("")}` : ""}
+      ${(d.hypotheses || []).length ? `<h4>Hypothèses</h4>${d.hypotheses.map((x) => `<div class="ok" style="margin:4px 0">${esc(x)}</div>`).join("")}` : ""}
+    </div></details>`;
 }
 
 function modaleAffaire(pr) {
@@ -200,6 +279,7 @@ async function vueAffaire(id) {
         <button class="btn" id="ajout">+ Ajouter une position</button></div></div>
     <div class="onglets">${["positions:Positions", "documents:Documents", "matiere:Besoin matière", "debit:Débit", "parametres:Paramètres"]
       .map((o) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${etat.onglet === k ? "actif" : ""}">${l}</button>`; }).join("")}</div>
+    ${panneauDemande(pr)}
     <div id="contenu"></div>`;
   $("#infos").onclick = () => modaleAffaire(pr);
   $("#ajout").onclick = () => modaleBibliotheque(pr.id);
