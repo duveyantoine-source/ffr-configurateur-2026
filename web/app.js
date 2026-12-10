@@ -398,14 +398,15 @@ async function vueEditeur(pid, posid) {
       <h1 id="titre-pos">${esc(p.repere)}</h1></div>
       <div class="barre">${prec ? `<a class="btn btn--off" href="#/affaire/${pid}/position/${prec.id}">← ${esc(prec.repere)}</a>` : ""}
         ${suiv ? `<a class="btn btn--off" href="#/affaire/${pid}/position/${suiv.id}">${esc(suiv.repere)} →</a>` : ""}</div></div>
-    <form class="edit-haut" id="f-haut" autocomplete="off"></form>
     <div class="editeur">
-      <div class="apercu"><div class="dessin" id="dessin"></div>
+      <form class="f-zone" id="f-haut" autocomplete="off"></form>
+      <div class="apercu z-elev"><div class="dessin" id="dessin"></div>
         <p class="aide" style="margin:6px 0 0">Cliquez sur une cote (en bleu) pour la modifier, passage libre compris. Survolez un vitrage pour y ajouter une traverse.</p>
-        <div class="kpis" id="kpis"></div>
+        <div class="kpis" id="kpis"></div></div>
+      <form class="f-zone" id="f-pos" autocomplete="off"></form>
+      <div class="z-detail">
         <div class="onglets" id="o-pos">${["controles:Contrôles", "cout:Coût", "nomenclature:Nomenclature"].map((o, j) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${j ? "" : "actif"}">${l}</button>`; }).join("")}</div>
         <div id="detail"></div></div>
-      <form id="f-pos" autocomplete="off"></form>
     </div>`;
   rendreFormulaire();
   $$("#o-pos button").forEach((b) => b.onclick = () => { $$("#o-pos button").forEach((x) => x.classList.toggle("actif", x === b)); rendreDetail(); });
@@ -441,30 +442,28 @@ function rendreFormulaire() {
   const sans = new Set(p.sans || []);
   const artOpts = Object.entries(CAT.articles).map(([k, a]) => `<option value="${esc(k)}">${esc(a.designation || "")}</option>`).join("");
   $("#f-haut").innerHTML = `
-    <fieldset><legend>Identification</legend><div class="champs">
+    <fieldset class="z-ident"><legend>Identification</legend><div class="champs">
       <label class="c">Repère<input name="repere" value="${esc(p.repere)}"></label>
-      <label class="c">Quantité<input name="quantite" type="number" min="1" step="1" value="${p.quantite}"></label></div></fieldset>
-    <fieldset><legend>Typologie</legend><div class="champs champs--3">
+      <label class="c">Quantité<input name="quantite" type="number" min="1" step="1" value="${p.quantite}"></label>
+      <label class="c large">Notes<textarea name="notes" rows="1">${esc(p.notes || "")}</textarea></label></div></fieldset>
+    <fieldset class="z-typo"><legend>Typologie et dimensions</legend><div class="champs champs--3">
       <label class="c">Série<select name="serie">${options(Object.entries(CAT.series).map(([k, v]) => [k, v]), p.serie)}</select></label>
       <label class="c">Sens d'ouverture<select name="sens">${options(Object.entries(CAT.sens), p.sens)}</select></label>
       <label class="c">Figure<select name="figure">${options(figs, p.figure)}</select></label></div>
-      <p class="aide">Changer de série, de sens ou de figure recharge les cotes standard de la bibliothèque.</p></fieldset>`;
+      <p class="aide">Changer de série, de sens ou de figure recharge les cotes standard de la bibliothèque. Les dimensions se modifient en cliquant sur les cotes de l'élévation.</p></fieldset>`;
   $("#f-pos").innerHTML = `
-    <fieldset><legend>Ouverture et ferrage</legend><div class="champs">
-      <label class="c">Sens DIN<select name="din">${options([["G", "DIN G (gauche)"], ["D", "DIN D (droite)"]], p.din)}</select></label>
-      <label class="c">Paumelles par vantail<select name="paumelles">${options([[3, "3 (par défaut)"], [2, "2"]], p.paumelles)}</select></label></div></fieldset>
-    <fieldset><legend>Classements et quincaillerie</legend><div class="champs">
+    <fieldset class="z-class"><legend>Classement</legend><div class="champs">
       <label class="c">Effraction<select name="cl.effraction">${options(CAT.classements.effraction.map((x) => [x, x || "aucun"]), cl.effraction)}</select></label>
       <label class="c">Feu<select name="cl.feu">${options(CAT.classements.feu.map((x) => [x, x || "aucun"]), cl.feu)}</select></label>
       <label class="c">Verrouillage<select name="cl.verrouillage">${options([["", "indifférent"], ["Mecanique", "mécanique"], ["Automatique", "automatique"]], cl.verrouillage || "")}</select></label>
       <label class="c">Contrôle d'accès<select name="cl.controle_acces">${options([["", "indifférent"], ["Oui", "oui"], ["Non", "non"]], cl.controle_acces || "")}</select></label>
       <label class="case large"><input type="checkbox" name="cl.antipanique" ${cl.antipanique ? "checked" : ""}> Sortie anti-panique</label>
-      <label class="c large">Pack de quincaillerie<select name="pack">${options([["standard", "Standard (serrure de la figure)"], ...pk.map((k) => [k.id, k.titre])], p.pack)}</select></label></div>
+</div>
       ${cl.feu ? `<div class="alerte">Aucun pack feu dans la base pour l'instant : la compatibilité ${esc(cl.feu)} n'est pas contrôlée.</div>` : ""}
       ${(cl.effraction || cl.antipanique) && !pk.length ? `<div class="alerte">Aucun pack ne correspond à ces critères pour cette série / figure.</div>` : ""}
       ${(cl.effraction || cl.antipanique) && p.pack === "standard" && pk.length ? `<div class="alerte">Classement demandé : choisissez un pack (${pk.length} compatible${pk.length > 1 ? "s" : ""}).</div>` : ""}
-      <div class="aide" id="pack-desc">${esc((CAT.packs.find((k) => k.id === p.pack)?.descriptif || []).join(" · "))}</div></fieldset>
-    <fieldset><legend>Remplissage, parcloses et joints</legend><div class="champs">
+      <p class="aide">Ces critères filtrent les packs proposés dans Ferrure.</p></fieldset>
+    <fieldset class="z-remp"><legend>Remplissage</legend><div class="champs">
       <label class="c">Épaisseur (abaque ${esc(p.serie)})<select name="vt.ep">${options([...vt.epaisseurs.map((e) => [e, e + " mm"]), ["autre", "autre…"]], ep)}</select></label>
       <label class="c">Épaisseur libre (mm)<input name="vt.epaisseur" type="number" step="0.5" value="${p.vitrage.epaisseur}" ${ep === "autre" ? "" : "disabled"}></label>
       <label class="c">Description du remplissage<input name="vt.description" value="${esc(p.vitrage.description || "")}"></label>
@@ -473,7 +472,13 @@ function rendreFormulaire() {
       <label class="c">Joint de vitrage intérieur<select name="vt.joint_int">${options([["", "selon abaque"], ...vt.alternatives.joint_int.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_int || "")}</select></label>
       <label class="c large">Joint de vitrage extérieur<select name="vt.joint_ext">${options([["", "selon abaque"], ...vt.alternatives.joint_ext.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_ext || "")}</select></label></div>
       <p class="aide">Abaque épaisseur → parclose / joints : data/vitrages.json (seule la ligne de l'export LogiKal est renseignée, à compléter).</p></fieldset>
-    <fieldset><legend>Articles</legend>
+    <fieldset class="z-ferr"><legend>Ferrure</legend><div class="ferr-grille">
+      <div><div class="champs champs--3">
+      <label class="c">Sens DIN<select name="din">${options([["G", "DIN G (gauche)"], ["D", "DIN D (droite)"]], p.din)}</select></label>
+      <label class="c">Paumelles par vantail<select name="paumelles">${options([[3, "3 (par défaut)"], [2, "2"]], p.paumelles)}</select></label>
+      <label class="c">Pack de quincaillerie<select name="pack">${options([["standard", "Standard (serrure de la figure)"], ...pk.map((k) => [k.id, k.titre])], p.pack)}</select></label></div>
+      <div class="aide" id="pack-desc" style="margin-top:6px">${esc((CAT.packs.find((k) => k.id === p.pack)?.descriptif || []).join(" · "))}</div></div>
+      <div>
       ${refsPresentes.length ? `<div class="aide">Décocher pour retirer de la position :</div><div class="champs" style="margin:6px 0 10px">${refsPresentes.map((r) => `
         <label class="case"><input type="checkbox" data-sans="${esc(r)}" ${sans.has(r) ? "" : "checked"}> ${esc(r)} <span class="aide">${esc((CAT.articles[r]?.designation || "").slice(0, 34))}</span></label>`).join("")}</div>` : ""}
       ${[...sans].filter((r) => !refsPresentes.includes(r)).map((r) => `<label class="case"><input type="checkbox" data-sans="${esc(r)}"> ${esc(r)} (retiré)</label>`).join("")}
@@ -483,9 +488,8 @@ function rendreFormulaire() {
         <input type="number" step="1" min="0" data-aj="${j}" data-k="qte" value="${a.qte ?? 1}">
         <button type="button" class="btn btn--danger btn--petit" data-aj-suppr="${j}">Retirer</button></div>`).join("")}</div>
       <datalist id="dl-art">${artOpts}</datalist>
-      <button type="button" class="btn btn--off btn--petit" id="aj-plus" style="margin-top:8px">+ Ajouter un article</button></fieldset>
-    <fieldset><legend>Notes</legend><textarea name="notes" rows="2">${esc(p.notes || "")}</textarea></fieldset>
-    <div class="pied-edit"><span class="aide" id="etat-sauv" style="margin-right:auto;align-self:center"></span>
+      <button type="button" class="btn btn--off btn--petit" id="aj-plus" style="margin-top:8px">+ Ajouter un article</button></div></div></fieldset>
+    <div class="pied-edit z-pied"><span class="aide" id="etat-sauv" style="margin-right:auto;align-self:center"></span>
       <button type="button" class="btn btn--danger" id="b-suppr">Supprimer</button>
       <button type="button" class="btn btn--off" id="b-annuler">Retour à l'affaire</button>
       <button type="button" class="btn btn--off" id="b-sauver">Enregistrer</button>
