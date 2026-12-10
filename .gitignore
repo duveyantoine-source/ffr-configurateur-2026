@@ -2,3 +2,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 *.pdf
+# polices Faktum : licence Forster, ne pas publier (copier dans web/assets/fonts/ en local)
+web/assets/fonts/
+# affaires créées en local
+data/projets/
+config.local.json

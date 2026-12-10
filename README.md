@@ -4,7 +4,42 @@ Base de données et règles de calcul du configurateur : on choisit une figure f
 le moteur sort la nomenclature de la position (profilés débités, parcloses, vitrages, joints, ferrures, accessoires).
 Les règles sont **déduites des exports LogiKal** et **vérifiées en recalculant chacune des 77 positions exportées**.
 
-Prochaines étapes : offre, analyse matière, débit optimisé multi-châssis, plans (voir `docs/feuille_de_route.md`).
+## Application (v0.2)
+
+Interface web locale façon LogiKal : on crée une affaire, on importe des positions depuis la bibliothèque (64 positions types),
+on les ouvre, modifie (cotes, passage libre, DIN, paumelles, classement effraction / anti-panique → pack de quincaillerie,
+épaisseur de remplissage → parclose et joints, articles retirés / ajoutés), on valide, puis on sort les documents de l'affaire.
+
+```bash
+pip install -r requirements.txt
+python app/serveur.py          # http://localhost:8765   (Windows : double-clic sur lancer.bat)
+```
+
+| Sortie | Contenu |
+|---|---|
+| Offre de prix (PDF) | vues extérieures, descriptions, prix ; annexe interne : coût de revient détaillé par position |
+| Besoin matière (PDF) | profilés en barres (issu du débit optimisé), joints en rouleaux optimisés, quincaillerie en UV, prix |
+| Bons d'atelier (PDF) | par position et par champ : profilés, coupes, orientations, parcloses, vitrages, ferrures, joints |
+| Débit optimisé (PDF) | optimisation globale multi-châssis, barres dessinées, chutes réutilisables |
+| Plans (PDF) | élévation vue extérieure cotée + ferrures + remplissages |
+| Excel | positions, nomenclature, besoin matière, débit (format provisoire : `src/ffr/excel.py`) |
+| DXF | élévations de toutes les positions (calques DORMANT / VANTAIL / VITRAGE / COTES) |
+
+Chaque référence article des PDF, de l'Excel et de l'interface est un lien vers sa page Docu Portal
+(`docuportal_base` + référence, réglable dans `config.local.json` ou `FFR_DOCUPORTAL_BASE`).
+
+Stockage : un JSON par affaire dans `data/projets/` (ou `FFR_PROJETS`). `StockageFichiers` (src/ffr/projet.py) est l'interface
+à réimplémenter pour Supabase. Polices Faktum : copier les .otf dans `web/assets/fonts/` (non versionnées, licence) ; repli Arial.
+
+| Module | Rôle |
+|---|---|
+| `src/ffr/position.py` | position + options → nomenclature, contrôles, poids |
+| `src/ffr/catalogue.py` | figures, bibliothèque, packs, abaque vitrage (`data/vitrages.json`) |
+| `src/ffr/debit.py` | débit 1D (Best-Fit Decreasing + amélioration), trait de scie, chutes |
+| `src/ffr/matiere.py` | besoin matière conditionné, rouleaux de joints, coût de revient |
+| `src/ffr/documents.py`, `elevation.py`, `excel.py` | PDF (reportlab), élévations SVG/PDF/DXF, Excel |
+| `app/serveur.py`, `web/` | API Flask et interface (HTML/CSS/JS sans build) |
+
 
 ## Arborescence
 
@@ -20,6 +55,7 @@ Prochaines étapes : offre, analyse matière, débit optimisé multi-châssis, p
 | `regles/boutons.json` | nombre de boutons autotaraudeurs selon la longueur de parclose |
 | `regles/figures.json` | catalogue des 16 figures, passage libre ↔ vantail, contraintes (paumelles, fixes, débit) |
 | `src/ffr/` | lecture LogiKal, dérivation des règles, moteur de calcul, vérification |
+| `data/vitrages.json` | abaque épaisseur de remplissage → parclose, joints de vitrage (à compléter) |
 | `tests/` | non-régression (pytest) |
 | `docs/` | méthode, rapport de vérification, questions ouvertes |
 

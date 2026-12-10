@@ -1,0 +1,250 @@
+"""Géométrie d'élévation (vue extérieure) d'une position, et rendus SVG, PDF (reportlab) et DXF.
+
+Repère : mm, origine en bas à gauche du dormant (sol fini), y vers le haut.
+Schéma de principe : largeurs de profils indicatives (50 mm dormant, 50 mm ouvrant).
+"""
+from __future__ import annotations
+
+from . import catalogue as cat
+
+FACE_DORMANT = 50.0
+FACE_OUVRANT = 50.0
+
+
+def geometrie(calc: dict) -> dict:
+    p, f = calc["position"], calc["figure"]
+    W, H, Hv, Wvs, Wvf = p["W"], p["H"], p["Hv"], p["Wvs"], p["Wvf"]
+    jeu = cat.JEU[p["serie"]]
+    zone_w = min(W, Wvs + Wvf + jeu["w"])
+    zone_h = min(H, Hv + jeu["h"]) if f["impostes"] else H
+    n_lat = f["fixes_lateraux"]
+    larg_fixe = (W - zone_w) / n_lat if n_lat else 0
+    if n_lat == 2:
+        x_porte = larg_fixe
+    elif n_lat == 1 and f["fixe_cote"] == "gauche":
+        x_porte = larg_fixe
+    else:
+        x_porte = 0.0
+    champs = []   # remplissages (zones vitrées) : x, y, w, h, type
+    # fixes latéraux
+    xs = []
+    if n_lat == 2:
+        xs = [0.0, x_porte + zone_w]
+    elif n_lat == 1:
+        xs = [0.0] if f["fixe_cote"] == "gauche" else [zone_w]
+    for x in xs:
+        champs.append({"type": "fixe", "x": x, "y": 0.0, "w": larg_fixe, "h": zone_h})
+    if f["impostes"]:
+        # une imposte au-dessus de chaque colonne
+        cols = [(x_porte, zone_w)] + [(x, larg_fixe) for x in xs]
+        for x, w in sorted(cols):
+            champs.append({"type": "imposte", "x": x, "y": zone_h, "w": w, "h": H - zone_h})
+    # vantaux
+    gauche = p["din"] == "G"
+    vantaux = []
+    x0 = x_porte + (zone_w - Wvs - Wvf) / 2
+    if Wvf:
+        largeurs = [("service", Wvs), ("semi-fixe", Wvf)] if gauche else [("semi-fixe", Wvf), ("service", Wvs)]
+    else:
+        largeurs = [("service", Wvs)]
+    x = x0
+    for i, (role, w) in enumerate(largeurs):
+        if Wvf:
+            charn = "G" if i == 0 else "D"
+        else:
+            charn = "G" if gauche else "D"
+        vantaux.append({"role": role, "x": x, "y": 0.0, "w": w, "h": Hv,
+                        "charniere": charn})
+        x += w
+    traverses = []
+    if f["impostes"]:
+        traverses.append((0.0, zone_h, W, zone_h))
+    for x in xs:
+        bord = x + larg_fixe if x == 0.0 else x
+        traverses.append((bord, 0.0, bord, zone_h if f["impostes"] else H))
+    if f["impostes"]:
+        for x in xs:
+            bord = x + larg_fixe if x == 0.0 else x
+            traverses.append((bord, zone_h, bord, H))
+    return {"W": W, "H": H, "zone_porte": {"x": x_porte, "w": zone_w, "h": zone_h}, "champs": champs,
+            "vantaux": vantaux, "traverses": traverses, "ouverture_vers_lecteur": p["sens"] == "ext",
+            "pl": calc["passage_libre"], "Hv": Hv}
+
+
+# ------------------------------------------------------------------ primitives communes
+def primitives(g: dict):
+    """Liste de primitives indépendantes du rendu : ('rect', x,y,w,h, style) / ('line', x1,y1,x2,y2, style) / ('text', x,y,txt,taille,ancre)."""
+    W, H = g["W"], g["H"]
+    out = [("rect", 0, 0, W, H, "dormant"), ("rect", FACE_DORMANT, FACE_DORMANT, W - 2 * FACE_DORMANT,
+                                             H - 2 * FACE_DORMANT, "dormant_int")]
+    for t in g["traverses"]:
+        out.append(("line", *t, "traverse"))
+    for c in g["champs"]:
+        m = FACE_DORMANT / 2 + 10
+        out.append(("rect", c["x"] + m, c["y"] + m, c["w"] - 2 * m, c["h"] - 2 * m, "verre"))
+    for v in g["vantaux"]:
+        out.append(("rect", v["x"], v["y"], v["w"], v["h"], "vantail"))
+        out.append(("rect", v["x"] + FACE_OUVRANT, v["y"] + FACE_OUVRANT, v["w"] - 2 * FACE_OUVRANT,
+                    v["h"] - 2 * FACE_OUVRANT, "verre"))
+        style = "ouverture" if g["ouverture_vers_lecteur"] else "ouverture_tirets"
+        if v["charniere"] == "G":
+            a, b, c = (v["x"], v["y"]), (v["x"], v["y"] + v["h"]), (v["x"] + v["w"], v["y"] + v["h"] / 2)
+        else:
+            a, b, c = (v["x"] + v["w"], v["y"]), (v["x"] + v["w"], v["y"] + v["h"]), (v["x"], v["y"] + v["h"] / 2)
+        out += [("line", *a, *c, style), ("line", *b, *c, style)]
+        if v["role"] == "service":
+            hx = v["x"] + v["w"] - 90 if v["charniere"] == "G" else v["x"] + 90
+            out.append(("line", hx, 1050 - 60, hx, 1050 + 60, "poignee"))
+    # cotes
+    off = max(W, H) * 0.10
+    out += _cote_h(0, W, -off, f"{W:.0f}")
+    out += _cote_v(0, H, W + off, f"{H:.0f}")
+    if g["vantaux"]:
+        x0 = g["vantaux"][0]["x"]
+        out += _cote_v(0, g["Hv"], x0 - off * 0.6, f"{g['Hv']:.0f}")
+        for v in g["vantaux"]:
+            out += _cote_h(v["x"], v["x"] + v["w"], -off * 0.40, f"{v['w']:.0f}")
+        pl = g["pl"]
+        out.append(("text", sum(v["x"] + v["w"] / 2 for v in g["vantaux"]) / len(g["vantaux"]), g["Hv"] * 0.28,
+                    f"PL {pl['largeur']:.0f} x {pl['hauteur']:.0f}", 0.035, "middle"))
+    return out
+
+
+def _cote_h(x1, x2, y, txt):
+    return [("line", x1, y, x2, y, "cote"), ("line", x1, y - 25, x1, y + 25, "cote"),
+            ("line", x2, y - 25, x2, y + 25, "cote"), ("text", (x1 + x2) / 2, y + 30, txt, 0.03, "middle")]
+
+
+def _cote_v(y1, y2, x, txt):
+    return [("line", x, y1, x, y2, "cote"), ("line", x - 25, y1, x + 25, y1, "cote"),
+            ("line", x - 25, y2, x + 25, y2, "cote"), ("text_v", x - 30, (y1 + y2) / 2, txt, 0.03, "middle")]
+
+
+def _bornes(prims):
+    xs, ys = [], []
+    for pr in prims:
+        if pr[0] == "rect":
+            xs += [pr[1], pr[1] + pr[3]]; ys += [pr[2], pr[2] + pr[4]]
+        elif pr[0] == "line":
+            xs += [pr[1], pr[3]]; ys += [pr[2], pr[4]]
+        else:
+            xs.append(pr[1]); ys.append(pr[2])
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+STYLES_SVG = {
+    "dormant": 'fill="#dde2e9" stroke="#051939" stroke-width="{w}"',
+    "dormant_int": 'fill="#ffffff" stroke="#051939" stroke-width="{w}"',
+    "vantail": 'fill="#dde2e9" stroke="#051939" stroke-width="{w}"',
+    "verre": 'fill="#cfe3f7" stroke="#003c75" stroke-width="{w2}"',
+    "traverse": 'stroke="#051939" stroke-width="{t}"',
+    "ouverture": 'stroke="#003c75" stroke-width="{w}"',
+    "ouverture_tirets": 'stroke="#003c75" stroke-width="{w}" stroke-dasharray="{d}"',
+    "poignee": 'stroke="#051939" stroke-width="{t}" stroke-linecap="round"',
+    "cote": 'stroke="#5b6b82" stroke-width="{w2}"',
+}
+
+
+def svg(calc: dict, largeur_px: int | None = None) -> str:
+    g = geometrie(calc)
+    prims = primitives(g)
+    x0, y0, x1, y1 = _bornes(prims)
+    m = max(x1 - x0, y1 - y0) * 0.06
+    x0 -= m; y0 -= m; x1 += m; y1 += m
+    vw, vh = x1 - x0, y1 - y0
+    s = max(vw, vh)
+    w, w2, t, d = s * 0.0022, s * 0.0012, s * 0.006, s * 0.012
+    els = []
+    for pr in prims:
+        if pr[0] == "rect":
+            _, x, y, ww, hh, st = pr
+            els.append(f'<rect x="{x:.1f}" y="{-(y + hh):.1f}" width="{max(ww,0):.1f}" height="{max(hh,0):.1f}" '
+                       + STYLES_SVG[st].format(w=w, w2=w2, t=t, d=d) + "/>")
+        elif pr[0] == "line":
+            _, xa, ya, xb, yb, st = pr
+            els.append(f'<line x1="{xa:.1f}" y1="{-ya:.1f}" x2="{xb:.1f}" y2="{-yb:.1f}" '
+                       + STYLES_SVG[st].format(w=w, w2=w2, t=t, d=d) + "/>")
+        else:
+            k, x, y, txt, taille, anc = pr
+            fs = s * taille
+            rot = f' transform="rotate(-90 {x:.1f} {-y:.1f})"' if k == "text_v" else ""
+            els.append(f'<text x="{x:.1f}" y="{-y:.1f}" font-size="{fs:.0f}" text-anchor="{anc}" '
+                       f'fill="#051939" font-family="Faktum, Arial, sans-serif"{rot}>{txt}</text>')
+    dim = f' width="{largeur_px}"' if largeur_px else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.1f} {-y1:.1f} {vw:.1f} {vh:.1f}"{dim}>'
+            + "".join(els) + "</svg>")
+
+
+def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float):
+    """Dessine l'élévation dans le rectangle (x, y, w, h) d'un canvas reportlab (points)."""
+    from reportlab.lib.colors import HexColor
+    g = geometrie(calc)
+    prims = primitives(g)
+    x0, y0, x1, y1 = _bornes(prims)
+    sc = min(w / (x1 - x0), h / (y1 - y0))
+    ox = x + (w - (x1 - x0) * sc) / 2 - x0 * sc
+    oy = y + (h - (y1 - y0) * sc) / 2 - y0 * sc
+    T = lambda a, b: (ox + a * sc, oy + b * sc)   # noqa: E731
+    col = {"dormant": ("#dde2e9", "#051939"), "dormant_int": ("#ffffff", "#051939"),
+           "vantail": ("#dde2e9", "#051939"), "verre": ("#cfe3f7", "#003c75")}
+    for pr in prims:
+        if pr[0] == "rect":
+            _, a, b, ww, hh, st = pr
+            fill, stroke = col[st]
+            c.setFillColor(HexColor(fill)); c.setStrokeColor(HexColor(stroke)); c.setLineWidth(0.5)
+            xa, ya = T(a, b)
+            c.rect(xa, ya, ww * sc, hh * sc, fill=1, stroke=1)
+        elif pr[0] == "line":
+            _, a, b, a2, b2, st = pr
+            c.setStrokeColor(HexColor("#5b6b82" if st == "cote" else "#003c75" if "ouverture" in st else "#051939"))
+            c.setLineWidth({"traverse": 1.2, "poignee": 2, "cote": 0.3}.get(st, 0.5))
+            c.setDash(3, 2) if st == "ouverture_tirets" else c.setDash()
+            c.line(*T(a, b), *T(a2, b2))
+            c.setDash()
+        else:
+            k, a, b, txt, taille, anc = pr
+            c.setFillColor(HexColor("#051939")); c.setFont("Helvetica", 7)
+            xa, ya = T(a, b)
+            if k == "text_v":
+                c.saveState(); c.translate(xa, ya); c.rotate(90); c.drawCentredString(0, 0, txt); c.restoreState()
+            else:
+                c.drawCentredString(xa, ya, txt)
+
+
+def dxf(calcs: list[dict]) -> str:
+    """DXF R12 ASCII : une élévation par position, côte à côte, calques DORMANT/VANTAIL/VITRAGE/COTES/TEXTE."""
+    ents = []
+
+    def line(x1, y1, x2, y2, layer):
+        ents.append(f"0\nLINE\n8\n{layer}\n10\n{x1:.2f}\n20\n{y1:.2f}\n30\n0\n11\n{x2:.2f}\n21\n{y2:.2f}\n31\n0")
+
+    def text(x, y, h, s, layer="TEXTE", rot=0):
+        ents.append(f"0\nTEXT\n8\n{layer}\n10\n{x:.2f}\n20\n{y:.2f}\n30\n0\n40\n{h:.1f}\n1\n{s}\n50\n{rot}\n72\n1\n11\n{x:.2f}\n21\n{y:.2f}\n31\n0")
+
+    calque = {"dormant": "DORMANT", "dormant_int": "DORMANT", "vantail": "VANTAIL", "verre": "VITRAGE",
+              "traverse": "DORMANT", "ouverture": "OUVERTURE", "ouverture_tirets": "OUVERTURE",
+              "poignee": "VANTAIL", "cote": "COTES"}
+    dx = 0.0
+    for calc in calcs:
+        g = geometrie(calc)
+        prims = primitives(g)
+        x0, y0, x1, y1 = _bornes(prims)
+        ox = dx - x0
+        for pr in prims:
+            if pr[0] == "rect":
+                _, a, b, w, h, st = pr
+                L = calque[st]
+                a += ox
+                line(a, b, a + w, b, L); line(a + w, b, a + w, b + h, L)
+                line(a + w, b + h, a, b + h, L); line(a, b + h, a, b, L)
+            elif pr[0] == "line":
+                _, a, b, a2, b2, st = pr
+                line(a + ox, b, a2 + ox, b2, calque[st])
+            else:
+                k, a, b, txt, taille, anc = pr
+                text(a + ox, b, 40, txt, "COTES", 90 if k == "text_v" else 0)
+        p = calc["position"]
+        text(dx + (x1 - x0) / 2, y1 + 150, 80, f"{p['repere']} - {p['serie']} {p['sens']} {p['figure']} - Qte {p['quantite']}")
+        dx += (x1 - x0) + 1000
+    return ("0\nSECTION\n2\nENTITIES\n"
+            + "\n".join(ents) + "\n0\nENDSEC\n0\nEOF\n")
