@@ -12,7 +12,9 @@ from ffr.position import calculer_position, depuis_bibliotheque  # noqa: E402
 
 def cotes(g):
     s = svg(calculer_position(depuis_bibliotheque(g)))
-    return dict(re.findall(r'data-cote="(\w+)" data-valeur="([\d.]+)"', s)), s
+    c = dict(re.findall(r'data-cote="(\w+)" data-valeur="([\d.]+)"', s))
+    assert {"PLl", "PLh"} <= set(c)                  # passage libre modifiable sur l'élévation
+    return {k: v for k, v in c.items() if not k.startswith("PL")}, s
 
 
 @pytest.mark.parametrize("g,attendues", [
@@ -129,7 +131,12 @@ def test_traverses_dans_documents_et_dxf(tmp_path):
     p["traverses"] = [{"champ": "2", "cote": 900}, {"champ": "1,3", "cote": 1000}]
     c = calculer_position(p)
     s = svg(c)
-    assert s.count("data-traverse=") == 3 and 'data-cote="tr0"' in s and 'data-champ="1,3"' in s
+    assert s.count("data-traverse=") == 3 and 'data-champ="1,3"' in s
+    # chaîne de cotes dans le vitrage : vantail (1 zone) 900 / 1225, fixes « 1,3 » (2 zones) 1000 / 1182
+    segs = re.findall(r'data-cote="(seg\d[bt])" data-valeur="([\d.]+)"', s)
+    assert sorted(segs) == sorted([("seg0b", "900.00"), ("seg0t", "1225.00"), ("seg1b", "1000.00"), ("seg1t", "1182.00"),
+                                   ("seg1b", "1000.00"), ("seg1t", "1182.00")])
+    assert 'data-marge="73.0" data-jeu="48.0"' in s
     assert "TRAVERSE" in dxf([c])
     pr = nouveau_projet("Traverses")
     pr["positions"].append(p)

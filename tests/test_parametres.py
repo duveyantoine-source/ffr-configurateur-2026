@@ -110,3 +110,15 @@ def test_api_remises_mo_archive(client):
     # duplication : remises et réglage conservés
     d = client.post(f"/api/projets/{pr['id']}/dupliquer").get_json()
     assert d["remises_groupes"]["P13"] == 35 and d["chiffrage_mo"] is True
+
+
+def test_recapitulatif_cout_par_reference():
+    a = calculer_affaire(_affaire(remises_groupes={"P13": 35}))
+    c = a["calculs"][0]["cout"]
+    lg = c["lignes"]
+    assert len({x["ref"] for x in lg}) == len(lg)                               # une ligne par référence
+    mat = sum(v for k, v in c["detail"].items() if k in ("profilés", "joints", "quincaillerie", "accessoires"))
+    assert sum(x["total"] for x in lg) == pytest.approx(mat, abs=0.05)
+    p13 = [x for x in lg if x["groupe"] == "P13" and x["brut"]]
+    assert p13 and all(x["remise_pct"] == 35 and x["total"] == pytest.approx(x["brut"] * 0.65, abs=0.01) for x in p13)
+    assert lg[0]["poste"] == "profilés" and lg[0]["unite"] == "m"

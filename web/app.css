@@ -82,8 +82,14 @@ table.t tr.cliquable:hover td { background: #eaf0fb; }
 .badge--warn { background: var(--warn-bg); color: var(--warn); }
 
 /* éditeur de position */
-.editeur { display: grid; grid-template-columns: minmax(320px, 1fr) minmax(420px, 520px); gap: 20px; align-items: start; }
-.apercu { position: sticky; top: 16px; }
+.editeur { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(380px, 1fr); gap: 0 20px; align-items: start;
+  grid-template-areas: "ident typo" "elev typo" "elev class" "elev remp" "elev ." "ferr ferr" "detail detail" "pied pied"; }
+.f-zone { display: contents; }
+.z-ident { grid-area: ident; } .z-typo { grid-area: typo; } .z-elev { grid-area: elev; margin-bottom: 12px; }
+.z-class { grid-area: class; } .z-remp { grid-area: remp; } .z-ferr { grid-area: ferr; }
+.z-detail { grid-area: detail; } .z-pied { grid-area: pied; }
+.z-ident .champs { grid-template-columns: 2fr 1fr; }
+.ferr-grille { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .apercu .dessin { background: #fff; border: 1px solid var(--border-200); border-radius: var(--radius-md); padding: 12px;
   height: 56vh; display: flex; align-items: center; justify-content: center; }
 .apercu .dessin svg { width: 100%; height: 100%; }
@@ -131,7 +137,7 @@ label.case input { width: auto; }
 .doc span { font-size: 13px; color: var(--muted); flex: 1; }
 .toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: var(--radius-md); z-index: 20; }
 .vide { text-align: center; padding: 48px; color: var(--muted); }
-@media (max-width: 1100px) { .editeur { grid-template-columns: 1fr; } .apercu { position: static; } .app__nav { display: none; } }
+@media (max-width: 1100px) { .editeur { grid-template-columns: 1fr; grid-template-areas: "ident" "typo" "elev" "class" "remp" "ferr" "detail" "pied"; } .ferr-grille { grid-template-columns: 1fr; } .app__nav { display: none; } }
 .grise { opacity: .45; }
 .affaire--archive { opacity: .65; border-style: dashed; }
 /* élévation interactive de l'éditeur */
@@ -153,3 +159,4 @@ details.repliable > fieldset { margin-top: 6px; }
 .dessin rect[data-traverse] { fill: #c3ccd8; }
 .ref-section { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 .ref-section img { width: 30px; height: 30px; object-fit: contain; background: #fff; border: 1px solid var(--border-200); border-radius: 3px; }
+/* éditeur : identification et typologie en bande haute */
