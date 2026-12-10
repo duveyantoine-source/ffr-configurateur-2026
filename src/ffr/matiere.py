@@ -129,6 +129,9 @@ def besoin_matiere(calculs: list[dict], debit: dict, couts: dict) -> dict:
             "alertes": sorted(set(alertes))}
 
 
+ORDRE_POSTES = {"profilés": 0, "joints": 1, "quincaillerie": 2, "accessoires": 3}
+
+
 def cout_revient(calc: dict, couts: dict, taux_chute: dict[str, float]) -> dict:
     """Coût de revient unitaire d'une position : matière nette (+ chute moyenne de l'affaire) + vitrage + main d'œuvre."""
     pos = calc["position"]
@@ -136,12 +139,19 @@ def cout_revient(calc: dict, couts: dict, taux_chute: dict[str, float]) -> dict:
     groupes = {}
     manquants = set()
 
-    def compter(ref, cle, quantite):
-        """Ajoute la ligne au détail (prix net) et au cumul de son groupe de remise (brut / net)."""
+    par_ref = {}
+
+    def compter(ref, cle, quantite, unite="pce"):
+        """Ajoute la ligne au détail (prix net), au récapitulatif par référence et au cumul de son groupe de remise."""
         a = cat.article(ref)
         brut = float(a["prix"]) * quantite if a.get("prix") is not None else 0.0
         net = brut * facteur_remise(ref, couts)
         det[cle] += net
+        r = par_ref.setdefault(ref, {"ref": ref, "designation": a.get("designation") or "", "poste": cle,
+                                     "unite": unite, "quantite": 0.0, "prix_tarif": a.get("prix"),
+                                     "groupe": groupe_remise(ref), "remise_pct": round((1 - facteur_remise(ref, couts)) * 100, 2),
+                                     "brut": 0.0, "total": 0.0})
+        r["quantite"] += quantite; r["brut"] += brut; r["total"] += net
         g = groupes.setdefault(groupe_remise(ref), {"brut": 0.0, "net": 0.0, "refs": set()})
         g["brut"] += brut; g["net"] += net; g["refs"].add(ref)
         return a.get("prix")
@@ -151,9 +161,9 @@ def cout_revient(calc: dict, couts: dict, taux_chute: dict[str, float]) -> dict:
         pu = 0.0
         if x["cat"] in ("profile", "parclose"):
             t = taux_chute.get(x["ref"], 0.1)
-            pu = compter(x["ref"], "profilés", x["longueur"] / 1000 * q / max(1e-6, 1 - t))
+            pu = compter(x["ref"], "profilés", x["longueur"] / 1000 * q / max(1e-6, 1 - t), "m")
         elif x["cat"] == "joint":
-            pu = compter(x["ref"], "joints", (x.get("metres") or 0) * (x.get("mult") or 1))
+            pu = compter(x["ref"], "joints", (x.get("metres") or 0) * (x.get("mult") or 1), "m")
         elif x["cat"] in ("ferrure", "accessoire"):
             pu = compter(x["ref"], "quincaillerie" if x["cat"] == "ferrure" else "accessoires", q)
         elif x["cat"] == "vitrage":
@@ -171,6 +181,9 @@ def cout_revient(calc: dict, couts: dict, taux_chute: dict[str, float]) -> dict:
     return {"detail": {k: round(v, 2) for k, v in det.items()}, "heures": round(h, 2),
             "cout_revient": round(cr, 2), "prix_unitaire": round(pv, 2), "prix_total": round(pv * pos["quantite"], 2),
             "prix_manquants": sorted(manquants),
+            "lignes": sorted(({**r, "quantite": round(r["quantite"], 3), "brut": round(r["brut"], 2),
+                               "total": round(r["total"], 2)} for r in par_ref.values()),
+                             key=lambda r: (ORDRE_POSTES.get(r["poste"], 9), -r["total"])),
             "groupes": {g: {"brut": round(v["brut"], 2), "net": round(v["net"], 2), "refs": sorted(v["refs"])}
                         for g, v in sorted(groupes.items())}}
 

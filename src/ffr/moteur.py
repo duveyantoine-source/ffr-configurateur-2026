@@ -74,6 +74,16 @@ def hauteur_champ(g, cid, p, serie):
     return p["Hv"] + JEU_H[serie]                    # fixe latéral (hauteur de la zone porte)
 
 
+def geometrie_traverse(g, cid, p, serie):
+    """(hauteur du champ, retrait du vitrage côté cadre, demi-jeu vitrage / axe de traverse) en mm, ou None."""
+    Hc = hauteur_champ(g, cid, p, serie)
+    vh = next((e for e in g["pieces"] if e["champ"] == cid and e["cat"] == "vitrage_h" and "coefs" in e), None)
+    if not Hc or not vh:
+        return None
+    m = (Hc - round(_lin(vh, p))) / 2
+    return Hc, m, max(5.0, m - (FACE_CADRE - FACE_TRAVERSE / 2))
+
+
 def _appliquer_traverses(champs, traverses, g, p, serie, alertes):
     """Scinde le vitrage des champs portant une traverse horizontale intermédiaire.
 

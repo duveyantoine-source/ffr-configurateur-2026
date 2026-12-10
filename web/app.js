@@ -398,10 +398,12 @@ async function vueEditeur(pid, posid) {
       <h1 id="titre-pos">${esc(p.repere)}</h1></div>
       <div class="barre">${prec ? `<a class="btn btn--off" href="#/affaire/${pid}/position/${prec.id}">← ${esc(prec.repere)}</a>` : ""}
         ${suiv ? `<a class="btn btn--off" href="#/affaire/${pid}/position/${suiv.id}">${esc(suiv.repere)} →</a>` : ""}</div></div>
+    <form class="edit-haut" id="f-haut" autocomplete="off"></form>
     <div class="editeur">
       <div class="apercu"><div class="dessin" id="dessin"></div>
+        <p class="aide" style="margin:6px 0 0">Cliquez sur une cote (en bleu) pour la modifier, passage libre compris. Survolez un vitrage pour y ajouter une traverse.</p>
         <div class="kpis" id="kpis"></div>
-        <div class="onglets" id="o-pos">${["nomenclature:Nomenclature", "controles:Contrôles", "cout:Coût"].map((o, j) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${j ? "" : "actif"}">${l}</button>`; }).join("")}</div>
+        <div class="onglets" id="o-pos">${["controles:Contrôles", "cout:Coût", "nomenclature:Nomenclature"].map((o, j) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${j ? "" : "actif"}">${l}</button>`; }).join("")}</div>
         <div id="detail"></div></div>
       <form id="f-pos" autocomplete="off"></form>
     </div>`;
@@ -438,26 +440,16 @@ function rendreFormulaire() {
   const refsPresentes = etat.calc ? [...new Set(Object.values(etat.calc.champs).flat().filter((x) => x.ref && ["ferrure", "accessoire", "joint"].includes(x.cat)).map((x) => x.ref_standard || x.ref))] : [];
   const sans = new Set(p.sans || []);
   const artOpts = Object.entries(CAT.articles).map(([k, a]) => `<option value="${esc(k)}">${esc(a.designation || "")}</option>`).join("");
-  $("#f-pos").innerHTML = `
+  $("#f-haut").innerHTML = `
     <fieldset><legend>Identification</legend><div class="champs">
       <label class="c">Repère<input name="repere" value="${esc(p.repere)}"></label>
       <label class="c">Quantité<input name="quantite" type="number" min="1" step="1" value="${p.quantite}"></label></div></fieldset>
-    <fieldset><legend>Typologie</legend><div class="champs">
+    <fieldset><legend>Typologie</legend><div class="champs champs--3">
       <label class="c">Série<select name="serie">${options(Object.entries(CAT.series).map(([k, v]) => [k, v]), p.serie)}</select></label>
       <label class="c">Sens d'ouverture<select name="sens">${options(Object.entries(CAT.sens), p.sens)}</select></label>
-      <label class="c large">Figure<select name="figure">${options(figs, p.figure)}</select></label></div>
-      <p class="aide">Changer de série, de sens ou de figure recharge les cotes standard de la bibliothèque.</p></fieldset>
-    <details class="repliable" id="det-dim" ${memo.get("ffr:dim-replie") === "1" ? "" : "open"}><summary>Dimensions (mm) — également modifiables en cliquant sur les cotes de l'élévation</summary><fieldset><div class="champs champs--3">
-      <label class="c">Largeur hors tout<input name="W" type="number" step="0.5" value="${p.W}"></label>
-      <label class="c">Hauteur hors tout<input name="H" type="number" step="0.5" value="${p.H}"></label>
-      <label class="c">Hauteur vantail${lies.has("Hv") ? " (liée)" : ""}<input name="Hv" type="number" step="0.5" value="${p.Hv}" ${lies.has("Hv") ? "disabled" : ""}></label>
-      <label class="c">Vantail de service${lies.has("Wv") && f.nb_vantaux === 1 ? " (lié)" : ""}<input name="Wvs" type="number" step="0.5" value="${p.Wvs}" ${lies.has("Wv") && f.nb_vantaux === 1 ? "disabled" : ""}></label>
-      <label class="c">Semi-fixe${f.nb_vantaux === 1 ? " (—)" : lies.has("Wv") ? " (lié)" : ""}<input name="Wvf" type="number" step="0.5" value="${p.Wvf}" ${f.nb_vantaux === 1 || lies.has("Wv") ? "disabled" : ""}></label>
-      <div></div>
-      <label class="c">Passage libre largeur<input id="pl-l" type="number" step="1" value="${etat.calc ? Math.round(etat.calc.passage_libre.largeur) : ""}"></label>
-      <label class="c">Passage libre hauteur<input id="pl-h" type="number" step="1" value="${etat.calc ? Math.round(etat.calc.passage_libre.hauteur) : ""}"></label>
-      <div class="aide" id="pl-info" style="align-self:end"></div></div>
-      <p class="aide">${lies.size ? "Sans fixe latéral / sans imposte, les cotes de vantail découlent des cotes hors tout. " : ""}Passage libre et cotes sont liés dans les deux sens : modifier la largeur / hauteur hors tout met à jour le passage libre, saisir un passage libre recalcule le vantail et le hors tout.</p></fieldset></details>
+      <label class="c">Figure<select name="figure">${options(figs, p.figure)}</select></label></div>
+      <p class="aide">Changer de série, de sens ou de figure recharge les cotes standard de la bibliothèque.</p></fieldset>`;
+  $("#f-pos").innerHTML = `
     <fieldset><legend>Ouverture et ferrage</legend><div class="champs">
       <label class="c">Sens DIN<select name="din">${options([["G", "DIN G (gauche)"], ["D", "DIN D (droite)"]], p.din)}</select></label>
       <label class="c">Paumelles par vantail<select name="paumelles">${options([[3, "3 (par défaut)"], [2, "2"]], p.paumelles)}</select></label></div></fieldset>
@@ -502,8 +494,9 @@ function rendreFormulaire() {
 }
 
 function brancherFormulaire() {
-  const form = $("#f-pos"), p = etat.edition;
-  form.oninput = form.onchange = (e) => {
+  const p = etat.edition;
+  // un seul gestionnaire pour la bande haute (identification, typologie) et les paramètres
+  $("#f-haut").oninput = $("#f-haut").onchange = $("#f-pos").oninput = $("#f-pos").onchange = (e) => {
     const t = e.target; if (!t.name && !t.dataset.sans && !t.dataset.aj) return;
     if (e.type === "input" && t.tagName === "SELECT") return;
     const n = t.name || "";
@@ -533,9 +526,6 @@ function brancherFormulaire() {
     if (n === "repere") $("#titre-pos").textContent = t.value;
     marquer(n === "din");
   };
-  $("#det-dim").ontoggle = (e) => memo.set("ffr:dim-replie", e.target.open ? "0" : "1");
-  $("#pl-l").onchange = (e) => appliquerPL("l", Number(e.target.value));
-  $("#pl-h").onchange = (e) => appliquerPL("h", Number(e.target.value));
   $("#aj-plus").onclick = () => { p.ajouts = [...(p.ajouts || []), { ref: "", qte: 1 }]; rendreFormulaire(); };
   $$("[data-aj-suppr]").forEach((b) => b.onclick = () => { p.ajouts.splice(+b.dataset.ajSuppr, 1); marquer(true); });
   $("#b-sauver").onclick = () => sauver();
@@ -563,7 +553,7 @@ function appliquerPL(axe, v) {
 }
 
 /* ---------------------------------------------------- cotes éditables directement sur l'élévation */
-const LIB_COTES = { tr: "cote de la traverse (axe, depuis le bas du champ)", W: "largeur hors tout", H: "hauteur hors tout", Hv: "hauteur vantail", Himp: "hauteur imposte",
+const LIB_COTES = { seg: "hauteur entre traverses (axe) / bord du champ", PLl: "passage libre largeur", PLh: "passage libre hauteur", W: "largeur hors tout", H: "hauteur hors tout", Hv: "hauteur vantail", Himp: "hauteur imposte",
   Wvs: "largeur vantail de service", Wvf: "largeur semi-fixe", fixe_g: "largeur fixe latéral gauche", fixe_d: "largeur fixe latéral droit" };
 
 function brancherElevation() {
@@ -572,7 +562,7 @@ function brancherElevation() {
     const k = t.dataset.cote;
     t.classList.add("cote-edit"); if (t.dataset.liee) t.classList.add("cote-liee");
     const ti = document.createElementNS("http://www.w3.org/2000/svg", "title");
-    ti.textContent = `${LIB_COTES[k] || LIB_COTES[k.replace(/\d+$/, "")] || k} — cliquer pour modifier` + (t.dataset.liee ? " (cote liée : le hors tout suit)" : "")
+    ti.textContent = `${LIB_COTES[k] || LIB_COTES[k.replace(/\d+[bt]?$/, "")] || k} — cliquer pour modifier` + (t.dataset.liee ? " (cote liée : le hors tout suit)" : "")
       + (k.startsWith("fixe") && CAT.figures[etat.edition.figure].fixes_lateraux === 2 ? " (les deux fixes restent symétriques)" : "");
     t.appendChild(ti);
     t.onclick = (e) => { e.stopPropagation(); editerCote(t, k, Number(t.dataset.valeur)); };
@@ -586,26 +576,39 @@ function brancherTraverses(svg) {
   $$(".btn-traverse, .suppr-traverse", dessin).forEach((x) => x.remove());
   const plus = document.createElement("button");
   plus.type = "button"; plus.className = "btn-traverse"; plus.textContent = "+ traverse"; plus.hidden = true;
-  plus.title = "Ajouter une traverse horizontale intermédiaire dans ce champ (cote modifiable ensuite sur l'élévation)";
+  plus.title = "Ajouter une traverse horizontale au milieu de ce vitrage (cotes modifiables ensuite sur l'élévation)";
   dessin.appendChild(plus);
   const zones = $$("rect.zone-champ", svg);
-  let courante = null;
+  let courante = null, cible = null;
+  // volumes de vitrage du champ (mm depuis le bas du champ) : retrait côté cadre, demi-jeu de part et d'autre des traverses
+  const volumes = (z) => {
+    const hc = Number(z.dataset.hauteur), m = Number(z.dataset.marge || 0), j = Number(z.dataset.jeu || 0);
+    const cs = (etat.edition.traverses || []).filter((t) => t.champ === z.dataset.champ).map((t) => t.cote ?? hc / 2).sort((a, b) => a - b);
+    const out = []; let lo = m;
+    for (const c of cs) { out.push([lo, c - j]); lo = c + j; }
+    out.push([lo, hc - m]); return out;
+  };
   dessin.onmousemove = (e) => {
     if (e.target === plus) return;
     const z = zones.find((r) => { const b = r.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; });
-    if (!z) { plus.hidden = true; courante = null; return; }
-    if (z === courante && !plus.hidden) return;
-    courante = z;
-    const bd = dessin.getBoundingClientRect(), b = z.getBoundingClientRect();
-    plus.style.left = (b.left - bd.left + b.width / 2) + "px"; plus.style.top = (b.top - bd.top + Math.min(b.height * 0.25, 40)) + "px";
+    if (!z) { plus.hidden = true; courante = cible = null; return; }
+    const b = z.getBoundingClientRect(), hc = Number(z.dataset.hauteur);
+    const y = (b.bottom - e.clientY) / b.height * hc;
+    const vols = volumes(z), v = vols.find(([lo, hi]) => y <= hi) || vols[vols.length - 1];
+    if (z === courante && cible === v[0] && !plus.hidden) return;
+    courante = z; cible = v[0];
+    const milieu = (v[0] + v[1]) / 2, bd = dessin.getBoundingClientRect();
+    plus.dataset.cote = Math.round(milieu);
+    plus.style.left = (b.left - bd.left + b.width / 2) + "px";
+    plus.style.top = (b.bottom - bd.top - milieu / hc * b.height - 12) + "px";
     plus.hidden = false;
   };
-  dessin.onmouseleave = () => { plus.hidden = true; courante = null; };
+  dessin.onmouseleave = () => { plus.hidden = true; courante = cible = null; };
   plus.onclick = (e) => {
     e.stopPropagation(); if (!courante) return;
-    const hc = Number(courante.dataset.hauteur), p = etat.edition;
-    p.traverses = [...(p.traverses || []), { champ: courante.dataset.champ, cote: Math.round(hc / 2) }];
-    plus.hidden = true; toast(`Traverse ajoutée (champ ${courante.dataset.champ}, cote ${Math.round(hc / 2)} mm)`); marquer(true);
+    const p = etat.edition, cote = Number(plus.dataset.cote);
+    p.traverses = [...(p.traverses || []), { champ: courante.dataset.champ, cote }];
+    plus.hidden = true; toast(`Traverse ajoutée au milieu du vitrage (cote ${cote} mm depuis le bas du champ)`); marquer(true);
   };
   // bouton × au bout de chaque traverse dessinée
   const bd = dessin.getBoundingClientRect();
@@ -651,7 +654,13 @@ function appliquerCote(k, v, actuelle) {
   else if (k === "H") p.H = v;
   else if (k === "Himp") p.H += d;
   else if (k === "fixe_g" || k === "fixe_d") p.W += d * f.fixes_lateraux;
-  else if (k.startsWith("tr")) { p.traverses[+k.slice(2)].cote = v; toast(`traverse : cote ${nb(v, 1)} mm depuis le bas du champ`); return marquer(true); }
+  else if (/^seg\d+[bt]$/.test(k)) {
+    // chaîne de cotes du vitrage : segment sous la traverse i (b) ou au-dessus de la dernière (t)
+    const t = p.traverses[+k.slice(3, -1)];
+    t.cote = Math.round(((t.cote ?? 0) + (k.endsWith("b") ? d : -d)) * 10) / 10;
+    toast(`traverse : ${nb(t.cote, 1)} mm depuis le bas du champ`); return marquer(true);
+  }
+  else if (k === "PLl" || k === "PLh") return appliquerPL(k === "PLl" ? "l" : "h", v);
   else if (k === "Hv") { if (lies.has("Hv")) p.H += d; else p.Hv = v; }
   else if (k === "Wvs" || k === "Wvf") {
     if (lies.has("Wv") && f.nb_vantaux === 1) p.W += d;
@@ -679,13 +688,6 @@ async function recalculer() {
     etat.edition.vitrage.epaisseur = c.position.vitrage.epaisseur;
     $("#dessin").innerHTML = c.svg;
     brancherElevation();
-    $("#pl-info").textContent = c.figure.nb_vantaux === 2 ? `vantail de service : PL ${nb(c.passage_libre.largeur_service)}` : "";
-    // passage libre affiché en permanence (valeur calculée), sauf pendant la saisie
-    [["#pl-l", c.passage_libre.largeur], ["#pl-h", c.passage_libre.hauteur]].forEach(([sel, v]) => {
-      const i = $(sel); if (i && document.activeElement !== i) i.value = Math.round(v);
-    });
-    // cotes du formulaire synchronisées avec la normalisation (cotes liées) et l'édition sur l'élévation
-    ["W", "H", "Hv", "Wvs", "Wvf"].forEach((k) => { const i = $(`#f-pos [name=${k}]`); if (i && document.activeElement !== i) i.value = c.position[k]; });
     $("#kpis").innerHTML = `<div class="kpi"><b>${nb(c.poids.total_kg, 0)} kg</b><span>poids (vitrage ${nb(c.poids.remplissages_kg, 0)} kg)</span></div>
       <div class="kpi"><b>${eur(c.cout.cout_revient)}</b><span>coût de revient U</span></div>
       <div class="kpi"><b>${eur(c.cout.prix_unitaire)}</b><span>prix de vente U</span></div>
@@ -699,7 +701,7 @@ async function recalculer() {
 
 function rendreDetail() {
   const c = etat.calc; if (!c) return;
-  const o = $("#o-pos button.actif")?.dataset.o || "nomenclature";
+  const o = $("#o-pos button.actif")?.dataset.o || "controles";
   if (o === "controles") {
     $("#detail").innerHTML = (c.alertes.length ? c.alertes.map((a) => `<div class="alerte">${esc(a)}</div>`).join("") : `<div class="ok">Aucune alerte : abaque paumelles et demi-périmètre des fixes respectés.</div>`)
       + `<p class="aide">Contrôles : poids du vantail vs abaque paumelles 907.662 (PDF320_0003, remplissage ${nb(c.masse_vitrage_m2, 1)} kg/m²), demi-périmètre des vitrages de fixe ≤ 5 m, cohérence pack / paumelles.</p>`;
@@ -711,7 +713,16 @@ function rendreDetail() {
       <tfoot><tr><td>Coût de revient unitaire (${nb(c.cout.heures, 1)} h)</td><td class="n">${eur(c.cout.cout_revient)}</td></tr>
       <tr><td>Prix de vente unitaire</td><td class="n">${eur(c.cout.prix_unitaire)}</td></tr>
       <tr><td>Total position (× ${c.position.quantite})</td><td class="n">${eur(c.cout.prix_total)}</td></tr></tfoot></table>
-      ${c.cout.prix_manquants.length ? `<div class="alerte">Prix manquants (comptés à 0) : ${c.cout.prix_manquants.map(esc).join(", ")}</div>` : ""}`;
+      ${c.cout.prix_manquants.length ? `<div class="alerte">Prix manquants (comptés à 0) : ${c.cout.prix_manquants.map(esc).join(", ")}</div>` : ""}
+      <h3>Récapitulatif chiffré par référence</h3>
+      <table class="t"><thead><tr><th>Référence</th><th>Désignation</th><th>Poste</th><th class="n">Quantité</th><th class="n">Prix tarif</th><th class="n">Remise</th><th class="n">Total net</th></tr></thead>
+      <tbody>${(c.cout.lignes || []).map((l) => `<tr><td>${lienRef(l.ref, l.poste === "profilés")}</td><td>${esc(l.designation)}</td><td class="aide">${esc(l.poste)}</td>
+        <td class="n">${nb(l.quantite, l.unite === "m" ? 2 : 0)} ${l.unite}</td><td class="n">${eur(l.prix_tarif)}</td>
+        <td class="n">${l.remise_pct ? nb(l.remise_pct, 1) + " %" : "—"}</td><td class="n">${eur(l.total)}</td></tr>`).join("")}
+        ${d.vitrage ? `<tr><td>—</td><td>Remplissages</td><td class="aide">vitrage</td><td></td><td></td><td></td><td class="n">${eur(d.vitrage)}</td></tr>` : ""}
+        ${d["main d'œuvre"] ? `<tr><td>—</td><td>Main d'œuvre (${nb(c.cout.heures, 1)} h)</td><td class="aide">main d'œuvre</td><td></td><td></td><td></td><td class="n">${eur(d["main d'œuvre"])}</td></tr>` : ""}</tbody>
+      <tfoot><tr><td colspan="6">Coût de revient unitaire</td><td class="n">${eur(c.cout.cout_revient)}</td></tr></tfoot></table>
+      <p class="aide">Profilés : mètres nets majorés du taux de chute du débit de l'affaire. Prix tarif : Masterlist FR 2026 / tarif complémentaire FFR.</p>`;
     return;
   }
   const titres = { dormant: "Dormant", porte: "Porte", fixe: "Fixe" };

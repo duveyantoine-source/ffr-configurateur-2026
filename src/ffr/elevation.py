@@ -39,6 +39,16 @@ def _ids_champs(calc: dict) -> dict:
     return out
 
 
+def _geo_traverses(calc: dict) -> dict:
+    from .moteur import geometrie_traverse
+    p = calc["position"]
+    g = cat.gabarits().get(f"{p['serie']}|{p['sens']}|{p['figure']}")
+    if not g:
+        return {}
+    cids = {e["champ"] for e in g["pieces"] if e["cat"] == "vitrage_h"}
+    return {cid: geometrie_traverse(g, cid, p, p["serie"]) for cid in cids}
+
+
 def geometrie(calc: dict) -> dict:
     p, f = calc["position"], calc["figure"]
     W, H, Hv, Wvs, Wvf = p["W"], p["H"], p["Hv"], p["Wvs"], p["Wvf"]
@@ -102,7 +112,7 @@ def geometrie(calc: dict) -> dict:
             "vantaux": vantaux, "traverses": traverses, "ouverture_vers_lecteur": p["sens"] == "ext",
             "pl": calc["passage_libre"], "Hv": Hv, "fixes": fixes,
             "imposte": (H - zone_h) if f["impostes"] else 0.0, "liens": set(p.get("liens") or []),
-            "traverses_int": list(p.get("traverses") or [])}
+            "traverses_int": list(p.get("traverses") or []), "geo_traverse": _geo_traverses(calc)}
 
 
 # ------------------------------------------------------------------ primitives communes
@@ -132,17 +142,31 @@ def primitives(g: dict):
     # traverses intermédiaires (cote = axe depuis le bas du champ) et zones survolables de l'éditeur
     zones = [(c["x"], c["y"], c["w"], c["h"], c["champ"], FACE_DORMANT / 2 + 10) for c in g["champs"]]
     zones += [(v["x"], v["y"], v["w"], v["h"], v["champ"], FACE_OUVRANT) for v in g["vantaux"]]
-    for i, t in enumerate(g.get("traverses_int") or []):
+    trs = list(g.get("traverses_int") or [])
+    for i, t in enumerate(trs):
         for x, y, w, h, cid, m in zones:
             if cid != t["champ"]:
                 continue
             c = t["cote"] if t.get("cote") is not None else h / 2
             yy = y + min(max(c, 0), h)
             out.append(("rect", x + m, yy - 25, w - 2 * m, 50, "traverse_int", ("tr", i)))
-            out.append(("text", x + w - m - 30, yy + 45, f"{c:.0f}", 0.025, "end", (f"tr{i}", c, False)))
+    # chaîne de cotes verticale dans le vitrage des champs à traverses : bas du champ -> traverses -> haut
+    for x, y, w, h, cid, m in zones:
+        lst = sorted(((t["cote"] if t.get("cote") is not None else h / 2), i) for i, t in enumerate(trs)
+                     if t["champ"] == cid)
+        if not lst:
+            continue
+        xc = x + w - m - 70
+        bas = 0.0
+        for c, i in lst:                         # segment sous la traverse i : le modifier déplace la traverse i
+            out += _cote_v(y + bas, y + c, xc, f"{c - bas:.0f}", (f"seg{i}b", c - bas, False))
+            bas = c
+        c, i = lst[-1]                           # dernier segment : le modifier déplace la traverse du haut
+        out += _cote_v(y + c, y + h, xc, f"{h - c:.0f}", (f"seg{i}t", h - c, False))
+    geo = g.get("geo_traverse") or {}
     for x, y, w, h, cid, m in zones:
         if cid:
-            out.append(("zone", x, y, w, h, cid, h))
+            out.append(("zone", x, y, w, h, cid, h, geo.get(cid)))
     # cotes (la clé identifie la cote éditable sur l'élévation de l'éditeur de position)
     off = max(W, H) * 0.10
     lies = g.get("liens") or set()
@@ -160,8 +184,15 @@ def primitives(g: dict):
             k = "Wvs" if v["role"] == "service" else "Wvf"
             out += _cote_h(v["x"], v["x"] + v["w"], -off * 0.40, f"{v['w']:.0f}", (k, v["w"], "Wv" in lies))
         pl = g["pl"]
-        out.append(("text", sum(v["x"] + v["w"] / 2 for v in g["vantaux"]) / len(g["vantaux"]), g["Hv"] * 0.28,
-                    f"PL {pl['largeur']:.0f} x {pl['hauteur']:.0f}", 0.035, "middle"))
+        cx = sum(v["x"] + v["w"] / 2 for v in g["vantaux"]) / len(g["vantaux"])
+        # texte PL au milieu du plus grand volume de vitrage du vantail (évite les traverses)
+        cotes = sorted(t["cote"] if t.get("cote") is not None else g["Hv"] / 2 for t in g.get("traverses_int") or []
+                       if t["champ"] == g["vantaux"][0]["champ"])
+        bornes = [0.0] + cotes + [g["Hv"]]
+        lo, hi = max(zip(bornes, bornes[1:]), key=lambda b: b[1] - b[0])
+        ypl = g["Hv"] * 0.28 if not cotes else lo + (hi - lo) * 0.35
+        out.append(("text", cx, ypl, f"PL {pl['largeur']:.0f}", 0.035, "end", ("PLl", pl["largeur"], False)))
+        out.append(("text", cx, ypl, f" x {pl['hauteur']:.0f}", 0.035, "start", ("PLh", pl["hauteur"], False)))
     return out
 
 
@@ -219,9 +250,10 @@ def svg(calc: dict, largeur_px: int | None = None) -> str:
             els.append(f'<rect x="{x:.1f}" y="{-(y + hh):.1f}" width="{max(ww,0):.1f}" height="{max(hh,0):.1f}" '
                        + STYLES_SVG[st].format(w=w, w2=w2, t=t, d=d) + data + "/>")
         elif pr[0] == "zone":
-            _, x, y, ww, hh, cid, hc = pr
+            _, x, y, ww, hh, cid, hc, geo = pr
+            gt = f' data-marge="{geo[1]:.1f}" data-jeu="{geo[2]:.1f}"' if geo else ""
             els.append(f'<rect class="zone-champ" x="{x:.1f}" y="{-(y + hh):.1f}" width="{ww:.1f}" height="{hh:.1f}" '
-                       f'fill="none" pointer-events="none" data-champ="{cid}" data-hauteur="{hc:.1f}"/>')
+                       f'fill="none" pointer-events="none" data-champ="{cid}" data-hauteur="{hc:.1f}"{gt}/>')
         elif pr[0] == "line":
             _, xa, ya, xb, yb, st = pr
             els.append(f'<line x1="{xa:.1f}" y1="{-ya:.1f}" x2="{xb:.1f}" y2="{-yb:.1f}" '
@@ -289,8 +321,8 @@ def dxf(calcs: list[dict]) -> str:
     def line(x1, y1, x2, y2, layer):
         ents.append(f"0\nLINE\n8\n{layer}\n10\n{x1:.2f}\n20\n{y1:.2f}\n30\n0\n11\n{x2:.2f}\n21\n{y2:.2f}\n31\n0")
 
-    def text(x, y, h, s, layer="TEXTE", rot=0):
-        ents.append(f"0\nTEXT\n8\n{layer}\n10\n{x:.2f}\n20\n{y:.2f}\n30\n0\n40\n{h:.1f}\n1\n{s}\n50\n{rot}\n72\n1\n11\n{x:.2f}\n21\n{y:.2f}\n31\n0")
+    def text(x, y, h, s, layer="TEXTE", rot=0, align=1):
+        ents.append(f"0\nTEXT\n8\n{layer}\n10\n{x:.2f}\n20\n{y:.2f}\n30\n0\n40\n{h:.1f}\n1\n{s}\n50\n{rot}\n72\n{align}\n11\n{x:.2f}\n21\n{y:.2f}\n31\n0")
 
     calque = {"dormant": "DORMANT", "dormant_int": "DORMANT", "vantail": "VANTAIL", "verre": "VITRAGE",
               "traverse": "DORMANT", "ouverture": "OUVERTURE", "ouverture_tirets": "OUVERTURE",
@@ -315,7 +347,7 @@ def dxf(calcs: list[dict]) -> str:
                 line(a + ox, b, a2 + ox, b2, calque[st])
             else:
                 k, a, b, txt, taille, anc = pr[:6]
-                text(a + ox, b, 40, txt, "COTES", 90 if k == "text_v" else 0)
+                text(a + ox, b, 40, txt, "COTES", 90 if k == "text_v" else 0, {"start": 0, "end": 2}.get(anc, 1))
         p = calc["position"]
         text(dx + (x1 - x0) / 2, y1 + 150, 80, f"{p['repere']} - {p['serie']} {p['sens']} {p['figure']} - Qte {p['quantite']}")
         dx += (x1 - x0) + 1000
