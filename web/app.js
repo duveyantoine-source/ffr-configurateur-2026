@@ -289,22 +289,47 @@ function ongletDebit(s) {
 
 function ongletParametres(s) {
   const pr = s.projet, c = { ...CAT.couts_defaut, ...pr.couts }, d = pr.debit || {};
-  const champ = (grp, k, l, pas = "0.01") => `<label class="c">${l}<input type="number" step="${pas}" data-g="${grp}" name="${k}" value="${grp === "couts" ? c[k] : d[k]}"></label>`;
-  $("#contenu").innerHTML = `<form id="f-param" style="max-width:760px">
-    <fieldset><legend>Coût de revient et prix</legend><div class="champs champs--3">
+  const actif = !!pr.chiffrage_mo, rg = pr.remises_groupes || {};
+  const champ = (grp, k, l, pas = "0.01") => `<label class="c">${l}<input type="number" step="${pas}" data-g="${grp}" name="${k}" value="${grp === "couts" ? c[k] : d[k]}"${grp === "couts" && !actif ? " disabled" : ""}></label>`;
+  const groupes = s.groupes_remise || [];
+  $("#contenu").innerHTML = `<form id="f-param" style="max-width:860px">
+    <fieldset><legend>Chiffrage main d'œuvre, coefficient et vitrage</legend>
+      <label class="case" style="margin-bottom:10px"><input type="checkbox" id="mo-actif" ${actif ? "checked" : ""}> Activer le chiffrage main d'œuvre / coefficient / vitrage</label>
+      <div class="champs champs--3 ${actif ? "" : "grise"}" id="bloc-mo">
       ${champ("couts", "taux_horaire", "Taux horaire atelier (€/h)")}${champ("couts", "coef_vente", "Coefficient de vente")}
       ${champ("couts", "remise_matiere_pct", "Remise matière (%)")}${champ("couts", "heures_base_position", "Heures de base / position")}
       ${champ("couts", "heures_par_vantail", "Heures / vantail")}${champ("couts", "heures_par_champ_fixe", "Heures / champ fixe")}
       ${champ("couts", "vitrage_eur_m2", "Vitrage (€/m², 0 = non fourni)")}</div>
-      <p class="aide">Prix matière : Masterlist FR 2026, puis tarif complémentaire FFR 06/2026.</p></fieldset>
+      <p class="aide">${actif ? "Valeurs appliquées au coût de revient et au prix de vente." : "Désactivé : le calcul se fait comme si ces valeurs valaient 0 (coefficient de vente 1, remise matière 0). Les valeurs saisies sont conservées."}
+      Prix matière : Masterlist FR 2026, puis tarif complémentaire FFR 06/2026.</p></fieldset>
+    <fieldset><legend>Remises par groupe d'articles</legend>
+      ${groupes.length ? `<table class="t" id="t-groupes"><thead><tr><th>Groupe de remise</th><th class="n">Articles</th><th class="n">Montant brut</th><th class="n">Remise (%)</th><th class="n">Montant net</th></tr></thead>
+      <tbody>${groupes.map((g) => `<tr><td><b>${esc(g.groupe)}</b><div class="aide" title="${esc(g.articles.join(", "))}">${esc(g.articles.slice(0, 4).join(", "))}${g.articles.length > 4 ? "…" : ""}</div></td>
+        <td class="n">${g.nb_articles}</td><td class="n">${eur(g.brut)}</td>
+        <td class="n"><input type="number" class="remise-grp" data-grp="${esc(g.groupe)}" min="0" max="100" step="0.5" value="${rg[g.groupe] ?? 0}" style="width:90px;text-align:right"></td>
+        <td class="n" data-net="${esc(g.groupe)}">${eur(g.net)}</td></tr>`).join("")}</tbody>
+      <tfoot><tr><td>Total matière des positions</td><td></td><td class="n">${eur(groupes.reduce((a, g) => a + g.brut, 0))}</td><td></td><td class="n" id="net-total">${eur(groupes.reduce((a, g) => a + g.net, 0))}</td></tr></tfoot></table>
+      <p class="aide">Groupes des articles réellement utilisés dans les positions de l'affaire. La remise s'applique ligne par ligne au prix de chaque article (coût de revient, offre, Excel, besoin matière)${actif ? ", après la remise matière globale" : ""}. Montants bruts : matière des positions × quantités, chute de débit incluse.</p>`
+      : `<p class="aide">Aucun article utilisé pour l'instant : ajoutez des positions.</p>`}</fieldset>
     <fieldset><legend>Débit</legend><div class="champs champs--3">
       ${champ("debit", "trait_scie", "Trait de scie (mm)", "0.5")}${champ("debit", "chute_extremite", "Chute d'extrémité (mm)", "1")}
       ${champ("debit", "chute_reutilisable", "Chute réutilisable ≥ (mm)", "10")}</div></fieldset>
     <div class="barre"><button class="btn">Enregistrer les paramètres</button></div></form>`;
+  $("#mo-actif").onchange = (e) => {
+    $$("#bloc-mo input").forEach((i) => (i.disabled = !e.target.checked));
+    $("#bloc-mo").classList.toggle("grise", !e.target.checked);
+  };
+  $$(".remise-grp").forEach((i) => i.oninput = () => {
+    const g = groupes.find((x) => x.groupe === i.dataset.grp), r = Math.min(100, Math.max(0, Number(i.value) || 0));
+    // aperçu : net = brut × (1 - remise globale) × (1 - remise groupe)
+    const glob = $("#mo-actif").checked ? Number($("#bloc-mo [name=remise_matiere_pct]").value) || 0 : 0;
+    $(`[data-net="${CSS.escape(g.groupe)}"]`).textContent = eur(g.brut * (1 - glob / 100) * (1 - r / 100));
+  });
   $("#f-param").onsubmit = async (e) => {
     e.preventDefault();
-    const body = { couts: {}, debit: {} };
-    $$("input", e.target).forEach((i) => (body[i.dataset.g][i.name] = i.value));
+    const body = { couts: {}, debit: {}, chiffrage_mo: $("#mo-actif").checked, remises_groupes: { ...rg } };
+    $$("input[data-g]", e.target).forEach((i) => (body[i.dataset.g][i.name] = i.value));
+    $$(".remise-grp", e.target).forEach((i) => (body.remises_groupes[i.dataset.grp] = Number(i.value) || 0));
     await api(`/projets/${pr.id}`, { method: "PUT", body }); toast("Paramètres enregistrés"); vueAffaire(pr.id);
   };
 }

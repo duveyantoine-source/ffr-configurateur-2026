@@ -204,9 +204,18 @@ def offre(affaire, interne=True):
                                   ("ALIGN", (1, 0), (1, -1), "RIGHT"), ("LINEABOVE", (0, 0), (-1, 0), 0.8, BLEU)]))]
     if interne:
         h += [PageBreak(), Paragraph("Analyse du coût de revient — document interne", S["titre"]),
-              P(f"Taux horaire {eur(affaire['couts']['taux_horaire'])} EUR/h · coefficient de vente "
-                f"{nb(affaire['couts']['coef_vente'], 2)} · remise matière {nb(affaire['couts']['remise_matiere_pct'], 1)} % · "
-                "profilés chiffrés au mètre net majoré du taux de chute du débit optimisé de l'affaire.", "nota")]
+              P((f"Taux horaire {eur(affaire['couts']['taux_horaire'])} EUR/h · coefficient de vente "
+                 f"{nb(affaire['couts']['coef_vente'], 2)} · remise matière {nb(affaire['couts']['remise_matiere_pct'], 1)} % · "
+                 if affaire.get("chiffrage_mo") else
+                 "Chiffrage main d'œuvre / coefficient / vitrage désactivé (coût matière seul, coefficient 1) · ")
+                + "profilés chiffrés au mètre net majoré du taux de chute du débit optimisé de l'affaire.", "nota")]
+        grp = affaire.get("groupes_remise") or []
+        if grp:
+            h += [Paragraph("Remises par groupe d'articles", S["h3"]),
+                  tableau(["Groupe", "Articles", "Brut [EUR]", "Remise", "Net [EUR]"],
+                          [[P(g["groupe"]), P(g["nb_articles"], "petit_d"), P(eur(g["brut"]), "petit_d"),
+                            P(f"{nb(g['remise_pct'], 1)} %", "petit_d"), P(eur(g["net"]), "petit_d")] for g in grp],
+                          [30 * mm, 20 * mm, 30 * mm, 20 * mm, 30 * mm], droites=(1, 2, 3, 4)), Spacer(1, 3 * mm)]
         cles = ["profilés", "joints", "quincaillerie", "accessoires", "vitrage", "main d'œuvre"]
         lg = []
         for c in affaire["calculs"]:

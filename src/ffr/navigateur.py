@@ -9,6 +9,7 @@ import json
 
 from js import localStorage  # type: ignore  # fourni par Pyodide
 
+from .projet import resume_projet
 from .routeur import traiter
 
 PREFIXE = "ffr:projet:"
@@ -30,8 +31,7 @@ class StockageNavigateur:
                 d = json.loads(localStorage.getItem(k))
             except Exception:
                 continue
-            out.append({k2: d.get(k2) for k2 in ("id", "nom", "client", "reference", "modifie_le", "cree_le")}
-                       | {"nb_positions": len(d.get("positions", []))})
+            out.append(resume_projet(d))
         return sorted(out, key=lambda x: x.get("modifie_le") or "", reverse=True)
 
     def lire(self, pid):
