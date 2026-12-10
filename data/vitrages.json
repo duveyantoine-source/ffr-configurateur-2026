@@ -1,0 +1,52 @@
+{
+  "_note": "Abaque épaisseur de remplissage -> parclose + joints de vitrage. Seules les lignes 'export LogiKal' sont validées ; compléter avec l'abaque Forster (à fournir). Les rôles de joints remplacent les références de l'export standard.",
+  "unico": {
+    "defaut": 24,
+    "roles": {
+      "parclose": "901.335F.80",
+      "joint_int": "905.386F.ND",
+      "joint_ext": "985.302F.ND",
+      "pont_feuillure": "986.701F.ND"
+    },
+    "lignes": [
+      {
+        "epaisseur": 24,
+        "parclose": "901.335F.80",
+        "joint_int": "905.386F.ND",
+        "joint_ext": "985.302F.ND",
+        "pont_feuillure": "986.701F.ND",
+        "statut": "validée",
+        "source": "export LogiKal 30/11/2026"
+      }
+    ],
+    "alternatives": {
+      "joint_int": ["905.386F.ND", "905.317F.ND"],
+      "joint_ext": ["985.302F.ND", "905.312F.ND"],
+      "parclose": ["901.335F.80"]
+    }
+  },
+  "presto": {
+    "defaut": 9,
+    "roles": {
+      "parclose": "901.335F.80",
+      "joint_int": "905.317F.ND",
+      "joint_ext": "905.312F.ND"
+    },
+    "lignes": [
+      {
+        "epaisseur": 9,
+        "parclose": "901.335F.80",
+        "joint_int": "905.317F.ND",
+        "joint_ext": "905.312F.ND",
+        "statut": "validée",
+        "source": "export LogiKal 30/11/2026"
+      }
+    ],
+    "alternatives": {
+      "joint_int": ["905.317F.ND", "905.386F.ND"],
+      "joint_ext": ["905.312F.ND", "985.302F.ND"],
+      "parclose": ["901.335F.80"]
+    }
+  },
+  "masse_verre_kg_m2_par_mm": 2.5
+}

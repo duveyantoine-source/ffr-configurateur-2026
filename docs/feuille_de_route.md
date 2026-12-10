@@ -9,14 +9,20 @@
 - [x] Packs de quincaillerie CR2/CR3 Unico
 - [x] Contrôles : abaque paumelles, demi-périmètre des fixes ≤ 5 m
 
+## Fait (v0.2 — application)
+- [x] Interface locale : affaires, bibliothèque, éditeur de position avec aperçu et coût en direct, validation
+- [x] Options : DIN, paumelles 2/3, packs CR2/CR3 / anti-panique, épaisseur de remplissage → parclose et joints, ajouts / retraits
+- [x] Besoin matière (barres, rouleaux optimisés, UV, prix), débit optimisé multi-châssis, coût de revient et offre
+- [x] PDF offre, besoin matière, bons d'atelier, débit, plans ; Excel ; DXF ; liens Docu Portal partout
+
 ## À faire
-1. Analyse matière : cumul multi-châssis, conditionnement (barres, UV, rouleaux optimisés), prix.
-2. Débit optimisé multi-châssis : barres 6 m (3 m seuil/recouvrement Unico), trait de scie 8 mm, chute d'extrémité 40 mm,
-   chute réutilisable ≥ 600 mm ; comparaison avec les débits LogiKal.
-3. Offre de prix par position.
-4. Bons d'atelier au format FFR (PDF), plans d'élévation (sections DXF `DXF sans lettre.zip`, 985.321 absent).
-5. Contrôles : abaque paumelles (poids vantail via poids/m Masterlist), demi-périmètre fixes ≤ 5 m, limites de figures.
-6. Interface (phase 1 locale, 5 utilisateurs).
+1. Abaque vitrage complet (épaisseurs → parclose, joints, pont de feuillure) dans `data/vitrages.json`.
+2. Format Excel cible (gabarit à fournir) → adapter `src/ffr/excel.py`.
+3. Packs feu (EI30/60/90) et règles de compatibilité PV.
+4. Hauteur de feuillure exacte pour les packs (aujourd'hui : hauteur vantail).
+5. Coupes de profils dans les plans (sections DXF `sources/dxf/`), comparaison débit avec LogiKal.
+6. Temps de fabrication réels pour le coût de revient (aujourd'hui : forfait heures / vantail / fixe).
+7. Phase 2 : Supabase (stockage, auth) + Vercel.
 
 ## Questions ouvertes
 - Abaque paumelles : nombre de paumelles auquel correspond le tableau (hypothèse : 2). Les packs CR prévoient 2 paumelles.

@@ -1,0 +1,522 @@
+/* soft FFR — interface (vanilla JS, sans build) */
+"use strict";
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nb = (x, d = 0) => (x == null || x === "" || isNaN(x)) ? "" : Number(x).toLocaleString("fr-FR", { minimumFractionDigits: d, maximumFractionDigits: d });
+const eur = (x) => x == null ? "—" : nb(x, 2) + " €";
+
+let CAT = null;
+const etat = { affaire: null, synthese: null, edition: null, calc: null, onglet: "positions", sale: false };
+
+async function api(chemin, opts = {}) {
+  const r = await fetch("/api" + chemin, {
+    headers: { "Content-Type": "application/json" }, ...opts,
+    body: opts.body && typeof opts.body !== "string" ? JSON.stringify(opts.body) : opts.body,
+  });
+  if (r.status === 204) return null;
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.erreur || r.statusText);
+  return d;
+}
+
+function toast(msg) {
+  const t = $("#toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), 2500);
+}
+
+function lienRef(ref) {
+  if (!ref) return "";
+  return `<a class="ref" href="${esc(CAT.docuportal_base + ref)}" target="_blank" rel="noopener" title="Ouvrir dans Docu Portal">${esc(ref)}</a>`;
+}
+
+/* ------------------------------------------------------------------ routeur */
+window.addEventListener("hashchange", route);
+window.addEventListener("beforeunload", (e) => { if (etat.sale) { e.preventDefault(); e.returnValue = ""; } });
+
+async function demarrer() {
+  CAT = await api("/catalogue");
+  const logo = await fetch("assets/logo-forster.svg").then((r) => r.text()).catch(() => "forster");
+  $("#logo").innerHTML = logo.replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, "");
+  route();
+}
+
+async function route() {
+  const h = location.hash.replace(/^#\/?/, "").split("/");
+  try {
+    if (h[0] === "affaire" && h[2] === "position") return await vueEditeur(h[1], h[3]);
+    if (h[0] === "affaire") return await vueAffaire(h[1]);
+    return await vueAffaires();
+  } catch (e) {
+    $("#vue").innerHTML = `<div class="carte"><h2>Erreur</h2><p>${esc(e.message)}</p><a class="btn" href="#/">Retour aux affaires</a></div>`;
+  }
+}
+
+function navAffaire(pr) {
+  $("#nav-affaire").innerHTML = pr ? `
+    <a class="nav__lien actif" href="#/affaire/${pr.id}">${esc(pr.nom)}</a>
+    ${pr.positions.map((p) => `<a class="nav__lien nav__sous" href="#/affaire/${pr.id}/position/${p.id}">${esc(p.repere)}</a>`).join("")}` : "";
+  $$("[data-nav]").forEach((a) => a.classList.toggle("actif", !pr));
+}
+
+/* ------------------------------------------------------------------ affaires */
+async function vueAffaires() {
+  etat.affaire = null; navAffaire(null);
+  const lst = await api("/projets");
+  $("#vue").innerHTML = `
+    <div class="entete"><div><div class="overline">soft FFR</div><h1>Affaires</h1>
+      <div class="muted">Créez une affaire, ajoutez des positions depuis la bibliothèque, sortez les documents.</div></div>
+      <button class="btn" id="nouvelle">+ Nouvelle affaire</button></div>
+    ${lst.length ? `<div class="grille grille--affaires">${lst.map((a) => `
+      <div class="carte affaire" data-id="${a.id}">
+        <h3>${esc(a.nom)}</h3>
+        <div class="muted">${esc(a.client || "—")}${a.reference ? " · " + esc(a.reference) : ""}</div>
+        <div style="margin-top:10px" class="barre"><span class="badge">${a.nb_positions} position${a.nb_positions > 1 ? "s" : ""}</span>
+        <span class="aide">modifiée le ${esc((a.modifie_le || "").replace("T", " à ").slice(0, 18))}</span></div>
+      </div>`).join("")}</div>` : `<div class="carte vide">Aucune affaire pour l'instant.</div>`}`;
+  $$(".affaire").forEach((el) => el.onclick = () => (location.hash = `#/affaire/${el.dataset.id}`));
+  $("#nouvelle").onclick = () => modaleAffaire();
+}
+
+function modaleAffaire(pr) {
+  const m = $("#modale"); m.className = "modale modale--petite"; m.hidden = false;
+  m.innerHTML = `<div class="modale__boite"><div class="modale__tete"><h3 style="margin:0">${pr ? "Informations de l'affaire" : "Nouvelle affaire"}</h3></div>
+    <form class="modale__corps champs" id="f-aff">
+      <label class="c large">Nom de l'affaire<input name="nom" required value="${esc(pr?.nom || "")}"></label>
+      <label class="c">Client<input name="client" value="${esc(pr?.client || "")}"></label>
+      <label class="c">Référence<input name="reference" value="${esc(pr?.reference || "")}"></label>
+      <label class="c large">Chargé d'études<input name="charge_etudes" value="${esc(pr?.charge_etudes || "")}"></label>
+      <div class="barre large" style="grid-column:1/-1;justify-content:flex-end">
+        <button type="button" class="btn btn--off" id="annuler">Annuler</button><button class="btn">${pr ? "Enregistrer" : "Créer"}</button></div>
+    </form></div>`;
+  $("#annuler").onclick = fermerModale;
+  $("#f-aff").onsubmit = async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    if (pr) { await api(`/projets/${pr.id}`, { method: "PUT", body: d }); fermerModale(); route(); }
+    else { const n = await api("/projets", { method: "POST", body: d }); fermerModale(); location.hash = `#/affaire/${n.id}`; }
+  };
+  $("input", m).focus();
+}
+function fermerModale() { $("#modale").hidden = true; $("#modale").innerHTML = ""; }
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#modale").hidden) fermerModale(); });
+
+/* ------------------------------------------------------------------ affaire */
+async function vueAffaire(id) {
+  etat.sale = false;
+  const s = await api(`/projets/${id}/synthese`);
+  etat.affaire = s.projet; etat.synthese = s; navAffaire(s.projet);
+  const pr = s.projet;
+  $("#vue").innerHTML = `
+    <div class="entete"><div><div class="overline">Affaire${pr.reference ? " · " + esc(pr.reference) : ""}</div>
+      <h1>${esc(pr.nom)}</h1><div class="muted">${esc(pr.client || "Client non renseigné")}${pr.charge_etudes ? " · " + esc(pr.charge_etudes) : ""}</div></div>
+      <div class="barre"><button class="btn btn--off" id="infos">Modifier</button>
+        <button class="btn btn--off" id="dupl-aff">Dupliquer</button>
+        <button class="btn btn--danger" id="suppr-aff">Supprimer</button>
+        <button class="btn" id="ajout">+ Position depuis la bibliothèque</button></div></div>
+    <div class="onglets">${["positions:Positions", "documents:Documents", "matiere:Besoin matière", "debit:Débit", "parametres:Paramètres"]
+      .map((o) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${etat.onglet === k ? "actif" : ""}">${l}</button>`; }).join("")}</div>
+    <div id="contenu"></div>`;
+  $("#infos").onclick = () => modaleAffaire(pr);
+  $("#ajout").onclick = () => modaleBibliotheque(pr.id);
+  $("#dupl-aff").onclick = async () => { const n = await api(`/projets/${pr.id}/dupliquer`, { method: "POST" }); location.hash = `#/affaire/${n.id}`; };
+  $("#suppr-aff").onclick = async () => {
+    if (!confirm(`Supprimer définitivement l'affaire « ${pr.nom} » et ses ${pr.positions.length} positions ?`)) return;
+    await api(`/projets/${pr.id}`, { method: "DELETE" }); location.hash = "#/";
+  };
+  $$(".onglets button").forEach((b) => b.onclick = () => { etat.onglet = b.dataset.o; vueAffaire(id); });
+  ({ positions: ongletPositions, documents: ongletDocuments, matiere: ongletMatiere, debit: ongletDebit, parametres: ongletParametres })[etat.onglet](s);
+}
+
+function resumeOptions(p, c) {
+  const pk = p.pack && p.pack !== "standard" ? (CAT.packs.find((x) => x.id === p.pack)?.titre || p.pack) : "quincaillerie standard";
+  return `DIN ${p.din} · ${p.paumelles} paum. · ${esc(pk)} · vitrage ${p.vitrage.epaisseur} mm`;
+}
+
+function ongletPositions(s) {
+  const pr = s.projet;
+  if (!s.positions.length && !s.erreurs.length) {
+    $("#contenu").innerHTML = `<div class="carte vide"><p>Aucune position.</p><button class="btn" id="ajout2">+ Ajouter une position depuis la bibliothèque</button></div>`;
+    $("#ajout2").onclick = () => modaleBibliotheque(pr.id); return;
+  }
+  $("#contenu").innerHTML = `
+    ${s.erreurs.map((e) => `<div class="alerte">Position ${esc(e.repere)} non calculable : ${esc(e.erreur)}</div>`).join("")}
+    <table class="t"><thead><tr><th></th><th>Repère</th><th class="n">Qté</th><th>Série / figure</th><th>Dimensions</th><th>Options</th>
+      <th>Statut</th><th class="n">Coût revient U</th><th class="n">Prix U</th><th class="n">Total</th><th></th></tr></thead>
+    <tbody>${s.positions.map((c) => { const p = c.position; return `
+      <tr class="cliquable" data-id="${p.id}">
+        <td><div class="vignette">${c.svg}</div></td>
+        <td><b>${esc(p.repere)}</b></td><td class="n">${p.quantite}</td>
+        <td>${esc(p.serie)} · ${p.sens === "int" ? "Int" : "Ext"} ${esc(p.figure)}<div class="aide">${esc(c.figure.libelle)}</div></td>
+        <td>${nb(p.W)} × ${nb(p.H)}<div class="aide">PL ${nb(c.passage_libre.largeur)} × ${nb(c.passage_libre.hauteur)}</div></td>
+        <td class="aide">${resumeOptions(p, c)}</td>
+        <td>${p.statut === "validée" ? '<span class="badge badge--ok">validée</span>' : '<span class="badge">brouillon</span>'}
+          ${c.alertes.length ? `<span class="badge badge--warn" title="${esc(c.alertes.join("\n"))}">${c.alertes.length} alerte${c.alertes.length > 1 ? "s" : ""}</span>` : ""}</td>
+        <td class="n">${eur(c.cout.cout_revient)}</td><td class="n">${eur(c.cout.prix_unitaire)}</td><td class="n"><b>${eur(c.cout.prix_total)}</b></td>
+        <td><div class="barre" style="flex-wrap:nowrap">
+          <button class="btn btn--off btn--petit" data-a="haut" title="Monter">↑</button>
+          <button class="btn btn--off btn--petit" data-a="dupl" title="Dupliquer">Dupliquer</button>
+          <button class="btn btn--danger btn--petit" data-a="suppr" title="Supprimer">✕</button></div></td>
+      </tr>`; }).join("")}</tbody>
+    <tfoot><tr><td colspan="7">Total affaire (${s.positions.reduce((a, c) => a + c.position.quantite, 0)} châssis)</td>
+      <td class="n">${eur(s.total_cout_revient)}</td><td></td><td class="n">${eur(s.total_offre)}</td><td></td></tr></tfoot></table>
+    <p class="aide">Cliquez sur une position pour l'ouvrir. Le coût de revient intègre le taux de chute du débit optimisé global de l'affaire.</p>`;
+  $$("tr.cliquable").forEach((tr) => tr.onclick = async (e) => {
+    const a = e.target.closest("[data-a]")?.dataset.a; const id = tr.dataset.id;
+    if (!a) return (location.hash = `#/affaire/${pr.id}/position/${id}`);
+    e.stopPropagation();
+    if (a === "dupl") { await api(`/projets/${pr.id}/positions/${id}/dupliquer`, { method: "POST" }); toast("Position dupliquée"); }
+    if (a === "suppr") { if (!confirm("Supprimer cette position ?")) return; await api(`/projets/${pr.id}/positions/${id}`, { method: "DELETE" }); }
+    if (a === "haut") {
+      const ids = pr.positions.map((p) => p.id); const i = ids.indexOf(id); if (i <= 0) return;
+      [ids[i - 1], ids[i]] = [ids[i], ids[i - 1]]; await api(`/projets/${pr.id}`, { method: "PUT", body: { ordre: ids } });
+    }
+    vueAffaire(pr.id);
+  });
+}
+
+function ongletDocuments(s) {
+  const id = s.projet.id;
+  const docs = [
+    ["offre", "Offre de prix", "Positions, vues extérieures, descriptions et prix. Annexe interne : coût de revient détaillé."],
+    ["offre&interne=0", "Offre client (sans annexe)", "Même offre sans l'analyse du coût de revient."],
+    ["matiere", "Besoin matière", "Profilés en barres (débit optimisé), joints en rouleaux optimisés, quincaillerie en UV, prix."],
+    ["bons", "Bons d'atelier", "Par position et par champ : profilés, coupes, parcloses, vitrages, ferrures, joints."],
+    ["debit", "Débit optimisé", "Optimisation globale multi-châssis, barres dessinées, chutes réutilisables."],
+    ["plans", "Plans — élévations", "Élévation vue extérieure cotée, ferrures et remplissages, une page par position."],
+  ];
+  const blocs = docs.map(([k, t, d]) => {
+    const [doc, q] = k.split("&");
+    return `<div class="doc"><b>${t}</b><span>${d}</span><div class="barre">
+      <a class="btn btn--petit" target="_blank" href="/api/projets/${id}/documents/${doc}${q ? "?" + q : ""}">Ouvrir le PDF</a>
+      <a class="btn btn--off btn--petit" href="/api/projets/${id}/documents/${doc}?telecharger=1${q ? "&" + q : ""}">Télécharger</a></div></div>`;
+  }).join("");
+  $("#contenu").innerHTML = `
+    ${s.positions.some((c) => c.position.statut !== "validée") ? `<div class="alerte">Certaines positions ne sont pas validées : les documents les incluent quand même.</div>` : ""}
+    <div class="docs">${blocs}
+      <div class="doc"><b>Excel de l'affaire</b><span>Positions, nomenclature, besoin matière et débit (format provisoire, en attente du gabarit cible).</span>
+        <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/excel">Télécharger .xlsx</a></div></div>
+      <div class="doc"><b>Élévations DXF</b><span>Toutes les positions côte à côte, calques DORMANT / VANTAIL / VITRAGE / COTES.</span>
+        <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/dxf">Télécharger .dxf</a></div></div>
+      <div class="doc" style="border-color:var(--brand-blue)"><b>Dossier complet</b><span>Les 5 PDF + Excel + DXF dans une archive.</span>
+        <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/dossier">Télécharger .zip</a></div></div>
+    </div>`;
+}
+
+function ongletMatiere(s) {
+  const m = s.matiere;
+  const sec = Object.entries(m.sections).filter(([, v]) => v.length).map(([k, v]) => `
+    <h3>${k}</h3><table class="t"><thead><tr><th>Conditionnement</th><th>Référence</th><th>Désignation</th><th class="n">Nécessaire</th><th class="n">Prix U</th><th class="n">Total</th></tr></thead>
+    <tbody>${v.map((x) => `<tr><td>${esc(x.conditionnement)}</td><td>${lienRef(x.ref)}</td><td>${esc(x.designation)}</td>
+      <td class="n">${nb(x.necessaire, 2)} ${x.unite}</td><td class="n">${eur(x.prix_unitaire)}</td><td class="n">${eur(x.total)}</td></tr>`).join("")}</tbody>
+    <tfoot><tr><td colspan="5">Somme ${k.toLowerCase()}</td><td class="n">${eur(m.totaux[k])}</td></tr></tfoot></table>`).join("");
+  $("#contenu").innerHTML = `${m.alertes.map((a) => `<div class="alerte">${esc(a)}</div>`).join("")}
+    <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin:0 0 8px"><div class="kpi"><b>${eur(m.total)}</b><span>achat matière conditionnée HT</span></div>
+    <div class="kpi"><b>${nb(m.surface_vitrage, 2)} m²</b><span>remplissages</span></div><div class="kpi"><b>${eur(s.total_offre)}</b><span>total offre HT</span></div></div>${sec}`;
+}
+
+function ongletDebit(s) {
+  $("#contenu").innerHTML = `<table class="t"><thead><tr><th>Référence</th><th>Désignation</th><th class="n">Barres</th><th class="n">Pièces</th>
+    <th class="n">Nécessaire</th><th class="n">Chute</th><th>Chutes réutilisables (mm)</th></tr></thead>
+    <tbody>${s.debit.map((d) => `<tr><td>${lienRef(d.ref)}</td><td>${esc(d.designation)}</td><td class="n">${d.nb_barres} × ${nb(d.longueur_barre)}</td>
+      <td class="n">${d.nb_pieces}</td><td class="n">${nb(d.metres_necessaires, 2)} m</td><td class="n">${nb(d.taux_chute * 100, 1)} %</td>
+      <td class="aide">${d.chutes_restantes.map((x) => nb(x)).join(", ") || "—"}</td></tr>`).join("")}</tbody></table>
+    <p class="aide">Plan de coupe détaillé : onglet Documents → Débit optimisé. Paramètres (trait de scie, chutes) : onglet Paramètres.</p>`;
+}
+
+function ongletParametres(s) {
+  const pr = s.projet, c = { ...CAT.couts_defaut, ...pr.couts }, d = pr.debit || {};
+  const champ = (grp, k, l, pas = "0.01") => `<label class="c">${l}<input type="number" step="${pas}" data-g="${grp}" name="${k}" value="${grp === "couts" ? c[k] : d[k]}"></label>`;
+  $("#contenu").innerHTML = `<form id="f-param" style="max-width:760px">
+    <fieldset><legend>Coût de revient et prix</legend><div class="champs champs--3">
+      ${champ("couts", "taux_horaire", "Taux horaire atelier (€/h)")}${champ("couts", "coef_vente", "Coefficient de vente")}
+      ${champ("couts", "remise_matiere_pct", "Remise matière (%)")}${champ("couts", "heures_base_position", "Heures de base / position")}
+      ${champ("couts", "heures_par_vantail", "Heures / vantail")}${champ("couts", "heures_par_champ_fixe", "Heures / champ fixe")}
+      ${champ("couts", "vitrage_eur_m2", "Vitrage (€/m², 0 = non fourni)")}</div>
+      <p class="aide">Prix matière : Masterlist FR 2026, puis tarif complémentaire FFR 06/2026.</p></fieldset>
+    <fieldset><legend>Débit</legend><div class="champs champs--3">
+      ${champ("debit", "trait_scie", "Trait de scie (mm)", "0.5")}${champ("debit", "chute_extremite", "Chute d'extrémité (mm)", "1")}
+      ${champ("debit", "chute_reutilisable", "Chute réutilisable ≥ (mm)", "10")}</div></fieldset>
+    <div class="barre"><button class="btn">Enregistrer les paramètres</button></div></form>`;
+  $("#f-param").onsubmit = async (e) => {
+    e.preventDefault();
+    const body = { couts: {}, debit: {} };
+    $$("input", e.target).forEach((i) => (body[i.dataset.g][i.name] = i.value));
+    await api(`/projets/${pr.id}`, { method: "PUT", body }); toast("Paramètres enregistrés"); vueAffaire(pr.id);
+  };
+}
+
+/* ------------------------------------------------------------------ bibliothèque */
+function modaleBibliotheque(pid) {
+  const m = $("#modale"); m.className = "modale"; m.hidden = false;
+  m.innerHTML = `<div class="modale__boite"><div class="modale__tete"><h3 style="margin:0">Bibliothèque de positions</h3>
+      <div class="filtres">
+        <select id="b-serie"><option value="">Toutes séries</option>${Object.entries(CAT.series).map(([k]) => `<option value="${k}">${k}</option>`).join("")}</select>
+        <select id="b-sens"><option value="">Int. et ext.</option><option value="int">Ouverture intérieure</option><option value="ext">Ouverture extérieure</option></select>
+        <select id="b-vtx"><option value="">1 ou 2 vantaux</option><option value="1">1 vantail</option><option value="2">2 vantaux</option></select>
+        <button class="btn btn--off" id="b-fermer">Fermer</button></div></div>
+    <div class="modale__corps"><div class="biblio" id="b-grille"></div></div></div>`;
+  const rendre = () => {
+    const s = $("#b-serie").value, se = $("#b-sens").value, v = $("#b-vtx").value;
+    const lst = CAT.bibliotheque.filter((e) => (!s || e.serie === s) && (!se || e.sens === se) && (!v || e.nb_vantaux == v));
+    $("#b-grille").innerHTML = lst.map((e) => `<div class="biblio__item" data-id="${esc(e.id)}">
+      <img loading="lazy" src="/api/bibliotheque/${encodeURIComponent(e.id).replace(/%7C/g, "|")}.svg" alt="">
+      <b>${esc(e.serie)} · ${e.sens === "int" ? "Int" : "Ext"} ${esc(e.figure)}</b><span>${esc(e.libelle)}</span>
+      <span>${nb(e.W)} × ${nb(e.H)}</span></div>`).join("");
+    $$(".biblio__item").forEach((el) => el.onclick = async () => {
+      const pos = await api(`/projets/${pid}/positions`, { method: "POST", body: { bibliotheque: el.dataset.id } });
+      fermerModale(); location.hash = `#/affaire/${pid}/position/${pos.id}`;
+    });
+  };
+  ["#b-serie", "#b-sens", "#b-vtx"].forEach((s) => ($(s).onchange = rendre));
+  $("#b-fermer").onclick = fermerModale;
+  rendre();
+}
+
+/* ------------------------------------------------------------------ éditeur de position */
+async function vueEditeur(pid, posid) {
+  const pr = await api(`/projets/${pid}`);
+  etat.affaire = pr; navAffaire(pr);
+  const p = pr.positions.find((x) => x.id === posid);
+  if (!p) throw new Error("position introuvable");
+  etat.edition = JSON.parse(JSON.stringify(p)); etat.sale = false;
+  const i = pr.positions.indexOf(p), prec = pr.positions[i - 1], suiv = pr.positions[i + 1];
+  $("#vue").innerHTML = `
+    <div class="entete"><div><div class="overline"><a href="#/affaire/${pid}">${esc(pr.nom)}</a> · position ${i + 1} / ${pr.positions.length}</div>
+      <h1 id="titre-pos">${esc(p.repere)}</h1></div>
+      <div class="barre">${prec ? `<a class="btn btn--off" href="#/affaire/${pid}/position/${prec.id}">← ${esc(prec.repere)}</a>` : ""}
+        ${suiv ? `<a class="btn btn--off" href="#/affaire/${pid}/position/${suiv.id}">${esc(suiv.repere)} →</a>` : ""}</div></div>
+    <div class="editeur">
+      <div class="apercu"><div class="dessin" id="dessin"></div>
+        <div class="kpis" id="kpis"></div>
+        <div class="onglets" id="o-pos">${["nomenclature:Nomenclature", "controles:Contrôles", "cout:Coût"].map((o, j) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${j ? "" : "actif"}">${l}</button>`; }).join("")}</div>
+        <div id="detail"></div></div>
+      <form id="f-pos" autocomplete="off"></form>
+    </div>`;
+  rendreFormulaire();
+  $$("#o-pos button").forEach((b) => b.onclick = () => { $$("#o-pos button").forEach((x) => x.classList.toggle("actif", x === b)); rendreDetail(); });
+  await recalculer();
+}
+
+function options(lst, val) {
+  return lst.map((o) => { const [v, l] = Array.isArray(o) ? o : [o, o]; return `<option value="${esc(v)}" ${String(v) === String(val) ? "selected" : ""}>${esc(l)}</option>`; }).join("");
+}
+
+function packsFiltres(p) {
+  const f = CAT.figures[p.figure], cl = p.classement || {};
+  return CAT.packs.filter((k) => {
+    const c = k.criteres;
+    if (!(c["Série"] || []).includes(p.serie[0].toUpperCase() + p.serie.slice(1))) return false;
+    if (f.nb_vantaux === 2 && !k.deux_vantaux) return false;
+    if (cl.effraction && !(c.Classement || []).includes(cl.effraction)) return false;
+    if (cl.antipanique && !(c["Type de sortie"] || []).some((s) => !s.startsWith("Sans"))) return false;
+    if (cl.verrouillage && !(c["Type de verrouillage"] || []).includes(cl.verrouillage)) return false;
+    if (cl.controle_acces && !(c["Contrôle d'acces"] || []).includes(cl.controle_acces)) return false;
+    return true;
+  });
+}
+
+function rendreFormulaire() {
+  const p = etat.edition, f = CAT.figures[p.figure], vt = CAT.vitrages[p.serie];
+  const lies = new Set(p.liens || []);
+  const figs = Object.entries(CAT.figures).map(([k, v]) => [k, `${k} — ${v.libelle}`]);
+  const pk = packsFiltres(p);
+  const cl = p.classement || {};
+  const ep = vt.epaisseurs.includes(Number(p.vitrage.epaisseur)) ? p.vitrage.epaisseur : "autre";
+  const refsPresentes = etat.calc ? [...new Set(Object.values(etat.calc.champs).flat().filter((x) => x.ref && ["ferrure", "accessoire", "joint"].includes(x.cat)).map((x) => x.ref_standard || x.ref))] : [];
+  const sans = new Set(p.sans || []);
+  const artOpts = Object.entries(CAT.articles).map(([k, a]) => `<option value="${esc(k)}">${esc(a.designation || "")}</option>`).join("");
+  $("#f-pos").innerHTML = `
+    <fieldset><legend>Identification</legend><div class="champs">
+      <label class="c">Repère<input name="repere" value="${esc(p.repere)}"></label>
+      <label class="c">Quantité<input name="quantite" type="number" min="1" step="1" value="${p.quantite}"></label></div></fieldset>
+    <fieldset><legend>Typologie</legend><div class="champs">
+      <label class="c">Série<select name="serie">${options(Object.entries(CAT.series).map(([k, v]) => [k, v]), p.serie)}</select></label>
+      <label class="c">Sens d'ouverture<select name="sens">${options(Object.entries(CAT.sens), p.sens)}</select></label>
+      <label class="c large">Figure<select name="figure">${options(figs, p.figure)}</select></label></div>
+      <p class="aide">Changer de série, de sens ou de figure recharge les cotes standard de la bibliothèque.</p></fieldset>
+    <fieldset><legend>Dimensions (mm)</legend><div class="champs champs--3">
+      <label class="c">Largeur hors tout<input name="W" type="number" step="0.5" value="${p.W}"></label>
+      <label class="c">Hauteur hors tout<input name="H" type="number" step="0.5" value="${p.H}"></label>
+      <label class="c">Hauteur vantail${lies.has("Hv") ? " (liée)" : ""}<input name="Hv" type="number" step="0.5" value="${p.Hv}" ${lies.has("Hv") ? "disabled" : ""}></label>
+      <label class="c">Vantail de service${lies.has("Wv") && f.nb_vantaux === 1 ? " (lié)" : ""}<input name="Wvs" type="number" step="0.5" value="${p.Wvs}" ${lies.has("Wv") && f.nb_vantaux === 1 ? "disabled" : ""}></label>
+      <label class="c">Semi-fixe${f.nb_vantaux === 1 ? " (—)" : lies.has("Wv") ? " (lié)" : ""}<input name="Wvf" type="number" step="0.5" value="${p.Wvf}" ${f.nb_vantaux === 1 || lies.has("Wv") ? "disabled" : ""}></label>
+      <div></div>
+      <label class="c">Passage libre largeur<input id="pl-l" type="number" step="1" placeholder="saisir pour recalculer"></label>
+      <label class="c">Passage libre hauteur<input id="pl-h" type="number" step="1" placeholder="saisir pour recalculer"></label>
+      <div class="aide" id="pl-info" style="align-self:end"></div></div>
+      <p class="aide">${lies.size ? "Sans fixe latéral / sans imposte, les cotes de vantail découlent des cotes hors tout. " : ""}Saisir un passage libre recalcule les cotes du vantail et du châssis.</p></fieldset>
+    <fieldset><legend>Ouverture et ferrage</legend><div class="champs">
+      <label class="c">Sens DIN<select name="din">${options([["G", "DIN G (gauche)"], ["D", "DIN D (droite)"]], p.din)}</select></label>
+      <label class="c">Paumelles par vantail<select name="paumelles">${options([[3, "3 (par défaut)"], [2, "2"]], p.paumelles)}</select></label></div></fieldset>
+    <fieldset><legend>Classements et quincaillerie</legend><div class="champs">
+      <label class="c">Effraction<select name="cl.effraction">${options(CAT.classements.effraction.map((x) => [x, x || "aucun"]), cl.effraction)}</select></label>
+      <label class="c">Feu<select name="cl.feu">${options(CAT.classements.feu.map((x) => [x, x || "aucun"]), cl.feu)}</select></label>
+      <label class="c">Verrouillage<select name="cl.verrouillage">${options([["", "indifférent"], ["Mecanique", "mécanique"], ["Automatique", "automatique"]], cl.verrouillage || "")}</select></label>
+      <label class="c">Contrôle d'accès<select name="cl.controle_acces">${options([["", "indifférent"], ["Oui", "oui"], ["Non", "non"]], cl.controle_acces || "")}</select></label>
+      <label class="case large"><input type="checkbox" name="cl.antipanique" ${cl.antipanique ? "checked" : ""}> Sortie anti-panique</label>
+      <label class="c large">Pack de quincaillerie<select name="pack">${options([["standard", "Standard (serrure de la figure)"], ...pk.map((k) => [k.id, k.titre])], p.pack)}</select></label></div>
+      ${cl.feu ? `<div class="alerte">Aucun pack feu dans la base pour l'instant : la compatibilité ${esc(cl.feu)} n'est pas contrôlée.</div>` : ""}
+      ${(cl.effraction || cl.antipanique) && !pk.length ? `<div class="alerte">Aucun pack ne correspond à ces critères pour cette série / figure.</div>` : ""}
+      ${(cl.effraction || cl.antipanique) && p.pack === "standard" && pk.length ? `<div class="alerte">Classement demandé : choisissez un pack (${pk.length} compatible${pk.length > 1 ? "s" : ""}).</div>` : ""}
+      <div class="aide" id="pack-desc">${esc((CAT.packs.find((k) => k.id === p.pack)?.descriptif || []).join(" · "))}</div></fieldset>
+    <fieldset><legend>Remplissage, parcloses et joints</legend><div class="champs">
+      <label class="c">Épaisseur (abaque ${esc(p.serie)})<select name="vt.ep">${options([...vt.epaisseurs.map((e) => [e, e + " mm"]), ["autre", "autre…"]], ep)}</select></label>
+      <label class="c">Épaisseur libre (mm)<input name="vt.epaisseur" type="number" step="0.5" value="${p.vitrage.epaisseur}" ${ep === "autre" ? "" : "disabled"}></label>
+      <label class="c">Description du remplissage<input name="vt.description" value="${esc(p.vitrage.description || "")}"></label>
+      <label class="c">Masse surfacique (kg/m²)<input name="vt.masse_m2" type="number" step="0.5" value="${p.vitrage.masse_m2 ?? ""}" placeholder="${nb(2.5 * p.vitrage.epaisseur, 1)} (2,5 × ép.)"></label>
+      <label class="c">Parclose<select name="vt.parclose">${options([["", "selon abaque"], ...vt.alternatives.parclose.map((r) => [r, r])], p.vitrage.parclose || "")}</select></label>
+      <label class="c">Joint de vitrage intérieur<select name="vt.joint_int">${options([["", "selon abaque"], ...vt.alternatives.joint_int.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_int || "")}</select></label>
+      <label class="c large">Joint de vitrage extérieur<select name="vt.joint_ext">${options([["", "selon abaque"], ...vt.alternatives.joint_ext.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_ext || "")}</select></label></div>
+      <p class="aide">Abaque épaisseur → parclose / joints : data/vitrages.json (seule la ligne de l'export LogiKal est renseignée, à compléter).</p></fieldset>
+    <fieldset><legend>Articles</legend>
+      ${refsPresentes.length ? `<div class="aide">Décocher pour retirer de la position :</div><div class="champs" style="margin:6px 0 10px">${refsPresentes.map((r) => `
+        <label class="case"><input type="checkbox" data-sans="${esc(r)}" ${sans.has(r) ? "" : "checked"}> ${esc(r)} <span class="aide">${esc((CAT.articles[r]?.designation || "").slice(0, 34))}</span></label>`).join("")}</div>` : ""}
+      ${[...sans].filter((r) => !refsPresentes.includes(r)).map((r) => `<label class="case"><input type="checkbox" data-sans="${esc(r)}"> ${esc(r)} (retiré)</label>`).join("")}
+      <div class="aide">Ajouts manuels :</div>
+      <div id="ajouts">${(p.ajouts || []).map((a, j) => `<div class="champs champs--3" style="margin-top:6px">
+        <input list="dl-art" data-aj="${j}" data-k="ref" value="${esc(a.ref)}" placeholder="référence">
+        <input type="number" step="1" min="0" data-aj="${j}" data-k="qte" value="${a.qte ?? 1}">
+        <button type="button" class="btn btn--danger btn--petit" data-aj-suppr="${j}">Retirer</button></div>`).join("")}</div>
+      <datalist id="dl-art">${artOpts}</datalist>
+      <button type="button" class="btn btn--off btn--petit" id="aj-plus" style="margin-top:8px">+ Ajouter un article</button></fieldset>
+    <fieldset><legend>Notes</legend><textarea name="notes" rows="2">${esc(p.notes || "")}</textarea></fieldset>
+    <div class="pied-edit"><span class="aide" id="etat-sauv" style="margin-right:auto;align-self:center"></span>
+      <button type="button" class="btn btn--danger" id="b-suppr">Supprimer</button>
+      <button type="button" class="btn btn--off" id="b-annuler">Retour à l'affaire</button>
+      <button type="button" class="btn btn--off" id="b-sauver">Enregistrer</button>
+      <button type="button" class="btn btn--vert" id="b-valider">Valider la position</button></div>`;
+  brancherFormulaire();
+}
+
+function brancherFormulaire() {
+  const form = $("#f-pos"), p = etat.edition;
+  form.oninput = form.onchange = (e) => {
+    const t = e.target; if (!t.name && !t.dataset.sans && !t.dataset.aj) return;
+    if (e.type === "input" && t.tagName === "SELECT") return;
+    const n = t.name || "";
+    if (["serie", "sens", "figure"].includes(n)) {
+      if (e.type !== "change") return;
+      p[n] = t.value;
+      const b = CAT.bibliotheque.find((x) => x.serie === p.serie && x.sens === p.sens && x.figure === p.figure);
+      if (b) Object.assign(p, { W: b.W, H: b.H, Hv: b.Hv, Wvs: b.Wvs, Wvf: b.Wvf, din: null, pack: "standard" });
+      p.vitrage.epaisseur = null; p.vitrage.parclose = p.vitrage.joint_int = p.vitrage.joint_ext = null;
+      return marquer(true);
+    }
+    if (n.startsWith("cl.")) {
+      p.classement = p.classement || {}; const k = n.slice(3);
+      p.classement[k] = t.type === "checkbox" ? t.checked : t.value;
+      if (e.type === "change") return marquer(true);
+      return marquer();
+    }
+    if (n === "vt.ep") { if (t.value !== "autre") p.vitrage.epaisseur = Number(t.value); return marquer(true); }
+    if (n.startsWith("vt.")) { p.vitrage[n.slice(3)] = t.type === "number" ? (t.value === "" ? null : Number(t.value)) : (t.value || null); return marquer(e.type === "change" && t.tagName === "SELECT"); }
+    if (t.dataset.sans) {
+      const s = new Set(p.sans || []); t.checked ? s.delete(t.dataset.sans) : s.add(t.dataset.sans); p.sans = [...s]; return marquer();
+    }
+    if (t.dataset.aj) { const a = p.ajouts[+t.dataset.aj]; a[t.dataset.k] = t.dataset.k === "qte" ? Number(t.value) : t.value; return marquer(); }
+    if (["W", "H", "Hv", "Wvs", "Wvf", "quantite", "paumelles"].includes(n)) p[n] = Number(t.value);
+    else if (n === "pack") { p.pack = t.value; return marquer(true); }
+    else if (n) p[n] = t.value;
+    if (n === "repere") $("#titre-pos").textContent = t.value;
+    marquer(n === "din");
+  };
+  $("#pl-l").onchange = (e) => appliquerPL("l", Number(e.target.value));
+  $("#pl-h").onchange = (e) => appliquerPL("h", Number(e.target.value));
+  $("#aj-plus").onclick = () => { p.ajouts = [...(p.ajouts || []), { ref: "", qte: 1 }]; rendreFormulaire(); };
+  $$("[data-aj-suppr]").forEach((b) => b.onclick = () => { p.ajouts.splice(+b.dataset.ajSuppr, 1); marquer(true); });
+  $("#b-sauver").onclick = () => sauver();
+  $("#b-valider").onclick = async () => { p.statut = "validée"; await sauver(); location.hash = `#/affaire/${etat.affaire.id}`; };
+  $("#b-annuler").onclick = () => { if (etat.sale && !confirm("Abandonner les modifications non enregistrées ?")) return; etat.sale = false; location.hash = `#/affaire/${etat.affaire.id}`; };
+  $("#b-suppr").onclick = async () => {
+    if (!confirm(`Supprimer la position ${p.repere} ?`)) return;
+    await api(`/projets/${etat.affaire.id}/positions/${p.id}`, { method: "DELETE" }); etat.sale = false; location.hash = `#/affaire/${etat.affaire.id}`;
+  };
+}
+
+function appliquerPL(axe, v) {
+  if (!v) return;
+  const p = etat.edition, f = CAT.figures[p.figure], jeu = p.serie === "unico" ? { w: 90, h: 57 } : { w: 80, h: 50 };
+  const d1 = p.serie === "unico" ? 103 : 93, d2 = p.serie === "unico" ? 186 : 156, dh = p.serie === "unico" ? 25 : 20;
+  const lies = new Set(p.liens || []);
+  if (axe === "l") {
+    if (f.nb_vantaux === 1) { const old = p.Wvs; p.Wvs = v + d1; if (lies.has("Wv")) p.W = p.Wvs + jeu.w; else p.W += p.Wvs - old; }
+    else { const tot = v + d2, old = p.Wvs + p.Wvf, r = p.Wvs / old; p.Wvs = Math.round(tot * r * 2) / 2; p.Wvf = tot - p.Wvs; if (lies.has("Wv")) p.W = tot + jeu.w; else p.W += tot - old; }
+  } else {
+    const old = p.Hv; p.Hv = v + dh;
+    if (lies.has("Hv")) p.H = p.Hv + jeu.h; else p.H += p.Hv - old;
+  }
+  marquer(true);
+}
+
+let _timer = null;
+function marquer(rerendre = false) {
+  etat.sale = true; $("#etat-sauv").textContent = "modifications non enregistrées";
+  clearTimeout(_timer);
+  _timer = setTimeout(async () => { await recalculer(); if (rerendre) { rendreFormulaire(); $("#etat-sauv").textContent = "modifications non enregistrées"; } }, rerendre ? 0 : 280);
+}
+
+async function recalculer() {
+  try {
+    const c = await api(`/projets/${etat.affaire.id}/calcul-position`, { method: "POST", body: etat.edition });
+    const premier = !etat.calc || etat.calc.position.id !== c.position.id;
+    etat.calc = c;
+    // la normalisation serveur fait foi pour les cotes liées et les valeurs par défaut
+    ["W", "H", "Hv", "Wvs", "Wvf", "din", "liens"].forEach((k) => (etat.edition[k] = c.position[k]));
+    etat.edition.vitrage.epaisseur = c.position.vitrage.epaisseur;
+    ["Hv", "Wvs", "Wvf"].forEach((k) => { const i = $(`#f-pos [name=${k}]`); if (i && i.disabled) i.value = c.position[k]; });
+    $("#dessin").innerHTML = c.svg;
+    $("#pl-info").textContent = `PL actuel ${nb(c.passage_libre.largeur)} × ${nb(c.passage_libre.hauteur)}`;
+    $("#kpis").innerHTML = `<div class="kpi"><b>${nb(c.poids.total_kg, 0)} kg</b><span>poids (vitrage ${nb(c.poids.remplissages_kg, 0)} kg)</span></div>
+      <div class="kpi"><b>${eur(c.cout.cout_revient)}</b><span>coût de revient U</span></div>
+      <div class="kpi"><b>${eur(c.cout.prix_unitaire)}</b><span>prix de vente U</span></div>
+      <div class="kpi"><b style="color:${c.alertes.length ? "var(--warn)" : "var(--hl-green)"}">${c.alertes.length}</b><span>alerte${c.alertes.length > 1 ? "s" : ""}</span></div>`;
+    rendreDetail();
+    if (premier) rendreFormulaire();
+  } catch (e) {
+    $("#detail").innerHTML = `<div class="alerte">Calcul impossible : ${esc(e.message)}</div>`;
+  }
+}
+
+function rendreDetail() {
+  const c = etat.calc; if (!c) return;
+  const o = $("#o-pos button.actif")?.dataset.o || "nomenclature";
+  if (o === "controles") {
+    $("#detail").innerHTML = (c.alertes.length ? c.alertes.map((a) => `<div class="alerte">${esc(a)}</div>`).join("") : `<div class="ok">Aucune alerte : abaque paumelles et demi-périmètre des fixes respectés.</div>`)
+      + `<p class="aide">Contrôles : poids du vantail vs abaque paumelles 907.662 (PDF320_0003, remplissage ${nb(c.masse_vitrage_m2, 1)} kg/m²), demi-périmètre des vitrages de fixe ≤ 5 m, cohérence pack / paumelles.</p>`;
+    return;
+  }
+  if (o === "cout") {
+    const d = c.cout.detail;
+    $("#detail").innerHTML = `<table class="t"><tbody>${Object.entries(d).map(([k, v]) => `<tr><td>${esc(k)}</td><td class="n">${eur(v)}</td></tr>`).join("")}</tbody>
+      <tfoot><tr><td>Coût de revient unitaire (${nb(c.cout.heures, 1)} h)</td><td class="n">${eur(c.cout.cout_revient)}</td></tr>
+      <tr><td>Prix de vente unitaire</td><td class="n">${eur(c.cout.prix_unitaire)}</td></tr>
+      <tr><td>Total position (× ${c.position.quantite})</td><td class="n">${eur(c.cout.prix_total)}</td></tr></tfoot></table>
+      ${c.cout.prix_manquants.length ? `<div class="alerte">Prix manquants (comptés à 0) : ${c.cout.prix_manquants.map(esc).join(", ")}</div>` : ""}`;
+    return;
+  }
+  const titres = { dormant: "Dormant", porte: "Porte", fixe: "Fixe" };
+  $("#detail").innerHTML = Object.entries(c.champs).map(([cid, pcs]) => {
+    const t = c.types_champs[cid] || "", mult = Math.max(1, ...pcs.map((x) => x.mult || 1));
+    return `<h3>${titres[t] || t} — champ ${esc(cid)}${mult > 1 ? ` <span class="badge">× ${mult}</span>` : ""}</h3>
+      <table class="t"><thead><tr><th>Qté</th><th>Référence</th><th>Désignation</th><th class="n">Cote</th><th>Coupe / orient.</th></tr></thead><tbody>
+      ${pcs.map((x) => {
+        const q = x.cat === "joint" ? nb(x.metres, 2) + " m" : nb(x.qte || 1);
+        const cote = x.cat === "vitrage" ? `${nb(x.largeur)} × ${nb(x.hauteur)}` : x.longueur != null ? nb(x.longueur, 1) : "";
+        const co = x.coupe ? `${x.coupe.join("°/")}° · ${x.orientation || ""}` : (x.origine || "");
+        const sub = x.ref_standard ? ` <span class="aide" title="remplace ${esc(x.ref_standard)}">(subst.)</span>` : "";
+        return `<tr><td>${q}</td><td>${lienRef(x.ref)}${sub}</td><td>${esc(x.designation)}</td><td class="n">${cote}</td><td class="aide">${esc(co)}</td></tr>`;
+      }).join("")}</tbody></table>`;
+  }).join("");
+}
+
+async function sauver() {
+  const p = etat.edition;
+  const r = await api(`/projets/${etat.affaire.id}/positions/${p.id}`, { method: "PUT", body: p });
+  etat.edition = { ...p, ...r }; etat.sale = false;
+  $("#etat-sauv").textContent = "enregistré"; toast(p.statut === "validée" ? "Position validée" : "Position enregistrée");
+  const pr = await api(`/projets/${etat.affaire.id}`); etat.affaire = pr; navAffaire(pr);
+}
+
+demarrer();
