@@ -219,6 +219,8 @@ def _bornes(prims):
             xs += [pr[1], pr[3]]; ys += [pr[2], pr[4]]
         elif pr[0] == "repere":
             xs += [pr[1], pr[3], pr[5]]; ys += [pr[2], pr[4], pr[6]]
+        elif pr[0] == "trait_coupe":
+            xs += [pr[1], pr[3]]; ys += [pr[2], pr[4]]
         else:
             xs.append(pr[1]); ys.append(pr[2])
     return min(xs), min(ys), max(xs), max(ys)
@@ -304,13 +306,26 @@ def svg(calc: dict, largeur_px: int | None = None, coupes: bool = False) -> str:
             + "".join(els) + "</svg>")
 
 
-def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float, coupes: bool = False):
-    """Dessine l'élévation dans le rectangle (x, y, w, h) d'un canvas reportlab (points)."""
+def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float, coupes: bool = False, extra=None):
+    """Dessine l'élévation dans le rectangle (x, y, w, h) d'un canvas reportlab (points) ; renvoie l'échelle (pt/mm).
+
+    extra : primitives ajoutées (ex. ("trait_coupe", ax, ay, bx, by, lettre) des plans LogiKal).
+    """
     from reportlab.lib.colors import HexColor
     g = geometrie(calc)
     if coupes:
         _avec_coupes(calc, g)
     prims = primitives(g)
+    if extra:
+        # traits de coupe : prolongés au-delà des cotes de l'élévation (lettres lisibles)
+        bx0, by0, bx1, by1 = _bornes(prims)
+        m = 0.025 * max(bx1 - bx0, by1 - by0)
+        for e in extra:
+            if e[0] == "trait_coupe":
+                _, a, b, a2, b2, lettre = e
+                e = (("trait_coupe", bx0 - m, b, bx1 + m, b2, lettre) if abs(b - b2) < abs(a - a2)
+                     else ("trait_coupe", a, by0 - m, a2, by1 + m, lettre))
+            prims.append(e)
     x0, y0, x1, y1 = _bornes(prims)
     sc = min(w / (x1 - x0), h / (y1 - y0))
     ox = x + (w - (x1 - x0) * sc) / 2 - x0 * sc
@@ -334,6 +349,23 @@ def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float, coupes: 
             c.setDash(3, 2) if st == "ouverture_tirets" else c.setDash()
             c.line(*T(a, b), *T(a2, b2))
             c.setDash()
+        elif pr[0] == "trait_coupe":
+            _, a, b, a2, b2, lettre = pr
+            c.setStrokeColor(HexColor("#051939")); c.setLineWidth(0.5)
+            c.setDash([6, 2, 1, 2])
+            c.line(*T(a, b), *T(a2, b2))
+            c.setDash()
+            hz = abs(b - b2) < abs(a - a2)
+            c.setFillColor(HexColor("#051939")); c.setFont("Helvetica-Bold", 8)
+            for xx, yy, s_ in ((a, b, -1), (a2, b2, 1)):
+                px, py = T(xx, yy)
+                c.setLineWidth(1.4)
+                if hz:                                  # trait horizontal : lettre au-delà de chaque bout
+                    c.line(px, py, px, py + 5)
+                    (c.drawRightString if s_ < 0 else c.drawString)(px + s_ * 2, py - 2.8, lettre)
+                else:
+                    c.line(px, py, px + 5, py)
+                    c.drawCentredString(px, py + (2.5 if s_ > 0 else -9), lettre)
         elif pr[0] == "repere":
             _, a, b, a2, b2, lx, ly, txt, _n = pr
             c.setStrokeColor(HexColor(COULEUR_COUPE)); c.setLineWidth(0.6)
@@ -362,6 +394,7 @@ def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float, coupes: 
                 c.drawString(xa, ya, txt)
             else:
                 c.drawCentredString(xa, ya, txt)
+    return sc
 
 
 def dxf(calcs: list[dict]) -> str:

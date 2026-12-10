@@ -23,20 +23,17 @@ def _affaire(tmp_path, series):
 
 
 def test_case_documents_exclut_position(tmp_path):
+    from pypdf import PdfReader
     st, pid, ids = _affaire(tmp_path, ["unico", "presto"])
     traiter("PUT", f"/api/projets/{pid}/positions/{ids[1]}", {}, {"documents": False}, st)
     pr = json.loads(traiter("GET", f"/api/projets/{pid}", {}, None, st).contenu)
     assert [p["documents"] for p in pr["positions"]] == [True, False]
+    reps = [p["repere"] for p in pr["positions"]]
+    pdf = traiter("GET", f"/api/projets/{pid}/documents/bons", {}, None, st).contenu
+    txt = "".join(pg.extract_text() for pg in PdfReader(io.BytesIO(pdf)).pages)
+    assert f"Position {reps[0]}" in txt and f"Position {reps[1]}" not in txt
     noms = zipfile.ZipFile(io.BytesIO(traiter("GET", f"/api/projets/{pid}/documents/dossier", {}, None, st).contenu)).namelist()
-    assert any("Parclosage Unico" in n for n in noms)
-    assert not any("Parclosage Presto" in n for n in noms)
-
-
-def test_pdf_parclosage(tmp_path):
-    st, pid, _ = _affaire(tmp_path, ["unico", "presto"])
-    for d in ("parclosage_unico", "parclosage_presto"):
-        r = traiter("GET", f"/api/projets/{pid}/documents/{d}", {}, None, st)
-        assert r.statut == 200 and r.contenu[:4] == b"%PDF"
+    assert not any("arclosage" in n for n in noms)
 
 
 def test_aucune_position_cochee(tmp_path):

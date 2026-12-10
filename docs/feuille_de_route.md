@@ -20,7 +20,8 @@
 2. Format Excel cible (gabarit à fournir) → adapter `src/ffr/excel.py`.
 3. Packs feu (EI30/60/90) et règles de compatibilité PV.
 4. Hauteur de feuillure exacte pour les packs (aujourd'hui : hauteur vantail).
-5. ~~Coupes dans les plans~~ (fait : catalogues de coupe LogiKal, éditeur + plans + bons d'atelier) ; reste : coupes des traverses
+5. ~~Coupes dans les plans~~ (fait : catalogues de coupe LogiKal dans l'éditeur et les bons d'atelier ; plans façon LogiKal
+   avec cartouche, coupes horizontale / verticale cotées pour la position) ; reste : coupes des traverses
    intermédiaires ajoutées, coupes redessinées à l'épaisseur de remplissage retenue, comparaison débit avec LogiKal.
 6. Temps de fabrication réels pour le coût de revient (aujourd'hui : forfait heures / vantail / fixe).
 7. Phase 2 : Supabase (stockage, auth) + Vercel.

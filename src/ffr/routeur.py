@@ -114,8 +114,6 @@ def document(a, doc, requete):
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
             for k, (titre, f) in DOCUMENTS.items():
-                if k.startswith("parclosage_") and not any(c["position"]["serie"] == k[11:] for c in a["calculs"]):
-                    continue   # pas de position de cette série : pas de PDF de parclosage
                 z.writestr(f"{nom} - {titre}.pdf", f(a))
             z.writestr(f"{nom} - affaire.xlsx", classeur(a))
             z.writestr(f"{nom} - elevations.dxf", dxf(a["calculs"]))

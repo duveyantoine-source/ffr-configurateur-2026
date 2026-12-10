@@ -356,9 +356,7 @@ function ongletDocuments(s) {
     ["matiere", "Besoin matière", "Quantités à commander : profilés en barres (débit optimisé), joints en rouleaux, quincaillerie à l'unité de vente, avec prix."],
     ["bons", "Bons d'atelier", "Par position et par champ : profilés, coupes, parcloses, vitrages, ferrures, joints."],
     ["debit", "Débit optimisé", "Plan de coupe des barres optimisé sur l'ensemble des châssis de l'affaire, avec les chutes réutilisables."],
-    ["plans", "Plans — élévations", "Élévation vue extérieure cotée, ferrures et remplissages, une page par position."],
-    ["parclosage_unico", "Parclosage Unico", "Composants de parclosage des positions Unico, regroupés par épaisseur de vitrage : récapitulatif, liste de coupe, détail par champ."],
-    ["parclosage_presto", "Parclosage Presto", "Composants de parclosage des positions Presto, regroupés par épaisseur de vitrage : récapitulatif, liste de coupe, détail par champ."],
+    ["plans", "Plans", "Une page par position : cartouche, élévation repérée, coupes horizontale et verticales cotées, ferrures et remplissages."],
   ];
   const blocs = docs.map(([k, t, d]) => {
     const [doc, q] = k.split("&");
@@ -375,7 +373,7 @@ function ongletDocuments(s) {
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/excel">Télécharger .xlsx</a></div></div>
       <div class="doc"><b>Élévations DXF</b><span>Toutes les positions côte à côte, pour un logiciel de DAO, un calque par élément (dormant, vantail, vitrage, cotes…).</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/dxf">Télécharger .dxf</a></div></div>
-      <div class="doc" style="border-color:var(--brand-blue)"><b>Dossier complet</b><span>Les PDF (dont parclosage Unico / Presto selon les séries présentes) + Excel + DXF dans une archive.</span>
+      <div class="doc" style="border-color:var(--brand-blue)"><b>Dossier complet</b><span>Les PDF + Excel + DXF dans une archive.</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/dossier">Télécharger .zip</a></div></div>
     </div>`;
 }
