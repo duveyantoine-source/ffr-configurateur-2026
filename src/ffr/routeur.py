@@ -19,10 +19,11 @@ from .connaissances import connaissances
 from .documents import DOCUMENTS
 from .elevation import dxf, svg
 from .excel import classeur
+from . import demande as dem
 from .position import calculer_position, depuis_bibliotheque, normaliser, nouvelle
 from .projet import calculer_affaire, nouveau_projet
 
-CHAMPS_COPIES = ("client", "reference", "charge_etudes", "notes", "couts", "debit", "chiffrage_mo", "remises_groupes")
+CHAMPS_COPIES = ("client", "reference", "charge_etudes", "notes", "couts", "debit", "chiffrage_mo", "remises_groupes", "demande")
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 
@@ -145,6 +146,15 @@ def _router(m, seg, rq, d, stock):
         except (StopIteration, KeyError):
             raise Introuvable("position type introuvable")
         return Reponse(200, "image/svg+xml", svg(c), entetes={"Cache-Control": "max-age=3600"})
+    if n == 2 and seg[0] == "demandes" and m == "POST":
+        # demande de chiffrage extraite d'un mail par le skill Claude (schemas/demande_chiffrage.schema.json)
+        try:
+            if seg[1] == "analyse":
+                return Reponse.json(dem.resume(dem.analyser(d)))
+            if seg[1] == "import":
+                return Reponse.json(stock.ecrire(dem.creer_projet(d)), 201)
+        except (ValueError, KeyError, TypeError) as e:
+            return Reponse.erreur(f"demande invalide : {e}")
     if not seg or seg[0] != "projets":
         raise Introuvable("route inconnue")
 

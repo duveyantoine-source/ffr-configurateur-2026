@@ -1,0 +1,109 @@
+{
+  "format": "ffr-demande-chiffrage",
+  "version": 1,
+  "source": {
+    "objet": "RE: FORSTER : STORE GPS POUR DEVIS REF. GRASSE",
+    "expediteur": "STORE GPS (adresse anonymisée)",
+    "date_mail": "2026-12-10",
+    "pieces_jointes": [
+      "FORMULAIRE DEMANDE DE DEVIS REF. GARE GRASSE.PDF (formulaire Forster scanné, rempli à la main)"
+    ]
+  },
+  "client": {
+    "societe": "STORE GPS",
+    "interlocuteur": "(anonymisé)",
+    "telephone": "",
+    "email": "",
+    "adresse": "",
+    "code_postal": "06000",
+    "ville": "Nice"
+  },
+  "affaire": {
+    "reference_chantier": "Gare Grasse",
+    "secteur_commercial": "Nice",
+    "date_formulaire": "2026-12-10",
+    "date_reponse_souhaitee": null,
+    "plan_souhaite": [
+      "DWG"
+    ]
+  },
+  "formulaire": {
+    "serie_isolee": true,
+    "serie_non_isolee": false,
+    "serie_fine": false,
+    "pare_balles": false,
+    "classe_pare_balles": null,
+    "anti_effraction": false,
+    "classe_anti_effraction": null,
+    "inox": false,
+    "classification_feu": "EI30"
+  },
+  "commun": {
+    "ouverture": "interieure",
+    "epaisseur_remplissage_mm": null,
+    "parclose": null,
+    "paumelles_type": "soudees",
+    "anti_pince_doigts": [],
+    "vantail_principal": {
+      "serrure_1_point": true,
+      "ferme_porte_applique": true
+    },
+    "vantail_secondaire": {}
+  },
+  "positions": [
+    {
+      "repere": "NB3",
+      "quantite": 3,
+      "nb_vantaux": 1,
+      "fixe_lateral": "aucun",
+      "imposte": false,
+      "largeur_mm": 1100,
+      "hauteur_mm": 2100,
+      "type_cotes": "inconnu",
+      "cotes_approx": true,
+      "pointe_triangle_vue_ext": "gauche",
+      "cote_paumelles_vue_ext": "droite",
+      "traverses_vantail": [
+        {
+          "hauteur_mm": null
+        }
+      ],
+      "citation": "portes à 1 vantail d'environ L 1100 x H 2100 avec traverse intermédiaire ; croquis NB 3",
+      "confiance": "moyenne"
+    },
+    {
+      "repere": "NB5",
+      "quantite": 5,
+      "nb_vantaux": 1,
+      "fixe_lateral": "aucun",
+      "imposte": false,
+      "largeur_mm": 1100,
+      "hauteur_mm": 2100,
+      "type_cotes": "inconnu",
+      "cotes_approx": true,
+      "pointe_triangle_vue_ext": "droite",
+      "cote_paumelles_vue_ext": "gauche",
+      "traverses_vantail": [
+        {
+          "hauteur_mm": null
+        }
+      ],
+      "citation": "croquis NB 5, symétrique de NB 3",
+      "confiance": "moyenne"
+    }
+  ],
+  "manquant": [
+    "Nature des cotes 1100 x 2100 : tableau, hors-tout dormant ou passage libre ?",
+    "Hauteur de la traverse intermédiaire (non cotée, environ mi-hauteur sur le croquis)",
+    "Épaisseur et type du vitrage EI30",
+    "Parclose alu ou acier",
+    "Date de réponse souhaitée"
+  ],
+  "hypotheses": [
+    "Quantité totale 8 = 3 + 5 (cohérent avec la case Quantité)",
+    "Paumelles : 3 par vantail (par défaut)"
+  ],
+  "remarques": [
+    "Le corps du mail ne contient aucune donnée technique : tout est dans le formulaire joint."
+  ]
+}
