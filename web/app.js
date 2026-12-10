@@ -9,6 +9,10 @@ const eur = (x) => x == null ? "—" : nb(x, 2) + " €";
 
 let CAT = null;
 let MODE_NAVIGATEUR = false;   // true : pas de serveur, le Python tourne dans le navigateur (GitHub Pages)
+const memo = {   // préférences d'affichage par onglet du navigateur (peut être indisponible : navigation privée…)
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* sans effet */ } },
+};
 const etat = { affaire: null, synthese: null, edition: null, calc: null, onglet: "positions", sale: false };
 
 async function api(chemin, opts = {}) {
@@ -116,7 +120,10 @@ function navAffaire(pr) {
 /* ------------------------------------------------------------------ affaires */
 async function vueAffaires() {
   etat.affaire = null; navAffaire(null);
-  const lst = await api("/projets");
+  const tous = await api("/projets");
+  const voirArch = memo.get("ffr:archives") === "1";
+  const nbArch = tous.filter((a) => a.archive).length;
+  const lst = tous.filter((a) => voirArch || !a.archive);
   $("#vue").innerHTML = `
     <div class="entete"><div><div class="overline">soft FFR</div><h1>Affaires</h1>
       <div class="muted">Créez une affaire, ajoutez des positions depuis la bibliothèque, sortez les documents.</div></div>
@@ -124,13 +131,22 @@ async function vueAffaires() {
         <input type="file" id="import-aff" accept=".json,application/json" hidden>
         <button class="btn" id="nouvelle">+ Nouvelle affaire</button></div></div>
     ${MODE_NAVIGATEUR ? `<div class="alerte" style="margin-bottom:16px">Version navigateur (test) : les affaires sont enregistrées dans ce navigateur uniquement. Utilisez Exporter / Importer pour les échanger.</div>` : ""}
+    <div class="barre" style="margin-bottom:12px"><label class="case"><input type="checkbox" id="voir-arch" ${voirArch ? "checked" : ""}> Afficher les archives (${nbArch})</label></div>
     ${lst.length ? `<div class="grille grille--affaires">${lst.map((a) => `
-      <div class="carte affaire" data-id="${a.id}">
-        <h3>${esc(a.nom)}</h3>
+      <div class="carte affaire${a.archive ? " affaire--archive" : ""}" data-id="${a.id}">
+        <h3>${esc(a.nom)}${a.archive ? ' <span class="badge">archivée</span>' : ""}</h3>
         <div class="muted">${esc(a.client || "—")}${a.reference ? " · " + esc(a.reference) : ""}</div>
         <div style="margin-top:10px" class="barre"><span class="badge">${a.nb_positions} position${a.nb_positions > 1 ? "s" : ""}</span>
-        <span class="aide">modifiée le ${esc((a.modifie_le || "").replace("T", " à ").slice(0, 18))}</span></div>
-      </div>`).join("")}</div>` : `<div class="carte vide">Aucune affaire pour l'instant.</div>`}`;
+        <span class="aide">modifiée le ${esc((a.modifie_le || "").replace("T", " à ").slice(0, 18))}</span>
+        <button class="btn btn--off btn--petit" data-arch="${a.archive ? 0 : 1}" style="margin-left:auto">${a.archive ? "Désarchiver" : "Archiver"}</button></div>
+      </div>`).join("")}</div>` : `<div class="carte vide">${tous.length ? "Toutes les affaires sont archivées." : "Aucune affaire pour l'instant."}</div>`}`;
+  $("#voir-arch").onchange = (e) => { memo.set("ffr:archives", e.target.checked ? "1" : "0"); vueAffaires(); };
+  $$("[data-arch]").forEach((b) => b.onclick = async (e) => {
+    e.stopPropagation();
+    const id = b.closest(".affaire").dataset.id;
+    await api(`/projets/${id}`, { method: "PUT", body: { archive: b.dataset.arch === "1" } });
+    toast(b.dataset.arch === "1" ? "Affaire archivée" : "Affaire désarchivée"); vueAffaires();
+  });
   $$(".affaire").forEach((el) => el.onclick = () => (location.hash = `#/affaire/${el.dataset.id}`));
   $("#nouvelle").onclick = () => modaleAffaire();
   $("#import-aff").onchange = async (e) => {
@@ -174,6 +190,7 @@ async function vueAffaire(id) {
       <h1>${esc(pr.nom)}</h1><div class="muted">${esc(pr.client || "Client non renseigné")}${pr.charge_etudes ? " · " + esc(pr.charge_etudes) : ""}</div></div>
       <div class="barre"><button class="btn btn--off" id="infos">Modifier</button>
         <button class="btn btn--off" id="dupl-aff">Dupliquer</button>
+        <button class="btn btn--off" id="arch-aff">${pr.archive ? "Désarchiver" : "Archiver"}</button>
         <a class="btn btn--off" href="/api/projets/${pr.id}/documents/json">Exporter</a>
         <button class="btn btn--danger" id="suppr-aff">Supprimer</button>
         <button class="btn" id="ajout">+ Position depuis la bibliothèque</button></div></div>
@@ -182,6 +199,10 @@ async function vueAffaire(id) {
     <div id="contenu"></div>`;
   $("#infos").onclick = () => modaleAffaire(pr);
   $("#ajout").onclick = () => modaleBibliotheque(pr.id);
+  $("#arch-aff").onclick = async () => {
+    await api(`/projets/${pr.id}`, { method: "PUT", body: { archive: !pr.archive } });
+    toast(pr.archive ? "Affaire désarchivée" : "Affaire archivée"); vueAffaire(pr.id);
+  };
   $("#dupl-aff").onclick = async () => { const n = await api(`/projets/${pr.id}/dupliquer`, { method: "POST" }); location.hash = `#/affaire/${n.id}`; };
   $("#suppr-aff").onclick = async () => {
     if (!confirm(`Supprimer définitivement l'affaire « ${pr.nom} » et ses ${pr.positions.length} positions ?`)) return;
@@ -339,25 +360,25 @@ function modaleBibliotheque(pid) {
   const m = $("#modale"); m.className = "modale"; m.hidden = false;
   m.innerHTML = `<div class="modale__boite"><div class="modale__tete"><h3 style="margin:0">Bibliothèque de positions</h3>
       <div class="filtres">
-        <select id="b-serie"><option value="">Toutes séries</option>${Object.entries(CAT.series).map(([k]) => `<option value="${k}">${k}</option>`).join("")}</select>
-        <select id="b-sens"><option value="">Int. et ext.</option><option value="int">Ouverture intérieure</option><option value="ext">Ouverture extérieure</option></select>
         <select id="b-vtx"><option value="">1 ou 2 vantaux</option><option value="1">1 vantail</option><option value="2">2 vantaux</option></select>
         <button class="btn btn--off" id="b-fermer">Fermer</button></div></div>
     <div class="modale__corps"><div class="biblio" id="b-grille"></div></div></div>`;
+  // Une entrée par figure : série et sens d'ouverture se changent ensuite dans la position.
   const rendre = () => {
-    const s = $("#b-serie").value, se = $("#b-sens").value, v = $("#b-vtx").value;
-    const lst = CAT.bibliotheque.filter((e) => (!s || e.serie === s) && (!se || e.sens === se) && (!v || e.nb_vantaux == v));
+    const v = $("#b-vtx").value, vus = new Set();
+    const lst = CAT.bibliotheque.filter((e) => (!v || e.nb_vantaux == v) && !vus.has(e.figure) && vus.add(e.figure))
+      .sort((a, b) => a.figure.localeCompare(b.figure));
     $("#b-grille").innerHTML = lst.map((e) => `<div class="biblio__item" data-id="${esc(e.id)}">
       <img data-gid="${esc(e.id)}" alt="">
-      <b>${esc(e.serie)} · ${e.sens === "int" ? "Int" : "Ext"} ${esc(e.figure)}</b><span>${esc(e.libelle)}</span>
-      <span>${nb(e.W)} × ${nb(e.H)}</span></div>`).join("");
+      <b>Figure ${esc(e.figure)}</b><span>${esc(e.libelle)}</span>
+      <span class="aide">${e.nb_vantaux} vantail${e.nb_vantaux > 1 ? "x" : ""} · série, sens et cotes modifiables ensuite</span></div>`).join("");
     $$(".biblio__item").forEach((el) => el.onclick = async () => {
       const pos = await api(`/projets/${pid}/positions`, { method: "POST", body: { bibliotheque: el.dataset.id } });
       fermerModale(); location.hash = `#/affaire/${pid}/position/${pos.id}`;
     });
   };
   const rendre0 = rendre;
-  ["#b-serie", "#b-sens", "#b-vtx"].forEach((s) => ($(s).onchange = () => { rendre0(); vignettes($("#b-grille")); }));
+  ["#b-vtx"].forEach((s) => ($(s).onchange = () => { rendre0(); vignettes($("#b-grille")); }));
   $("#b-fermer").onclick = fermerModale;
   rendre(); vignettes($("#b-grille"));
 }
