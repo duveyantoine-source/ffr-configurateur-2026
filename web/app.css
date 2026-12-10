@@ -193,3 +193,16 @@ details.repliable > fieldset { margin-top: 6px; }
 /* position exclue des documents */
 tr.exclue td:not(:first-child) { opacity: .45; }
 .chk-doc { width: 16px; height: 16px; cursor: pointer; }
+/* coupes (catalogue de coupe LogiKal) */
+.coupes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin: 8px 0; }
+.coupe { margin: 0; background: #fff; border: 1px solid var(--border-200); border-radius: var(--radius-md); padding: 10px; transition: border-color .15s, box-shadow .15s; }
+.coupe.actif { border-color: var(--hl-green); box-shadow: 0 0 0 2px rgba(54,143,139,.25); }
+.coupe__dessin { height: 230px; display: flex; align-items: center; justify-content: center; cursor: zoom-in; }
+.coupe__dessin img { max-width: 100%; max-height: 100%; }
+.coupe figcaption { font-size: 13px; margin-top: 6px; }
+.coupe__refs { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 4px; font-size: 12px; }
+.coupe__refs .dans-nomen a { font-weight: 600; }
+.coupe-grande { background: #fff; text-align: center; }
+.coupe-grande img { width: 100%; max-width: 1000px; height: auto; }
+#dessin g.repere-coupe:hover circle, #dessin g.repere-coupe.actif circle { fill: var(--hl-green); }
+#dessin g.repere-coupe:hover text, #dessin g.repere-coupe.actif text { fill: #fff; }

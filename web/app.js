@@ -616,11 +616,11 @@ async function vueEditeur(pid, posid) {
     <div class="editeur">
       <form class="f-zone" id="f-haut" autocomplete="off"></form>
       <div class="apercu z-elev"><div class="dessin" id="dessin"></div>
-        <p class="aide" style="margin:6px 0 0">Cliquez sur une cote (en bleu) pour la modifier, passage libre compris. Survolez un vitrage pour y ajouter une traverse.</p>
+        <p class="aide" style="margin:6px 0 0">Cliquez sur une cote (en bleu) pour la modifier, passage libre compris. Survolez un vitrage pour y ajouter une traverse. Cliquez sur un repère de coupe (cercle vert) pour voir la coupe.</p>
         <div class="kpis" id="kpis"></div></div>
       <form class="f-zone" id="f-pos" autocomplete="off"></form>
       <div class="z-detail">
-        <div class="onglets" id="o-pos">${["controles:Contrôles", "cout:Coût", "nomenclature:Nomenclature", "articles:Articles (retirer / ajouter)"].map((o, j) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${j ? "" : "actif"}">${l}</button>`; }).join("")}</div>
+        <div class="onglets" id="o-pos">${["controles:Contrôles", "cout:Coût", "nomenclature:Nomenclature", "coupes:Coupes", "articles:Articles (retirer / ajouter)"].map((o, j) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${j ? "" : "actif"}">${l}</button>`; }).join("")}</div>
         <div id="detail"></div></div>
     </div>`;
   rendreFormulaire();
@@ -781,6 +781,58 @@ function brancherElevation() {
     t.onclick = (e) => { e.stopPropagation(); editerCote(t, k, Number(t.dataset.valeur)); };
   });
   if (typeof brancherTraverses === "function") brancherTraverses(svg);
+  $$("g.repere-coupe", svg).forEach((g) => {
+    svg.appendChild(g);                      // au premier plan (au-dessus des zones de traverses)
+    g.onclick = (e) => { e.stopPropagation(); montrerCoupe(Number(g.dataset.coupe)); };
+  });
+}
+
+/* ---------------------------------------------------- coupes (catalogue de coupe LogiKal) */
+function montrerCoupe(n) {
+  const b = $('#o-pos button[data-o="coupes"]'); if (!b) return;
+  if (!b.classList.contains("actif")) { $$("#o-pos button").forEach((x) => x.classList.toggle("actif", x === b)); rendreDetail(); }
+  surlignerCoupe(n);
+  $(`#coupe-${n}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function surlignerCoupe(n) {
+  $$("#dessin g.repere-coupe").forEach((g) => g.classList.toggle("actif", Number(g.dataset.coupe) === n));
+  $$("#detail .coupe").forEach((f) => f.classList.toggle("actif", Number(f.dataset.coupe) === n));
+}
+
+function refsNomenclature(c) {
+  const s = new Set();
+  Object.values(c.champs).forEach((pcs) => pcs.forEach((x) => x.ref && s.add(x.ref)));
+  return s;
+}
+
+function rendreCoupes(c) {
+  const cp = c.coupes || { liste: [], notes: [], reperes: [] };
+  if (!cp.liste.length) { $("#detail").innerHTML = `<div class="aide">${cp.notes.map(esc).join("<br>") || "Aucune coupe."}</div>`; return; }
+  const nomen = refsNomenclature(c);
+  const reps = (n) => cp.reperes.filter((r) => r.n === n).map((r) => `${r.n}${r.prime ? "’" : ""}`);
+  $("#detail").innerHTML = cp.notes.map((n) => `<div class="alerte">${esc(n)}</div>`).join("")
+    + `<div class="coupes">${cp.liste.map((x) => `<figure class="coupe" id="coupe-${x.n}" data-coupe="${x.n}">
+        <div class="coupe__dessin"><img src="${esc(x.svg)}" alt="Coupe ${x.n}" loading="lazy"></div>
+        <figcaption><b>Coupe ${x.n}</b> <span class="aide">repère${reps(x.n).length > 1 ? "s" : ""} ${reps(x.n).join(", ")}${x.symetrique ? " (’ = vue symétrique)" : ""}</span>
+          <div class="coupe__refs">${x.refs.map((r) => r.ref ? `<span class="${nomen.has(r.ref) ? "dans-nomen" : ""}" title="${esc(r.designation || "")}${nomen.has(r.ref) ? " — chiffré dans la position" : " — absent de la nomenclature de la position"}">${lienRef(r.ref)}</span>` : `<span class="aide">${esc(r.code)}</span>`).join(" ")}</div>
+        </figcaption></figure>`).join("")}</div>
+      <p class="aide">Coupes de principe du catalogue de coupe LogiKal (cotes standard, remplissage du catalogue). Les repères sont recalés sur l'élévation de la position.
+        Références en gras : articles chiffrés dans cette position. Cliquez sur un dessin pour l'agrandir.</p>`;
+  $$("#detail .coupe").forEach((f) => {
+    const n = Number(f.dataset.coupe);
+    f.onmouseenter = () => surlignerCoupe(n);
+    $(".coupe__dessin", f).onclick = () => agrandirCoupe(cp.liste.find((x) => x.n === n));
+  });
+}
+
+function agrandirCoupe(x) {
+  const m = $("#modale"); m.className = "modale"; m.hidden = false;
+  m.innerHTML = `<div class="modale__boite"><div class="modale__tete"><h3 style="margin:0">Coupe ${x.n}</h3>
+      <div class="barre"><a class="btn btn--off" href="${esc(x.svg)}" target="_blank" rel="noopener">Ouvrir le SVG</a>
+      <button class="btn btn--off" id="annuler">Fermer</button></div></div>
+    <div class="modale__corps coupe-grande"><img src="${esc(x.svg)}" alt="Coupe ${x.n}"></div></div>`;
+  $("#annuler").onclick = fermerModale;
 }
 
 /* ---------------------------------------------------- traverses intermédiaires par champ vitré */
@@ -969,6 +1021,7 @@ function rendreDetail() {
   const c = etat.calc; if (!c) return;
   const o = $("#o-pos button.actif")?.dataset.o || "controles";
   if (o === "articles") return rendreArticles(false);
+  if (o === "coupes") return rendreCoupes(c);
   if (o === "controles") {
     $("#detail").innerHTML = (c.alertes.length ? c.alertes.map((a) => `<div class="alerte">${esc(a)}</div>`).join("") : `<div class="ok">Aucune alerte : charge des paumelles et taille des vitrages de fixe respectées.</div>`)
       + `<p class="aide">Contrôles effectués : poids de chaque vantail comparé à la charge admissible des paumelles 907.662 (remplissage à ${nb(c.masse_vitrage_m2, 1)} kg/m²) ; demi-périmètre (largeur + hauteur) de chaque vitrage de fixe ≤ 5 m ; nombre de paumelles prévu par le pack.</p>`;

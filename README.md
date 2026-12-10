@@ -19,9 +19,9 @@ python app/serveur.py          # http://localhost:8765   (Windows : double-clic 
 |---|---|
 | Offre de prix (PDF) | vues extérieures, descriptions, prix ; annexe interne : coût de revient détaillé par position |
 | Besoin matière (PDF) | profilés en barres (issu du débit optimisé), joints en rouleaux optimisés, quincaillerie en UV, prix |
-| Bons d'atelier (PDF) | par position et par champ : profilés, coupes, orientations, parcloses, vitrages, ferrures, joints |
+| Bons d'atelier (PDF) | par position : élévation avec repères de coupe, planche des coupes, puis par champ : profilés, coupes, orientations, parcloses, vitrages, ferrures, joints |
 | Débit optimisé (PDF) | optimisation globale multi-châssis, barres dessinées, chutes réutilisables |
-| Plans (PDF) | élévation vue extérieure cotée + ferrures + remplissages |
+| Plans (PDF) | élévation vue extérieure cotée avec repères de coupe + ferrures + remplissages, page des coupes de la position |
 | Parclosage Unico / Parclosage Presto (PDF) | par épaisseur de vitrage : récapitulatif des composants (parcloses, joints de vitrage, ponts de feuillure, boutons), liste de coupe des parcloses, détail par position et par champ |
 
 Parcloses : `data/parclosage.json` reprend les tableaux Forster de vitrage à sec (presto VP 3.8.22-23, unico 6.7.2-6.7.3).
@@ -51,8 +51,24 @@ Stockage : un JSON par affaire dans `data/projets/` (ou `FFR_PROJETS`). `Stockag
 | `src/ffr/debit.py` | débit 1D (Best-Fit Decreasing + amélioration), trait de scie, chutes |
 | `src/ffr/matiere.py` | besoin matière conditionné, rouleaux de joints, coût de revient |
 | `src/ffr/documents.py`, `elevation.py`, `excel.py` | PDF (reportlab), élévations SVG/PDF/DXF, Excel |
+| `src/ffr/coupes.py` | coupes catalogue de la position : repères recalés, liste des coupes, notes |
 | `app/serveur.py`, `web/` | API Flask et interface (HTML/CSS/JS sans build) |
 
+
+## Coupes (catalogues de coupe LogiKal)
+
+Les catalogues `Catalogue de coupe unico.pdf` / `presto.pdf` (32 élévations repérées + 33 / 28 coupes) sont traités par
+`python outils/coupes_catalogue.py` (PDF à placer dans `sources/catalogue_coupe/`, non versionnés) :
+
+- `web/assets/coupes/<série>/coupe-NN.svg` (interface, vectoriel) et `.png` (PDF) ;
+- `data/coupes.json` : repères de chaque figure (numéro, ligne de coupe, « ’ » = vue symétrique) et références lues sur chaque coupe.
+
+`src/ffr/coupes.py` recale les repères sur l'élévation de la position chiffrée (interpolation par zones : dormant, fixes,
+vantaux, imposte ; distance conservée près des profilés). Éditeur : repères cliquables sur l'élévation, onglet **Coupes**
+(références liées à Docu Portal, en gras si chiffrées dans la position). Plans et bons d'atelier : mêmes repères + planche
+des coupes à échelle commune. Les dessins sont ceux du catalogue (remplissage 24 mm Unico, 9 mm Presto) : une note le
+signale si le remplissage, la DIN ou des traverses intermédiaires diffèrent. Mode navigateur : les PNG des coupes ne sont
+téléchargés qu'à la première génération de plans / bons d'atelier.
 
 ## Import d'une demande de devis (mail analysé par Claude)
 
