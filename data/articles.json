@@ -191,6 +191,182 @@
   "source_prix": "masterlist 2026",
   "ref_demandee": "900.100F.ND"
  },
+ "901.204F.51": {
+  "catalogue": "901204",
+  "ref": "901.204F.51",
+  "designation": "Parclose 20/20 x=10mm (ZM)",
+  "prix": 13.39,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P20",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.84,
+  "statut": "Non tenu stock",
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.204F.51"
+ },
+ "901.205F.51": {
+  "catalogue": "901205",
+  "ref": "901.205F.51",
+  "designation": "Parclose 25/20 x=10mm (ZM)",
+  "prix": 19.71,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P20",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.93,
+  "statut": "Non tenu stock",
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.205F.51"
+ },
+ "901.206F.51": {
+  "catalogue": "901206",
+  "ref": "901.206F.51",
+  "designation": "Parclose 30/20 x=10mm (ZM)",
+  "prix": 20.18,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P20",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 1.05,
+  "statut": "Non tenu stock",
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.206F.51"
+ },
+ "901.226F.51": {
+  "catalogue": "901226",
+  "ref": "901.226F.51",
+  "designation": "Parclose 15/20 x=8mm (ZM)",
+  "prix": 3.97,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P20",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.57,
+  "statut": "Sans",
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.226F.51"
+ },
+ "901.227F.51": {
+  "catalogue": "901227",
+  "ref": "901.227F.51",
+  "designation": "Parclose 20/20 x=13mm (ZM)",
+  "prix": 4.22,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P20",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.66,
+  "statut": "Sans",
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.227F.51"
+ },
+ "901.228F.51": {
+  "catalogue": "901228",
+  "ref": "901.228F.51",
+  "designation": "Parclose 25/20 x=13mm (ZM)",
+  "prix": 4.79,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P20",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.73,
+  "statut": "Sans",
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.228F.51"
+ },
+ "901.246F.51": {
+  "catalogue": "901246",
+  "ref": "901.246F.51",
+  "designation": "Parclose 30/20 x=13mm (ZM)",
+  "prix": 4.76,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P20",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.83,
+  "statut": "Sans",
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.246F.51"
+ },
+ "901.247F.51": {
+  "catalogue": "901247",
+  "ref": "901.247F.51",
+  "designation": "Parclose 35/20 x=13mm (ZM)",
+  "prix": 5.1,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P20",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.92,
+  "statut": "Sans",
+  "materiau": "Acier Zinc-Magnésium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.247F.51"
+ },
+ "901.326F.80": {
+  "catalogue": "901326",
+  "ref": "901.326F.80",
+  "designation": "Parclose 15/20 x=8mm (Alu brut)",
+  "prix": 3.62,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P12",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.23,
+  "statut": "Sans",
+  "materiau": "Aluminium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.326F.80"
+ },
+ "901.327F.80": {
+  "catalogue": "901327",
+  "ref": "901.327F.80",
+  "designation": "Parclose 20/20 x=8mm (Alu brut)",
+  "prix": 4.39,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P12",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.3,
+  "statut": "Sans",
+  "materiau": "Aluminium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.327F.80"
+ },
+ "901.328F.80": {
+  "catalogue": "901328",
+  "ref": "901.328F.80",
+  "designation": "Parclose 25/20 x=13mm (Alu brut)",
+  "prix": 6.64,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P12",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.32,
+  "statut": "Sans",
+  "materiau": "Aluminium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.328F.80"
+ },
  "901.335F.80": {
   "catalogue": "901335",
   "ref": "901.335F.80",
@@ -206,6 +382,102 @@
   "materiau": "Aluminium",
   "source_prix": "masterlist 2026",
   "ref_demandee": "901.335F.80"
+ },
+ "901.336F.80": {
+  "catalogue": "901336",
+  "ref": "901.336F.80",
+  "designation": "Parclose 35/20 x=13mm (Alu brut)",
+  "prix": 7.62,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P12",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.46,
+  "statut": "Sans",
+  "materiau": "Aluminium",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.336F.80"
+ },
+ "901.526F.62": {
+  "catalogue": "901526",
+  "ref": "901.526F.62",
+  "designation": "Parclose 15/20 x=8mm (Inox)",
+  "prix": 17.72,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P09",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.57,
+  "statut": "Sans",
+  "materiau": "Inox 304 polygrain 220-240",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.526F.62"
+ },
+ "901.527F.62": {
+  "catalogue": "901527",
+  "ref": "901.527F.62",
+  "designation": "Parclose 20/20 x=13mm (Inox)",
+  "prix": 19.93,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P09",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.66,
+  "statut": "Sans",
+  "materiau": "Inox 304 polygrain 220-240",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.527F.62"
+ },
+ "901.528F.62": {
+  "catalogue": "901528",
+  "ref": "901.528F.62",
+  "designation": "Parclose 25/20 x=13mm (Inox)",
+  "prix": 20.89,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P09",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.74,
+  "statut": "Sans",
+  "materiau": "Inox 304 polygrain 220-240",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.528F.62"
+ },
+ "901.546F.62": {
+  "catalogue": "901546",
+  "ref": "901.546F.62",
+  "designation": "Parclose 30/20 x=13mm (Inox)",
+  "prix": 22.16,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P09",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.83,
+  "statut": "Sans",
+  "materiau": "Inox 304 polygrain 220-240",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.546F.62"
+ },
+ "901.547F.62": {
+  "catalogue": "901547",
+  "ref": "901.547F.62",
+  "designation": "Parclose 35/20 x=13mm (Inox)",
+  "prix": 24.07,
+  "unite_prix": "Mètre",
+  "colisage": 0.0,
+  "type": "profilé non isolé",
+  "groupe_remise": "P09",
+  "longueur_barre_mm": 6000.0,
+  "poids_kg_par_unite": 0.93,
+  "statut": "Non tenu stock",
+  "materiau": "Inox 304 polygrain 220-240",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "901.547F.62"
  },
  "905.306F.ND": {
   "catalogue": "905306",
@@ -265,6 +537,93 @@
   ],
   "ref_demandee": "905.312F.ND"
  },
+ "905.314F.ND": {
+  "catalogue": "905314",
+  "ref": "905.314F.ND",
+  "designation": "Joint de vitrage extérieur 5mm autoadhésif (EPDM noir)",
+  "prix": 4.4,
+  "unite_prix": "Mètre",
+  "colisage": 100.0,
+  "type": "Joint",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.09,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "rouleaux": [
+   {
+    "ref": "905.314F.ND",
+    "metres": 100.0,
+    "prix_m": 4.4
+   },
+   {
+    "ref": "905314_25",
+    "metres": 25.0,
+    "prix_m": 4.93,
+    "designation": "Joint de vitrage extérieur 5mm rouleau 25 m (ex FFR.006F)"
+   }
+  ],
+  "ref_demandee": "905.314F.ND"
+ },
+ "905.315F.ND": {
+  "catalogue": "905315",
+  "ref": "905.315F.ND",
+  "designation": "Joint de vitrage intérieur 3-5mm (EPDM noir)",
+  "prix": 1.9,
+  "unite_prix": "Mètre",
+  "colisage": 100.0,
+  "type": "Joint",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.1,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "rouleaux": [
+   {
+    "ref": "905.315F.ND",
+    "metres": 100.0,
+    "prix_m": 1.9
+   },
+   {
+    "ref": "905315_25",
+    "metres": 25.0,
+    "prix_m": 2.5,
+    "designation": "Joint de vitrage intérieur 3-5mm rouleau 25 m (ex FFR.007F)"
+   }
+  ],
+  "ref_demandee": "905.315F.ND"
+ },
+ "905.316F.ND": {
+  "catalogue": "905316",
+  "ref": "905.316F.ND",
+  "designation": "Joint de vitrage intérieur 4-6mm (EPDM noir)",
+  "prix": 2.13,
+  "unite_prix": "Mètre",
+  "colisage": 100.0,
+  "type": "Joint",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.1,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "rouleaux": [
+   {
+    "ref": "905.316F.ND",
+    "metres": 100.0,
+    "prix_m": 2.13
+   },
+   {
+    "ref": "905316_25",
+    "metres": 25.0,
+    "prix_m": 2.65,
+    "designation": "Joint de vitrage intérieur 4-6mm rouleau 25 m (ex FFR.032F)"
+   }
+  ],
+  "ref_demandee": "905.316F.ND"
+ },
  "905.317F.ND": {
   "catalogue": "905317",
   "ref": "905.317F.ND",
@@ -294,6 +653,35 @@
   ],
   "ref_demandee": "905.317F.ND"
  },
+ "905.385F.ND": {
+  "catalogue": "905385",
+  "ref": "905.385F.ND",
+  "designation": "Joint de vitrage intérieur 5-6mm, perforé (EPDM noir)",
+  "prix": 2.37,
+  "unite_prix": "Mètre",
+  "colisage": 100.0,
+  "type": "Joint",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.16,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "rouleaux": [
+   {
+    "ref": "905.385F.ND",
+    "metres": 100.0,
+    "prix_m": 2.37
+   },
+   {
+    "ref": "905385_25",
+    "metres": 25.0,
+    "prix_m": 2.55,
+    "designation": "Joint de vitrage intérieur 5-6mm rouleau 25 m (ex FFR.010F)"
+   }
+  ],
+  "ref_demandee": "905.385F.ND"
+ },
  "905.386F.ND": {
   "catalogue": "905386",
   "ref": "905.386F.ND",
@@ -322,6 +710,35 @@
    }
   ],
   "ref_demandee": "905.386F.ND"
+ },
+ "905.387F.ND": {
+  "catalogue": "905387",
+  "ref": "905.387F.ND",
+  "designation": "Joint de vitrage intérieur 9-10mm, perforé (EPDM noir)",
+  "prix": 3.42,
+  "unite_prix": "Mètre",
+  "colisage": 75.0,
+  "type": "Joint",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.17,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "rouleaux": [
+   {
+    "ref": "905.387F.ND",
+    "metres": 75.0,
+    "prix_m": 3.42
+   },
+   {
+    "ref": "905387_25",
+    "metres": 25.0,
+    "prix_m": 4.08,
+    "designation": "Joint de vitrage intérieur 9-10mm rouleau 25 m (ex FFR.034F)"
+   }
+  ],
+  "ref_demandee": "905.387F.ND"
  },
  "905.702F.ND": {
   "catalogue": "905702",
@@ -354,6 +771,52 @@
   "materiau": "Sans",
   "source_prix": "masterlist 2026",
   "ref_demandee": "905.703F.ND"
+ },
+ "905.812F.ND": {
+  "catalogue": "905812",
+  "ref": "905.812F.ND",
+  "designation": "Joint de vitrage extérieur 2mm (EPDM noir)",
+  "prix": 4.19,
+  "unite_prix": "Mètre",
+  "colisage": 100.0,
+  "type": "Joint",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.05,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "rouleaux": [
+   {
+    "ref": "905.812F.ND",
+    "metres": 100.0,
+    "prix_m": 4.19
+   }
+  ],
+  "ref_demandee": "905.812F.ND"
+ },
+ "905.884F.ND": {
+  "catalogue": "905884",
+  "ref": "905.884F.ND",
+  "designation": "Joint de vitrage intérieur 3-4mm (EPDM noir)",
+  "prix": 5.23,
+  "unite_prix": "Mètre",
+  "colisage": 100.0,
+  "type": "Joint",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.09,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "rouleaux": [
+   {
+    "ref": "905.884F.ND",
+    "metres": 100.0,
+    "prix_m": 5.23
+   }
+  ],
+  "ref_demandee": "905.884F.ND"
  },
  "906.579F.ND": {
   "catalogue": "906579",
@@ -807,6 +1270,38 @@
   "materiau": "Sans",
   "source_prix": "masterlist 2026",
   "ref_demandee": "986.701F.ND"
+ },
+ "986.702F.ND": {
+  "catalogue": "986702",
+  "ref": "986.702F.ND",
+  "designation": "Pont de feuillure pour verre 40 mm",
+  "prix": 4.46,
+  "unite_prix": "Pce(s)",
+  "colisage": 12.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.03,
+  "statut": "Sans",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "986.702F.ND"
+ },
+ "986.704F.ND": {
+  "catalogue": "986704",
+  "ref": "986.704F.ND",
+  "designation": "Pont de feuillure pour verre, large, 41 mm, adhésif 1 face",
+  "prix": 7.9,
+  "unite_prix": "Pce(s)",
+  "colisage": 12.0,
+  "type": "Accessoire (pièce)",
+  "groupe_remise": "P13",
+  "longueur_barre_mm": null,
+  "poids_kg_par_unite": 0.03,
+  "statut": "Non tenu stock",
+  "materiau": "Sans",
+  "source_prix": "masterlist 2026",
+  "ref_demandee": "986.704F.ND"
  },
  "986080": {
   "catalogue": "986080",

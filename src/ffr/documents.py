@@ -445,17 +445,13 @@ def plans(affaire):
 BOUTONS_PARCLOSE = ("906.579F.ND",)
 
 
-def _refs_parclosage(serie, pos):
-    """Références des composants de parclosage : parclose, joints de vitrage, pont de feuillure (abaque
-    data/vitrages.json, surcharges de la position comprises) et boutons de fixation des parcloses."""
-    vt = cat.vitrages()[serie]
-    refs = set(BOUTONS_PARCLOSE)
-    for src in [vt.get("roles", {})] + vt.get("lignes", []):
-        refs |= {v for k, v in src.items() if k in ("parclose", "joint_int", "joint_ext", "pont_feuillure") and v}
-    for v in vt.get("alternatives", {}).values():
-        refs |= set(v)
-    refs |= {pos["vitrage"].get(k) for k in ("parclose", "joint_int", "joint_ext") if pos["vitrage"].get(k)}
-    return refs
+def _refs_parclosage(c):
+    """Composants de parclosage de la position : parclose, joints de vitrage et pont de feuillure retenus
+    (tableaux Forster data/parclosage.json ou choix manuel) + boutons de fixation des parcloses."""
+    ret = (c.get("parclosage") or {}).get("retenue") or {}
+    refs = set(BOUTONS_PARCLOSE) | {ret.get(k) for k in ("parclose", "joint_int", "joint_ext", "pont_feuillure") if ret.get(k)}
+    roles = cat.vitrages()[c["position"]["serie"]]["roles"]
+    return refs | set(roles.values())   # références standard conservées si l'épaisseur est hors tableau
 
 
 def parclosage(affaire, serie):
@@ -477,19 +473,22 @@ def parclosage(affaire, serie):
         if k:
             h.append(PageBreak())
         h.append(Paragraph(f"Vitrage {ep:g} mm", S["h2"]))
-        ligne = next((l for l in cat.vitrages()[serie]["lignes"] if float(l["epaisseur"]) == ep), None)
-        if ligne:
-            h.append(P(f"Abaque : parclose {ligne.get('parclose')} · joint intérieur {ligne.get('joint_int')} · "
-                       f"joint extérieur {ligne.get('joint_ext')}"
-                       + (f" · pont de feuillure {ligne['pont_feuillure']}" if ligne.get("pont_feuillure") else "")
-                       + f" ({ligne.get('statut', '')}, {ligne.get('source', '')})", "nota"))
-        else:
-            h.append(P(f"⚠ Épaisseur {ep:g} mm absente de l'abaque {serie} : composants repris de l'export par défaut, "
-                       "à vérifier.", "nota"))
+        rets = {}
+        for c in par_ep[ep]:
+            r = (c.get("parclosage") or {}).get("retenue") or {}
+            if r.get("parclose"):
+                cle = (r["parclose"], r.get("joint_ext"), r.get("joint_int"), r.get("pont_feuillure"))
+                rets.setdefault(cle, []).append(c["position"]["repere"])
+            else:
+                h.append(P(f"⚠ {c['position']['repere']} : aucune parclose des tableaux Forster pour {ep:g} mm, "
+                           "références de l'export standard conservées, à vérifier.", "nota"))
+        for (pc, je, ji, pf), reps in rets.items():
+            h.append(P(f"Parclose {pc} · joint extérieur {je} · joint intérieur {ji}"
+                       + (f" · pont de feuillure {pf}" if pf else "") + f" — positions {', '.join(reps)}", "nota"))
         recap, coupes, detail = {}, {}, []
         for c in par_ep[ep]:
             p, q = c["position"], c["position"]["quantite"]
-            refs = _refs_parclosage(serie, p)
+            refs = _refs_parclosage(c)
             for cid, pcs in c["champs"].items():
                 vit = [x for x in pcs if x["cat"] == "vitrage"]
                 comp = [x for x in pcs if x["cat"] == "parclose" or (x.get("ref") in refs and x["cat"] != "profile")]

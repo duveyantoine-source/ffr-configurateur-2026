@@ -65,6 +65,22 @@ def refs_utilisees():
     return sorted({l["ref"] for g in gab.values() for l in g["pieces"] if l.get("ref")})
 
 
+def refs_parclosage():
+    """Parcloses (alu, acier, inox), joints de vitrage et ponts de feuillure des tableaux data/parclosage.json."""
+    pc = RACINE / "data/parclosage.json"
+    if not pc.exists():
+        return set()
+    t = json.loads(pc.read_text())
+    out = set()
+    for s in ("unico", "presto"):
+        st = t[s]
+        out |= set(st["joints_ext"]) | {c["ref"] for c in st["colonnes_int"]}
+        for p in st["parcloses"]:
+            out |= {p[m] for m in ("alu", "acier", "inox") if p.get(m)} | set(p.get("acier_variantes", []))
+            out |= set((p.get("pont_feuillure") or {}).values())
+    return out
+
+
 def refs_packs():
     pk = RACINE / "data/packs_quincaillerie.json"
     if not pk.exists():
@@ -102,7 +118,7 @@ def construire():
     ml_compact = {compact(k): k for k in ml}
     tc = lire_tarif_complementaire()
     articles, manquants = {}, []
-    for ref in sorted(set(refs_utilisees()) | refs_packs()):
+    for ref in sorted(set(refs_utilisees()) | refs_packs() | refs_parclosage()):
         a = resoudre(ref, ml, ml_compact, tc)
         if not a:
             manquants.append(ref)

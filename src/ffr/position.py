@@ -4,7 +4,7 @@ Options gérées :
   - DIN G / D (pièces d'étanchéité et de remplissage côté semi-fixe, kits de gâches des packs)
   - paumelles 2 / 3 par vantail
   - pack de quincaillerie classé (CR2, CR3, anti-panique...) qui remplace la serrure standard
-  - épaisseur de remplissage -> parclose et joints de vitrage (abaque data/vitrages.json), surcharges manuelles
+  - épaisseur de remplissage -> parclose et joints de vitrage (tableaux Forster data/parclosage.json, épaisseur × matière alu/acier/inox), surcharges manuelles
   - articles retirés / ajoutés à la main
 """
 from __future__ import annotations
@@ -23,7 +23,8 @@ DEFAUT = {
     "classement": {"effraction": "", "feu": "", "antipanique": False},
     "pack": "standard",
     "vitrage": {"epaisseur": None, "description": "Sans vitrage", "parclose": None, "masse_m2": None,
-                "joint_int": None, "joint_ext": None},
+                "joint_int": None, "joint_ext": None,
+                "matiere": None},   # matière de parclose : alu (défaut) / acier / inox — choix auto selon l'épaisseur
     "sans": [], "ajouts": [], "statut": "brouillon", "notes": "",
     "documents": True,   # False : position conservée dans l'affaire mais exclue de la génération des documents
     "traverses": [],   # traverses intermédiaires : [{"champ": id du champ, "cote": mm depuis le bas du champ}]
@@ -82,6 +83,8 @@ def normaliser(p: dict) -> dict:
     v = p["vitrage"]
     if not v.get("epaisseur"):
         v["epaisseur"] = cat.vitrages()[p["serie"]]["defaut"]
+    if v.get("matiere") not in cat.parclosage()["matieres"]:
+        v["matiere"] = cat.parclosage()["matiere_defaut"]
     p["liens"] = sorted(liens)
     champs_ok = {e["champ"] for e in g["pieces"] if e["cat"] in ("vitrage_l", "vitrage_h")}
     tr = []
@@ -102,21 +105,44 @@ def passage_libre(p: dict) -> dict:
             "largeur_service": p["Wvs"] - 93, "hauteur": p["Hv"] - 20}
 
 
-def _substitutions(p: dict, alertes: list) -> dict:
+def choix_parclosage(p: dict, alertes: list | None = None) -> dict:
+    """Parclose, joints de vitrage et pont de feuillure retenus pour l'épaisseur et la matière de la position :
+    solution automatique des tableaux Forster (data/parclosage.json), surchargée par les choix manuels."""
+    alertes = alertes if alertes is not None else []
+    v = p["vitrage"]
+    ep, mat = v["epaisseur"], v.get("matiere")
+    sols = cat.solutions_parclosage(p["serie"], ep, mat)
+    nom_mat = cat.parclosage()["matieres"].get(mat, mat)
+    if not sols:
+        lo, hi = cat.plage_parclosage(p["serie"])
+        alertes.append(f"aucune parclose {nom_mat.lower()} {p['serie']} pour un vitrage de {ep:g} mm "
+                       f"(tableaux Forster : {lo}–{hi} mm) : parclose et joints de l'export standard conservés")
+        retenue = {}
+    else:
+        retenue = dict(sols[0])
+        if retenue["ecart"]:
+            alertes.append(f"vitrage {ep:g} mm : parclose choisie pour {retenue['y']:g} mm (tableaux au mm près)")
+        if mat == "alu" and retenue["statut"] != "tableau Forster" and not (p["serie"] == "presto" and float(ep) == 9):
+            alertes.append(f"parclose alu {p['serie']} {retenue['parclose']} : {retenue['statut']}")
+    for role in ("parclose", "joint_int", "joint_ext"):
+        if v.get(role):
+            retenue[role] = v[role]
+            retenue["manuel"] = True
+    if retenue.get("manuel") and sols and not any(all(s[r] == retenue.get(r) for r in ("parclose", "joint_int", "joint_ext"))
+                                                  for s in sols):
+        alertes.append(f"combinaison parclose / joints choisie à la main hors tableau Forster pour {ep:g} mm : à vérifier")
+    return {"retenue": retenue, "solutions": sols}
+
+
+def _substitutions(p: dict, alertes: list, choix: dict | None = None) -> dict:
     """Référence standard -> référence retenue (vitrage, DIN)."""
     sub = {}
-    vt = cat.vitrages()[p["serie"]]
-    roles = vt["roles"]
-    ep = p["vitrage"]["epaisseur"]
-    ligne = next((l for l in vt["lignes"] if float(l["epaisseur"]) == float(ep)), None)
-    if ligne is None:
-        alertes.append(f"épaisseur de remplissage {ep} mm absente de l'abaque {p['serie']} : "
-                       f"parclose et joints de l'export standard conservés (abaque à compléter)")
-        ligne = {}
+    roles = cat.vitrages()[p["serie"]]["roles"]
+    ret = (choix or choix_parclosage(p, alertes))["retenue"]
     for role, ref_std in roles.items():
-        choix = p["vitrage"].get(role) or ligne.get(role)
-        if choix and choix != ref_std:
-            sub[ref_std] = choix
+        choisi = ret.get(role)
+        if choisi and choisi != ref_std:
+            sub[ref_std] = choisi
     gauche = p["din"] == "G"
     for g, d in PAIRES_DIN:
         if gauche:
@@ -181,7 +207,8 @@ def calculer_position(p: dict) -> dict:
     p = normaliser(copy.deepcopy(p))
     f = cat.info_figure(p["figure"])
     alertes = []
-    sub = _substitutions(p, alertes)
+    parclo = choix_parclosage(p, alertes)
+    sub = _substitutions(p, alertes, parclo)
     r = calculer(p["serie"], p["sens"], p["figure"], W=p["W"], H=p["H"], Hv=p["Hv"],
                  Wvs=p["Wvs"], Wvf=p["Wvf"], paumelles=p["paumelles"], traverses=p["traverses"])
     alertes += r["alertes"]
@@ -239,7 +266,7 @@ def calculer_position(p: dict) -> dict:
     alertes += controles(res, paumelles=p["paumelles"], poids_vitrage_kg_m2=masse)
     poids = _poids(champs, masse)
     return {"position": p, "figure": f, "champs": champs, "alertes": alertes, "masse_vitrage_m2": masse,
-            "passage_libre": passage_libre(p), "poids": poids,
+            "passage_libre": passage_libre(p), "poids": poids, "parclosage": parclo,
             "types_champs": {cid: (pcs[0].get("type_champ") if pcs else "") for cid, pcs in champs.items()}}
 
 

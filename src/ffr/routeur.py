@@ -72,7 +72,7 @@ def _repere_libre(pr, base):
 
 def _resume_calcul(c, avec_svg=True):
     out = {k: c[k] for k in ("position", "figure", "champs", "alertes", "passage_libre", "poids", "types_champs",
-                             "cout", "description", "masse_vitrage_m2") if k in c}
+                             "cout", "description", "masse_vitrage_m2", "parclosage") if k in c}
     if avec_svg:
         out["svg"] = svg(c)
     return out
