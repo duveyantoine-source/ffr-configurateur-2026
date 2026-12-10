@@ -25,6 +25,10 @@ python app/serveur.py          # http://localhost:8765   (Windows : double-clic 
 | Excel | positions, nomenclature, besoin matière, débit (format provisoire : `src/ffr/excel.py`) |
 | DXF | élévations de toutes les positions (calques DORMANT / VANTAIL / VITRAGE / COTES) |
 
+**Version navigateur (test)** : https://duveyantoine-source.github.io/ffr-configurateur-2026/web/ — sans serveur, le code Python
+tourne dans la page (Pyodide). Premier chargement ≈ 15-30 s ; affaires stockées dans le navigateur (Exporter / Importer
+en `.ffr.json` pour les échanger). La logique d'API est commune aux deux modes (`src/ffr/routeur.py`).
+
 Chaque référence article des PDF, de l'Excel et de l'interface est un lien vers sa page Docu Portal
 (`docuportal_base` + référence, réglable dans `config.local.json` ou `FFR_DOCUPORTAL_BASE`).
 

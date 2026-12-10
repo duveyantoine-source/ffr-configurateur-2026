@@ -8,9 +8,18 @@ const nb = (x, d = 0) => (x == null || x === "" || isNaN(x)) ? "" : Number(x).to
 const eur = (x) => x == null ? "—" : nb(x, 2) + " €";
 
 let CAT = null;
+let MODE_NAVIGATEUR = false;   // true : pas de serveur, le Python tourne dans le navigateur (GitHub Pages)
 const etat = { affaire: null, synthese: null, edition: null, calc: null, onglet: "positions", sale: false };
 
 async function api(chemin, opts = {}) {
+  if (MODE_NAVIGATEUR) {
+    const [ch, qs] = chemin.split("?");
+    const r = await FFR_PY.requete(opts.method || "GET", "/api" + ch, Object.fromEntries(new URLSearchParams(qs || "")), opts.body ?? null);
+    if (r.statut === 204) return null;
+    const d = typeof r.contenu === "string" ? JSON.parse(r.contenu) : r.contenu;
+    if (r.statut >= 400) throw new Error(d.erreur || "erreur " + r.statut);
+    return d;
+  }
   const r = await fetch("/api" + chemin, {
     headers: { "Content-Type": "application/json" }, ...opts,
     body: opts.body && typeof opts.body !== "string" ? JSON.stringify(opts.body) : opts.body,
@@ -31,12 +40,56 @@ function lienRef(ref) {
   return `<a class="ref" href="${esc(CAT.docuportal_base + ref)}" target="_blank" rel="noopener" title="Ouvrir dans Docu Portal">${esc(ref)}</a>`;
 }
 
+/* ------------------------------------------------------------------ mode navigateur : documents */
+async function interceptionDocuments(e) {
+  const a = e.target.closest("a[href^='/api/']");
+  if (!a) return;
+  e.preventDefault();
+  const url = new URL(a.getAttribute("href"), location.origin);
+  const pdfOnglet = !url.searchParams.has("telecharger") && /\/documents\/(offre|matiere|bons|debit|plans)$/.test(url.pathname);
+  const fen = pdfOnglet ? window.open("", "_blank") : null;
+  if (fen) fen.document.write("<p style='font:16px Arial;padding:24px'>Génération du document…</p>");
+  toast("Génération en cours…");
+  try {
+    const r = await FFR_PY.requete("GET", url.pathname, Object.fromEntries(url.searchParams));
+    if (r.statut >= 400) throw new Error(JSON.parse(r.contenu).erreur);
+    const blob = new Blob([r.contenu], { type: r.type });
+    const lien = URL.createObjectURL(blob);
+    if (fen) { fen.location.href = lien; }
+    else { const t = document.createElement("a"); t.href = lien; t.download = r.nom || "document"; document.body.appendChild(t); t.click(); t.remove(); }
+    setTimeout(() => URL.revokeObjectURL(lien), 120000);
+    toast("Document prêt");
+  } catch (err) { if (fen) fen.close(); toast("Erreur : " + err.message); }
+}
+
+async function vignettes(racine) {
+  for (const img of $$("img[data-gid]", racine)) {
+    if (!MODE_NAVIGATEUR) { img.src = `/api/bibliotheque/${img.dataset.gid}.svg`; continue; }
+    const r = await FFR_PY.requete("GET", `/api/bibliotheque/${img.dataset.gid}.svg`);
+    if (!img.isConnected) return;
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(r.contenu);
+  }
+}
+
 /* ------------------------------------------------------------------ routeur */
 window.addEventListener("hashchange", route);
 window.addEventListener("beforeunload", (e) => { if (etat.sale) { e.preventDefault(); e.returnValue = ""; } });
 
 async function demarrer() {
-  CAT = await api("/catalogue");
+  try {
+    const r = await fetch("/api/catalogue");
+    if (!r.ok) throw new Error();
+    CAT = await r.json();
+  } catch {
+    MODE_NAVIGATEUR = true;
+    $("#vue").innerHTML = `<div class="carte vide"><h2>Démarrage de soft FFR</h2><p id="progres">…</p>
+      <p class="aide">Version navigateur : le moteur Python s'exécute dans cette page (≈ 15 à 30 s au premier lancement, ensuite en cache).
+      Les affaires sont enregistrées dans ce navigateur.</p></div>`;
+    try { await FFR_PY.demarrer((m) => { const e = $("#progres"); if (e) e.textContent = m; }); }
+    catch (e) { $("#vue").innerHTML = `<div class="carte"><h2>Démarrage impossible</h2><p>${esc(e.message)}</p></div>`; return; }
+    CAT = await api("/catalogue");
+    document.addEventListener("click", interceptionDocuments, true);
+  }
   const logo = await fetch("assets/logo-forster.svg").then((r) => r.text()).catch(() => "forster");
   $("#logo").innerHTML = logo.replace(/<\?xml[^>]*>|<!--[\s\S]*?-->/g, "");
   route();
@@ -67,7 +120,10 @@ async function vueAffaires() {
   $("#vue").innerHTML = `
     <div class="entete"><div><div class="overline">soft FFR</div><h1>Affaires</h1>
       <div class="muted">Créez une affaire, ajoutez des positions depuis la bibliothèque, sortez les documents.</div></div>
-      <button class="btn" id="nouvelle">+ Nouvelle affaire</button></div>
+      <div class="barre"><label class="btn btn--off" for="import-aff">Importer (.ffr.json)</label>
+        <input type="file" id="import-aff" accept=".json,application/json" hidden>
+        <button class="btn" id="nouvelle">+ Nouvelle affaire</button></div></div>
+    ${MODE_NAVIGATEUR ? `<div class="alerte" style="margin-bottom:16px">Version navigateur (test) : les affaires sont enregistrées dans ce navigateur uniquement. Utilisez Exporter / Importer pour les échanger.</div>` : ""}
     ${lst.length ? `<div class="grille grille--affaires">${lst.map((a) => `
       <div class="carte affaire" data-id="${a.id}">
         <h3>${esc(a.nom)}</h3>
@@ -77,6 +133,11 @@ async function vueAffaires() {
       </div>`).join("")}</div>` : `<div class="carte vide">Aucune affaire pour l'instant.</div>`}`;
   $$(".affaire").forEach((el) => el.onclick = () => (location.hash = `#/affaire/${el.dataset.id}`));
   $("#nouvelle").onclick = () => modaleAffaire();
+  $("#import-aff").onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const n = await api("/projets/import", { method: "POST", body: JSON.parse(await f.text()) }); location.hash = `#/affaire/${n.id}`; }
+    catch (err) { toast("Import impossible : " + err.message); }
+  };
 }
 
 function modaleAffaire(pr) {
@@ -113,6 +174,7 @@ async function vueAffaire(id) {
       <h1>${esc(pr.nom)}</h1><div class="muted">${esc(pr.client || "Client non renseigné")}${pr.charge_etudes ? " · " + esc(pr.charge_etudes) : ""}</div></div>
       <div class="barre"><button class="btn btn--off" id="infos">Modifier</button>
         <button class="btn btn--off" id="dupl-aff">Dupliquer</button>
+        <a class="btn btn--off" href="/api/projets/${pr.id}/documents/json">Exporter</a>
         <button class="btn btn--danger" id="suppr-aff">Supprimer</button>
         <button class="btn" id="ajout">+ Position depuis la bibliothèque</button></div></div>
     <div class="onglets">${["positions:Positions", "documents:Documents", "matiere:Besoin matière", "debit:Débit", "parametres:Paramètres"]
@@ -261,7 +323,7 @@ function modaleBibliotheque(pid) {
     const s = $("#b-serie").value, se = $("#b-sens").value, v = $("#b-vtx").value;
     const lst = CAT.bibliotheque.filter((e) => (!s || e.serie === s) && (!se || e.sens === se) && (!v || e.nb_vantaux == v));
     $("#b-grille").innerHTML = lst.map((e) => `<div class="biblio__item" data-id="${esc(e.id)}">
-      <img loading="lazy" src="/api/bibliotheque/${encodeURIComponent(e.id).replace(/%7C/g, "|")}.svg" alt="">
+      <img data-gid="${esc(e.id)}" alt="">
       <b>${esc(e.serie)} · ${e.sens === "int" ? "Int" : "Ext"} ${esc(e.figure)}</b><span>${esc(e.libelle)}</span>
       <span>${nb(e.W)} × ${nb(e.H)}</span></div>`).join("");
     $$(".biblio__item").forEach((el) => el.onclick = async () => {
@@ -269,9 +331,10 @@ function modaleBibliotheque(pid) {
       fermerModale(); location.hash = `#/affaire/${pid}/position/${pos.id}`;
     });
   };
-  ["#b-serie", "#b-sens", "#b-vtx"].forEach((s) => ($(s).onchange = rendre));
+  const rendre0 = rendre;
+  ["#b-serie", "#b-sens", "#b-vtx"].forEach((s) => ($(s).onchange = () => { rendre0(); vignettes($("#b-grille")); }));
   $("#b-fermer").onclick = fermerModale;
-  rendre();
+  rendre(); vignettes($("#b-grille"));
 }
 
 /* ------------------------------------------------------------------ éditeur de position */
