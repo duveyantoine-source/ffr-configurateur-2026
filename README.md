@@ -21,8 +21,7 @@ python app/serveur.py          # http://localhost:8765   (Windows : double-clic 
 | Besoin matière (PDF) | profilés en barres (issu du débit optimisé), joints en rouleaux optimisés, quincaillerie en UV, prix |
 | Bons d'atelier (PDF) | par position : élévation avec repères de coupe, planche des coupes, puis par champ : profilés, coupes, orientations, parcloses, vitrages, ferrures, joints |
 | Débit optimisé (PDF) | optimisation globale multi-châssis, barres dessinées, chutes réutilisables |
-| Plans (PDF) | élévation vue extérieure cotée avec repères de coupe + ferrures + remplissages, page des coupes de la position |
-| Parclosage Unico / Parclosage Presto (PDF) | par épaisseur de vitrage : récapitulatif des composants (parcloses, joints de vitrage, ponts de feuillure, boutons), liste de coupe des parcloses, détail par position et par champ |
+| Plans (PDF) | une page par position façon LogiKal : cartouche, élévation vue extérieure avec traits de coupe A-A, B-B…, coupe horizontale et coupe(s) verticale(s) cotées (cotes recalculées), ferrures + remplissages |
 
 Parcloses : `data/parclosage.json` reprend les tableaux Forster de vitrage à sec (presto VP 3.8.22-23, unico 6.7.2-6.7.3).
 Dans l'éditeur (Remplissage), l'épaisseur et la matière (aluminium / acier / inox) donnent automatiquement la parclose,
@@ -65,10 +64,26 @@ Les catalogues `Catalogue de coupe unico.pdf` / `presto.pdf` (32 élévations re
 
 `src/ffr/coupes.py` recale les repères sur l'élévation de la position chiffrée (interpolation par zones : dormant, fixes,
 vantaux, imposte ; distance conservée près des profilés). Éditeur : repères cliquables sur l'élévation, onglet **Coupes**
-(références liées à Docu Portal, en gras si chiffrées dans la position). Plans et bons d'atelier : mêmes repères + planche
+(références liées à Docu Portal, en gras si chiffrées dans la position). Bons d'atelier : mêmes repères + planche
 des coupes à échelle commune. Les dessins sont ceux du catalogue (remplissage 24 mm Unico, 9 mm Presto) : une note le
 signale si le remplissage, la DIN ou des traverses intermédiaires diffèrent. Mode navigateur : les PNG des coupes ne sont
 téléchargés qu'à la première génération de plans / bons d'atelier.
+
+## Plans façon LogiKal (coupes horizontale et verticale)
+
+Les plans LogiKal des positions types (`Plans unico.pdf`, `Plans presto.pdf` : une page par figure, élévation repérée
+A-A, B-B…, coupe horizontale sous l'élévation, coupes verticales à droite, avec interruptions) sont traités par
+`python outils/plans_logikal.py` (PDF dans `sources/catalogue_coupe/`, non versionnés) :
+
+- `web/assets/plans/<série>/<sens>-<figure>-<lettres>.png` : chaque coupe, les cotes qui dépendent des dimensions
+  (≥ 200 mm) effacées ;
+- `data/plans.json` : traits de coupe de l'élévation (mm), et pour chaque coupe les cotes effacées (position du texte,
+  extrémités réelles en mm retrouvées en résolvant les chaînes de cotes du plan type), échelle.
+
+`src/ffr/plans.py` recale les traits et les extrémités des cotes sur la position chiffrée (même recalage que les
+coupes catalogue) et réécrit les valeurs : la cote hors tout suit la largeur / hauteur, les cotes de zones se
+répartissent comme dans l'élévation. Les cotes de profilés (< 200 mm) sont celles du dessin. Une figure sans plan
+type garde l'ancienne présentation (élévation + coupes de principe).
 
 ## Import d'une demande de devis (mail analysé par Claude)
 

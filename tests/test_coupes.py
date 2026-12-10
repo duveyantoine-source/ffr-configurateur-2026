@@ -62,6 +62,5 @@ def test_documents_contiennent_les_coupes():
     a = calculer_affaire({"id": "t", "nom": "Essai", "positions": [p]})
     from pypdf import PdfReader
     import io
-    for f in (documents.plans, documents.bons_atelier):
-        txt = "".join(pg.extract_text() for pg in PdfReader(io.BytesIO(f(a))).pages)
-        assert "Coupe 2" in txt and "Coupe 6" in txt, f.__name__
+    txt = "".join(pg.extract_text() for pg in PdfReader(io.BytesIO(documents.bons_atelier(a))).pages)
+    assert "Coupe 2" in txt and "Coupe 6" in txt
