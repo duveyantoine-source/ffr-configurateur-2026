@@ -21,6 +21,7 @@ from .excel import classeur
 from .position import calculer_position, depuis_bibliotheque, normaliser, nouvelle
 from .projet import calculer_affaire, nouveau_projet
 
+CHAMPS_COPIES = ("client", "reference", "charge_etudes", "notes", "couts", "debit", "chiffrage_mo", "remises_groupes")
 XLSX = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
 
 
@@ -88,6 +89,7 @@ def catalogue_json():
         "classements": {"effraction": ["", "CR2", "CR3"], "feu": ["", "E30", "EI30", "EI60", "EI90"]},
         "docuportal_base": config()["docuportal_base"],
         "couts_defaut": config()["couts_defaut"],
+        "sections": {k: "assets/profils/" + v for k, v in cat._index_sections().items()},
         "articles": {k: {"designation": v.get("designation"), "prix": v.get("prix"), "unite": v.get("unite_prix")}
                      for k, v in cat.articles().items()},
     }
@@ -155,7 +157,7 @@ def _router(m, seg, rq, d, stock):
         if not isinstance(src, dict) or "positions" not in src:
             return Reponse.erreur("fichier d'affaire invalide")
         pr = nouveau_projet(src.get("nom") or "Affaire importée")
-        for k in ("client", "reference", "charge_etudes", "notes", "couts", "debit"):
+        for k in CHAMPS_COPIES:
             if src.get(k) is not None:
                 pr[k] = src[k]
         for p in src["positions"]:
@@ -175,6 +177,16 @@ def _router(m, seg, rq, d, stock):
                     pr[k] = d[k]
             if "couts" in d:
                 pr["couts"] = {**pr.get("couts", {}), **{k: float(v) for k, v in d["couts"].items()}}
+            if "chiffrage_mo" in d:
+                pr["chiffrage_mo"] = bool(d["chiffrage_mo"])
+            if "archive" in d:
+                pr["archive"] = bool(d["archive"])
+            if "remises_groupes" in d:
+                try:
+                    pr["remises_groupes"] = {str(k): max(0.0, min(100.0, float(v or 0)))
+                                             for k, v in (d["remises_groupes"] or {}).items()}
+                except (TypeError, ValueError, AttributeError):
+                    return Reponse.erreur("remises_groupes : pourcentages numériques attendus")
             if "debit" in d:
                 pr["debit"] = {**pr.get("debit", {}), **{k: float(v) for k, v in d["debit"].items()}}
             if "ordre" in d:
@@ -188,16 +200,20 @@ def _router(m, seg, rq, d, stock):
     action = seg[2] if n > 2 else None
     if action == "dupliquer" and n == 3 and m == "POST":
         neuf = nouveau_projet(pr["nom"] + " (copie)")
-        for k in ("client", "reference", "charge_etudes", "notes", "couts", "debit"):
+        for k in CHAMPS_COPIES:
             neuf[k] = copy.deepcopy(pr.get(k, neuf.get(k)))
         for p in pr["positions"]:
             p = copy.deepcopy(p)
             p.pop("id", None)
             neuf["positions"].append(nouvelle(**p))
         return Reponse.json(stock.ecrire(neuf), 201)
+    if action == "groupes-remise" and n == 3 and m == "GET":
+        a = calculer_affaire(pr)
+        return Reponse.json({"groupes_remise": a["groupes_remise"], "remises_groupes": a["couts"]["remises_groupes"]})
     if action == "synthese" and m == "GET":
         a = calculer_affaire(pr)
         return Reponse.json({"projet": a["projet"], "positions": [_resume_calcul(c) for c in a["calculs"]],
+                             "groupes_remise": a["groupes_remise"], "chiffrage_mo": a["chiffrage_mo"],
                              "erreurs": a["erreurs"], "total_offre": a["total_offre"],
                              "total_cout_revient": a["total_cout_revient"], "matiere": a["matiere"],
                              "debit": [{k: v for k, v in x.items() if k != "barres"} for x in a["debit"]["profils"]]})

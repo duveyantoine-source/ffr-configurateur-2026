@@ -28,6 +28,25 @@ def articles():
 
 
 @lru_cache
+def _index_sections():
+    chemin = RACINE / "web/assets/profils/index.json"
+    return json.loads(chemin.read_text(encoding="utf-8")) if chemin.exists() else {}
+
+
+def image_section(ref: str | None):
+    """Image PNG de la section du profilé (web/assets/profils, rendue depuis les DXF LogiKal) ou None."""
+    if not ref:
+        return None
+    idx = _index_sections()
+    nom = idx.get(ref) or idx.get(article(ref).get("ref") or "")
+    if not nom:
+        d = re.sub(r"\D", "", str(ref))[:6]
+        nom = next((v for k, v in idx.items() if re.sub(r"\D", "", k)[:6] == d), None) if len(d) == 6 else None
+    chemin = RACINE / "web/assets/profils" / nom if nom else None
+    return chemin if chemin and chemin.exists() else None
+
+
+@lru_cache
 def packs():
     return _json("data/packs_quincaillerie.json")
 

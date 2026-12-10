@@ -132,3 +132,24 @@ label.case input { width: auto; }
 .toast { position: fixed; bottom: 20px; right: 20px; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: var(--radius-md); z-index: 20; }
 .vide { text-align: center; padding: 48px; color: var(--muted); }
 @media (max-width: 1100px) { .editeur { grid-template-columns: 1fr; } .apercu { position: static; } .app__nav { display: none; } }
+.grise { opacity: .45; }
+.affaire--archive { opacity: .65; border-style: dashed; }
+/* élévation interactive de l'éditeur */
+.apercu .dessin { position: relative; }
+.dessin text.cote-edit { cursor: pointer; fill: var(--brand-blue, #003c75); font-weight: 600; }
+.dessin text.cote-edit:hover { fill: #1a0df4; text-decoration: underline; }
+.dessin text.cote-liee { fill: #7a8699; font-weight: 400; }
+.saisie-cote { position: absolute; z-index: 5; height: 28px; padding: 2px 6px; font-size: 14px; text-align: center;
+  border: 2px solid #1a0df4; border-radius: 4px; background: #fff; box-shadow: 0 2px 8px rgba(5,25,57,.25); }
+details.repliable { margin-bottom: 12px; }
+details.repliable > summary { cursor: pointer; font-weight: 600; color: var(--ink); padding: 6px 0; }
+details.repliable > fieldset { margin-top: 6px; }
+.btn-traverse { position: absolute; z-index: 4; transform: translateX(-50%); font-size: 12px; padding: 3px 9px;
+  border-radius: 12px; border: 1px solid #1a0df4; background: #fff; color: #1a0df4; cursor: pointer; box-shadow: 0 1px 4px rgba(5,25,57,.2); }
+.btn-traverse:hover { background: #1a0df4; color: #fff; }
+.suppr-traverse { position: absolute; z-index: 4; width: 18px; height: 18px; line-height: 15px; padding: 0; font-size: 14px;
+  border-radius: 50%; border: 1px solid #b42318; background: #fff; color: #b42318; cursor: pointer; }
+.suppr-traverse:hover { background: #b42318; color: #fff; }
+.dessin rect[data-traverse] { fill: #c3ccd8; }
+.ref-section { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.ref-section img { width: 30px; height: 30px; object-fit: contain; background: #fff; border: 1px solid var(--border-200); border-radius: 3px; }

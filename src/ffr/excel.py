@@ -49,7 +49,8 @@ def classeur(affaire) -> bytes:
                  ("Chargé d'études", pr.get("charge_etudes")), ("Date", affaire["date"]),
                  ("Nombre de positions", len(affaire["calculs"])),
                  ("Total coût de revient HT", affaire["total_cout_revient"]), ("Total offre HT", affaire["total_offre"]),
-                 ("Achat matière conditionnée HT", affaire["matiere"]["total"])):
+                 ("Achat matière conditionnée HT", affaire["matiere"]["total"]),
+                 ("Chiffrage main d'œuvre / coefficient / vitrage", "activé" if affaire.get("chiffrage_mo") else "désactivé")):
         ws.append([k, v])
         ws.cell(row=ws.max_row, column=1).font = Font(bold=True)
     ws.column_dimensions["A"].width, ws.column_dimensions["B"].width = 32, 40
@@ -85,6 +86,11 @@ def classeur(affaire) -> bytes:
                           x["unite"], x["prix_unitaire"], x["total"]])
     _feuille(wb, "Besoin matière", ["Section", "Référence", "Désignation", "Conditionnement", "Nécessaire",
                                     "Acheté", "Unité", "Prix U HT", "Total HT"], rangs, col_ref=1)
+
+    _feuille(wb, "Remises", ["Groupe de remise", "Nb articles", "Montant brut HT", "Remise %", "Montant net HT",
+                             "Articles"],
+             [[g["groupe"], g["nb_articles"], g["brut"], g["remise_pct"], g["net"], ", ".join(g["articles"])]
+              for g in affaire.get("groupes_remise") or []])
 
     rangs = []
     for pf in affaire["debit"]["profils"]:

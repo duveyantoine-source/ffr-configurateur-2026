@@ -17,6 +17,41 @@ from .matiere import besoin_matiere, cout_revient, description_position
 from .position import calculer_position, normaliser
 
 
+def resume_projet(d: dict) -> dict:
+    """Ligne de la liste des affaires (commune aux stockages fichiers et navigateur)."""
+    return ({k: d.get(k) for k in ("id", "nom", "client", "reference", "modifie_le", "cree_le")}
+            | {"nb_positions": len(d.get("positions", [])), "archive": bool(d.get("archive"))})
+
+
+# Valeurs neutres quand le chiffrage main d'œuvre / coefficient / vitrage est désactivé (réglage par défaut)
+COUTS_NEUTRES = {"taux_horaire": 0.0, "heures_base_position": 0.0, "heures_par_vantail": 0.0,
+                 "heures_par_champ_fixe": 0.0, "heures_par_m_soudure": 0.0, "coef_vente": 1.0,
+                 "remise_matiere_pct": 0.0, "vitrage_eur_m2": 0.0}
+
+
+def couts_effectifs(projet: dict) -> dict:
+    """Paramètres de coût réellement appliqués : saisis si « chiffrage_mo » est coché, neutres sinon
+    (affaires existantes sans ce réglage = décoché). Les remises par groupe s'appliquent dans tous les cas."""
+    couts = {**config()["couts_defaut"], **(projet.get("couts") or {})}
+    if not projet.get("chiffrage_mo"):
+        couts.update(COUTS_NEUTRES)
+    couts["remises_groupes"] = {str(k): float(v or 0) for k, v in (projet.get("remises_groupes") or {}).items()}
+    return couts
+
+
+def synthese_groupes(calculs: list[dict], remises: dict) -> list[dict]:
+    """Groupes de remise des articles utilisés dans l'affaire : nb d'articles, montants brut / net (x quantités)."""
+    g = {}
+    for c in calculs:
+        q = c["position"]["quantite"]
+        for k, v in c["cout"].get("groupes", {}).items():
+            e = g.setdefault(k, {"brut": 0.0, "net": 0.0, "refs": set()})
+            e["brut"] += v["brut"] * q; e["net"] += v["net"] * q; e["refs"].update(v["refs"])
+    return [{"groupe": k, "nb_articles": len(v["refs"]), "brut": round(v["brut"], 2),
+             "remise_pct": float(remises.get(k) or 0), "net": round(v["net"], 2), "articles": sorted(v["refs"])}
+            for k, v in sorted(g.items(), key=lambda kv: (kv[0] == "sans groupe", kv[0]))]
+
+
 class StockageFichiers:
     def __init__(self, dossier: str | None = None):
         self.dossier = Path(dossier or config()["dossier_projets"])
@@ -34,8 +69,7 @@ class StockageFichiers:
                 d = json.loads(f.read_text(encoding="utf-8"))
             except Exception:
                 continue
-            out.append({k: d.get(k) for k in ("id", "nom", "client", "reference", "modifie_le", "cree_le")}
-                       | {"nb_positions": len(d.get("positions", []))})
+            out.append(resume_projet(d))
         return sorted(out, key=lambda x: x.get("modifie_le") or "", reverse=True)
 
     def lire(self, pid):
@@ -58,12 +92,13 @@ def nouveau_projet(nom="Nouvelle affaire", **kw):
             "reference": kw.get("reference", ""), "charge_etudes": kw.get("charge_etudes", ""),
             "notes": "", "cree_le": now, "modifie_le": now,
             "couts": copy.deepcopy(config()["couts_defaut"]), "debit": copy.deepcopy(config()["debit"]),
+            "chiffrage_mo": False, "remises_groupes": {}, "archive": False,
             "positions": []}
 
 
 def calculer_affaire(projet: dict) -> dict:
     """Calcule toutes les positions, le débit global, le besoin matière et les coûts."""
-    couts = {**config()["couts_defaut"], **(projet.get("couts") or {})}
+    couts = couts_effectifs(projet)
     calculs, erreurs = [], []
     for p in projet.get("positions", []):
         try:
@@ -78,6 +113,8 @@ def calculer_affaire(projet: dict) -> dict:
     mat = besoin_matiere(calculs, debit, couts)
     total_offre = round(sum(c["cout"]["prix_total"] for c in calculs), 2)
     total_cr = round(sum(c["cout"]["cout_revient"] * c["position"]["quantite"] for c in calculs), 2)
-    return {"projet": projet, "couts": couts, "calculs": calculs, "debit": debit, "matiere": mat,
+    groupes = synthese_groupes(calculs, couts["remises_groupes"])
+    return {"projet": projet, "couts": couts, "chiffrage_mo": bool(projet.get("chiffrage_mo")),
+            "groupes_remise": groupes, "calculs": calculs, "debit": debit, "matiere": mat,
             "erreurs": erreurs, "total_offre": total_offre, "total_cout_revient": total_cr,
             "date": dt.date.today().strftime("%d/%m/%Y")}

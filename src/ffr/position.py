@@ -25,6 +25,7 @@ DEFAUT = {
     "vitrage": {"epaisseur": None, "description": "Sans vitrage", "parclose": None, "masse_m2": None,
                 "joint_int": None, "joint_ext": None},
     "sans": [], "ajouts": [], "statut": "brouillon", "notes": "",
+    "traverses": [],   # traverses intermédiaires : [{"champ": id du champ, "cote": mm depuis le bas du champ}]
 }
 
 # Pièces DIN : (DIN G, DIN D)
@@ -80,6 +81,13 @@ def normaliser(p: dict) -> dict:
     if not v.get("epaisseur"):
         v["epaisseur"] = cat.vitrages()[p["serie"]]["defaut"]
     p["liens"] = sorted(liens)
+    champs_ok = {e["champ"] for e in g["pieces"] if e["cat"] in ("vitrage_l", "vitrage_h")}
+    tr = []
+    for t in p.get("traverses") or []:
+        if isinstance(t, dict) and str(t.get("champ")) in champs_ok:
+            c = t.get("cote")
+            tr.append({"champ": str(t["champ"]), "cote": None if c in (None, "") else round(float(c), 1)})
+    p["traverses"] = tr
     return p
 
 
@@ -173,7 +181,7 @@ def calculer_position(p: dict) -> dict:
     alertes = []
     sub = _substitutions(p, alertes)
     r = calculer(p["serie"], p["sens"], p["figure"], W=p["W"], H=p["H"], Hv=p["Hv"],
-                 Wvs=p["Wvs"], Wvf=p["Wvf"], paumelles=p["paumelles"])
+                 Wvs=p["Wvs"], Wvf=p["Wvf"], paumelles=p["paumelles"], traverses=p["traverses"])
     alertes += r["alertes"]
     pack_lignes, pack_paum = ([], None)
     if p["pack"] and p["pack"] != "standard":

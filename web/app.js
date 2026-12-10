@@ -9,6 +9,10 @@ const eur = (x) => x == null ? "—" : nb(x, 2) + " €";
 
 let CAT = null;
 let MODE_NAVIGATEUR = false;   // true : pas de serveur, le Python tourne dans le navigateur (GitHub Pages)
+const memo = {   // préférences d'affichage par onglet du navigateur (peut être indisponible : navigation privée…)
+  get(k) { try { return sessionStorage.getItem(k); } catch { return null; } },
+  set(k, v) { try { sessionStorage.setItem(k, v); } catch { /* sans effet */ } },
+};
 const etat = { affaire: null, synthese: null, edition: null, calc: null, onglet: "positions", sale: false };
 
 async function api(chemin, opts = {}) {
@@ -35,8 +39,10 @@ function toast(msg) {
   clearTimeout(toast._t); toast._t = setTimeout(() => (t.hidden = true), 2500);
 }
 
-function lienRef(ref) {
+function lienRef(ref, avecSection = false) {
   if (!ref) return "";
+  const img = avecSection && CAT.sections ? (CAT.sections[ref] || CAT.sections[CAT.articles[ref]?.ref]) : null;
+  if (img) return `<span class="ref-section"><img src="${esc(img)}" alt="" loading="lazy" title="Section ${esc(ref)}">${lienRef(ref)}</span>`;
   return `<a class="ref" href="${esc(CAT.docuportal_base + ref)}" target="_blank" rel="noopener" title="Ouvrir dans Docu Portal">${esc(ref)}</a>`;
 }
 
@@ -116,7 +122,10 @@ function navAffaire(pr) {
 /* ------------------------------------------------------------------ affaires */
 async function vueAffaires() {
   etat.affaire = null; navAffaire(null);
-  const lst = await api("/projets");
+  const tous = await api("/projets");
+  const voirArch = memo.get("ffr:archives") === "1";
+  const nbArch = tous.filter((a) => a.archive).length;
+  const lst = tous.filter((a) => voirArch || !a.archive);
   $("#vue").innerHTML = `
     <div class="entete"><div><div class="overline">soft FFR</div><h1>Affaires</h1>
       <div class="muted">Créez une affaire, ajoutez des positions depuis la bibliothèque, sortez les documents.</div></div>
@@ -124,13 +133,22 @@ async function vueAffaires() {
         <input type="file" id="import-aff" accept=".json,application/json" hidden>
         <button class="btn" id="nouvelle">+ Nouvelle affaire</button></div></div>
     ${MODE_NAVIGATEUR ? `<div class="alerte" style="margin-bottom:16px">Version navigateur (test) : les affaires sont enregistrées dans ce navigateur uniquement. Utilisez Exporter / Importer pour les échanger.</div>` : ""}
+    <div class="barre" style="margin-bottom:12px"><label class="case"><input type="checkbox" id="voir-arch" ${voirArch ? "checked" : ""}> Afficher les archives (${nbArch})</label></div>
     ${lst.length ? `<div class="grille grille--affaires">${lst.map((a) => `
-      <div class="carte affaire" data-id="${a.id}">
-        <h3>${esc(a.nom)}</h3>
+      <div class="carte affaire${a.archive ? " affaire--archive" : ""}" data-id="${a.id}">
+        <h3>${esc(a.nom)}${a.archive ? ' <span class="badge">archivée</span>' : ""}</h3>
         <div class="muted">${esc(a.client || "—")}${a.reference ? " · " + esc(a.reference) : ""}</div>
         <div style="margin-top:10px" class="barre"><span class="badge">${a.nb_positions} position${a.nb_positions > 1 ? "s" : ""}</span>
-        <span class="aide">modifiée le ${esc((a.modifie_le || "").replace("T", " à ").slice(0, 18))}</span></div>
-      </div>`).join("")}</div>` : `<div class="carte vide">Aucune affaire pour l'instant.</div>`}`;
+        <span class="aide">modifiée le ${esc((a.modifie_le || "").replace("T", " à ").slice(0, 18))}</span>
+        <button class="btn btn--off btn--petit" data-arch="${a.archive ? 0 : 1}" style="margin-left:auto">${a.archive ? "Désarchiver" : "Archiver"}</button></div>
+      </div>`).join("")}</div>` : `<div class="carte vide">${tous.length ? "Toutes les affaires sont archivées." : "Aucune affaire pour l'instant."}</div>`}`;
+  $("#voir-arch").onchange = (e) => { memo.set("ffr:archives", e.target.checked ? "1" : "0"); vueAffaires(); };
+  $$("[data-arch]").forEach((b) => b.onclick = async (e) => {
+    e.stopPropagation();
+    const id = b.closest(".affaire").dataset.id;
+    await api(`/projets/${id}`, { method: "PUT", body: { archive: b.dataset.arch === "1" } });
+    toast(b.dataset.arch === "1" ? "Affaire archivée" : "Affaire désarchivée"); vueAffaires();
+  });
   $$(".affaire").forEach((el) => el.onclick = () => (location.hash = `#/affaire/${el.dataset.id}`));
   $("#nouvelle").onclick = () => modaleAffaire();
   $("#import-aff").onchange = async (e) => {
@@ -174,6 +192,7 @@ async function vueAffaire(id) {
       <h1>${esc(pr.nom)}</h1><div class="muted">${esc(pr.client || "Client non renseigné")}${pr.charge_etudes ? " · " + esc(pr.charge_etudes) : ""}</div></div>
       <div class="barre"><button class="btn btn--off" id="infos">Modifier</button>
         <button class="btn btn--off" id="dupl-aff">Dupliquer</button>
+        <button class="btn btn--off" id="arch-aff">${pr.archive ? "Désarchiver" : "Archiver"}</button>
         <a class="btn btn--off" href="/api/projets/${pr.id}/documents/json">Exporter</a>
         <button class="btn btn--danger" id="suppr-aff">Supprimer</button>
         <button class="btn" id="ajout">+ Position depuis la bibliothèque</button></div></div>
@@ -182,6 +201,10 @@ async function vueAffaire(id) {
     <div id="contenu"></div>`;
   $("#infos").onclick = () => modaleAffaire(pr);
   $("#ajout").onclick = () => modaleBibliotheque(pr.id);
+  $("#arch-aff").onclick = async () => {
+    await api(`/projets/${pr.id}`, { method: "PUT", body: { archive: !pr.archive } });
+    toast(pr.archive ? "Affaire désarchivée" : "Affaire archivée"); vueAffaire(pr.id);
+  };
   $("#dupl-aff").onclick = async () => { const n = await api(`/projets/${pr.id}/dupliquer`, { method: "POST" }); location.hash = `#/affaire/${n.id}`; };
   $("#suppr-aff").onclick = async () => {
     if (!confirm(`Supprimer définitivement l'affaire « ${pr.nom} » et ses ${pr.positions.length} positions ?`)) return;
@@ -270,7 +293,7 @@ function ongletMatiere(s) {
   const m = s.matiere;
   const sec = Object.entries(m.sections).filter(([, v]) => v.length).map(([k, v]) => `
     <h3>${k}</h3><table class="t"><thead><tr><th>Conditionnement</th><th>Référence</th><th>Désignation</th><th class="n">Nécessaire</th><th class="n">Prix U</th><th class="n">Total</th></tr></thead>
-    <tbody>${v.map((x) => `<tr><td>${esc(x.conditionnement)}</td><td>${lienRef(x.ref)}</td><td>${esc(x.designation)}</td>
+    <tbody>${v.map((x) => `<tr><td>${esc(x.conditionnement)}</td><td>${lienRef(x.ref, k === "Profilés")}</td><td>${esc(x.designation)}</td>
       <td class="n">${nb(x.necessaire, 2)} ${x.unite}</td><td class="n">${eur(x.prix_unitaire)}</td><td class="n">${eur(x.total)}</td></tr>`).join("")}</tbody>
     <tfoot><tr><td colspan="5">Somme ${k.toLowerCase()}</td><td class="n">${eur(m.totaux[k])}</td></tr></tfoot></table>`).join("");
   $("#contenu").innerHTML = `${m.alertes.map((a) => `<div class="alerte">${esc(a)}</div>`).join("")}
@@ -281,7 +304,7 @@ function ongletMatiere(s) {
 function ongletDebit(s) {
   $("#contenu").innerHTML = `<table class="t"><thead><tr><th>Référence</th><th>Désignation</th><th class="n">Barres</th><th class="n">Pièces</th>
     <th class="n">Nécessaire</th><th class="n">Chute</th><th>Chutes réutilisables (mm)</th></tr></thead>
-    <tbody>${s.debit.map((d) => `<tr><td>${lienRef(d.ref)}</td><td>${esc(d.designation)}</td><td class="n">${d.nb_barres} × ${nb(d.longueur_barre)}</td>
+    <tbody>${s.debit.map((d) => `<tr><td>${lienRef(d.ref, true)}</td><td>${esc(d.designation)}</td><td class="n">${d.nb_barres} × ${nb(d.longueur_barre)}</td>
       <td class="n">${d.nb_pieces}</td><td class="n">${nb(d.metres_necessaires, 2)} m</td><td class="n">${nb(d.taux_chute * 100, 1)} %</td>
       <td class="aide">${d.chutes_restantes.map((x) => nb(x)).join(", ") || "—"}</td></tr>`).join("")}</tbody></table>
     <p class="aide">Plan de coupe détaillé : onglet Documents → Débit optimisé. Paramètres (trait de scie, chutes) : onglet Paramètres.</p>`;
@@ -289,22 +312,47 @@ function ongletDebit(s) {
 
 function ongletParametres(s) {
   const pr = s.projet, c = { ...CAT.couts_defaut, ...pr.couts }, d = pr.debit || {};
-  const champ = (grp, k, l, pas = "0.01") => `<label class="c">${l}<input type="number" step="${pas}" data-g="${grp}" name="${k}" value="${grp === "couts" ? c[k] : d[k]}"></label>`;
-  $("#contenu").innerHTML = `<form id="f-param" style="max-width:760px">
-    <fieldset><legend>Coût de revient et prix</legend><div class="champs champs--3">
+  const actif = !!pr.chiffrage_mo, rg = pr.remises_groupes || {};
+  const champ = (grp, k, l, pas = "0.01") => `<label class="c">${l}<input type="number" step="${pas}" data-g="${grp}" name="${k}" value="${grp === "couts" ? c[k] : d[k]}"${grp === "couts" && !actif ? " disabled" : ""}></label>`;
+  const groupes = s.groupes_remise || [];
+  $("#contenu").innerHTML = `<form id="f-param" style="max-width:860px">
+    <fieldset><legend>Chiffrage main d'œuvre, coefficient et vitrage</legend>
+      <label class="case" style="margin-bottom:10px"><input type="checkbox" id="mo-actif" ${actif ? "checked" : ""}> Activer le chiffrage main d'œuvre / coefficient / vitrage</label>
+      <div class="champs champs--3 ${actif ? "" : "grise"}" id="bloc-mo">
       ${champ("couts", "taux_horaire", "Taux horaire atelier (€/h)")}${champ("couts", "coef_vente", "Coefficient de vente")}
       ${champ("couts", "remise_matiere_pct", "Remise matière (%)")}${champ("couts", "heures_base_position", "Heures de base / position")}
       ${champ("couts", "heures_par_vantail", "Heures / vantail")}${champ("couts", "heures_par_champ_fixe", "Heures / champ fixe")}
       ${champ("couts", "vitrage_eur_m2", "Vitrage (€/m², 0 = non fourni)")}</div>
-      <p class="aide">Prix matière : Masterlist FR 2026, puis tarif complémentaire FFR 06/2026.</p></fieldset>
+      <p class="aide">${actif ? "Valeurs appliquées au coût de revient et au prix de vente." : "Désactivé : le calcul se fait comme si ces valeurs valaient 0 (coefficient de vente 1, remise matière 0). Les valeurs saisies sont conservées."}
+      Prix matière : Masterlist FR 2026, puis tarif complémentaire FFR 06/2026.</p></fieldset>
+    <fieldset><legend>Remises par groupe d'articles</legend>
+      ${groupes.length ? `<table class="t" id="t-groupes"><thead><tr><th>Groupe de remise</th><th class="n">Articles</th><th class="n">Montant brut</th><th class="n">Remise (%)</th><th class="n">Montant net</th></tr></thead>
+      <tbody>${groupes.map((g) => `<tr><td><b>${esc(g.groupe)}</b><div class="aide" title="${esc(g.articles.join(", "))}">${esc(g.articles.slice(0, 4).join(", "))}${g.articles.length > 4 ? "…" : ""}</div></td>
+        <td class="n">${g.nb_articles}</td><td class="n">${eur(g.brut)}</td>
+        <td class="n"><input type="number" class="remise-grp" data-grp="${esc(g.groupe)}" min="0" max="100" step="0.5" value="${rg[g.groupe] ?? 0}" style="width:90px;text-align:right"></td>
+        <td class="n" data-net="${esc(g.groupe)}">${eur(g.net)}</td></tr>`).join("")}</tbody>
+      <tfoot><tr><td>Total matière des positions</td><td></td><td class="n">${eur(groupes.reduce((a, g) => a + g.brut, 0))}</td><td></td><td class="n" id="net-total">${eur(groupes.reduce((a, g) => a + g.net, 0))}</td></tr></tfoot></table>
+      <p class="aide">Groupes des articles réellement utilisés dans les positions de l'affaire. La remise s'applique ligne par ligne au prix de chaque article (coût de revient, offre, Excel, besoin matière)${actif ? ", après la remise matière globale" : ""}. Montants bruts : matière des positions × quantités, chute de débit incluse.</p>`
+      : `<p class="aide">Aucun article utilisé pour l'instant : ajoutez des positions.</p>`}</fieldset>
     <fieldset><legend>Débit</legend><div class="champs champs--3">
       ${champ("debit", "trait_scie", "Trait de scie (mm)", "0.5")}${champ("debit", "chute_extremite", "Chute d'extrémité (mm)", "1")}
       ${champ("debit", "chute_reutilisable", "Chute réutilisable ≥ (mm)", "10")}</div></fieldset>
     <div class="barre"><button class="btn">Enregistrer les paramètres</button></div></form>`;
+  $("#mo-actif").onchange = (e) => {
+    $$("#bloc-mo input").forEach((i) => (i.disabled = !e.target.checked));
+    $("#bloc-mo").classList.toggle("grise", !e.target.checked);
+  };
+  $$(".remise-grp").forEach((i) => i.oninput = () => {
+    const g = groupes.find((x) => x.groupe === i.dataset.grp), r = Math.min(100, Math.max(0, Number(i.value) || 0));
+    // aperçu : net = brut × (1 - remise globale) × (1 - remise groupe)
+    const glob = $("#mo-actif").checked ? Number($("#bloc-mo [name=remise_matiere_pct]").value) || 0 : 0;
+    $(`[data-net="${CSS.escape(g.groupe)}"]`).textContent = eur(g.brut * (1 - glob / 100) * (1 - r / 100));
+  });
   $("#f-param").onsubmit = async (e) => {
     e.preventDefault();
-    const body = { couts: {}, debit: {} };
-    $$("input", e.target).forEach((i) => (body[i.dataset.g][i.name] = i.value));
+    const body = { couts: {}, debit: {}, chiffrage_mo: $("#mo-actif").checked, remises_groupes: { ...rg } };
+    $$("input[data-g]", e.target).forEach((i) => (body[i.dataset.g][i.name] = i.value));
+    $$(".remise-grp", e.target).forEach((i) => (body.remises_groupes[i.dataset.grp] = Number(i.value) || 0));
     await api(`/projets/${pr.id}`, { method: "PUT", body }); toast("Paramètres enregistrés"); vueAffaire(pr.id);
   };
 }
@@ -314,25 +362,25 @@ function modaleBibliotheque(pid) {
   const m = $("#modale"); m.className = "modale"; m.hidden = false;
   m.innerHTML = `<div class="modale__boite"><div class="modale__tete"><h3 style="margin:0">Bibliothèque de positions</h3>
       <div class="filtres">
-        <select id="b-serie"><option value="">Toutes séries</option>${Object.entries(CAT.series).map(([k]) => `<option value="${k}">${k}</option>`).join("")}</select>
-        <select id="b-sens"><option value="">Int. et ext.</option><option value="int">Ouverture intérieure</option><option value="ext">Ouverture extérieure</option></select>
         <select id="b-vtx"><option value="">1 ou 2 vantaux</option><option value="1">1 vantail</option><option value="2">2 vantaux</option></select>
         <button class="btn btn--off" id="b-fermer">Fermer</button></div></div>
     <div class="modale__corps"><div class="biblio" id="b-grille"></div></div></div>`;
+  // Une entrée par figure : série et sens d'ouverture se changent ensuite dans la position.
   const rendre = () => {
-    const s = $("#b-serie").value, se = $("#b-sens").value, v = $("#b-vtx").value;
-    const lst = CAT.bibliotheque.filter((e) => (!s || e.serie === s) && (!se || e.sens === se) && (!v || e.nb_vantaux == v));
+    const v = $("#b-vtx").value, vus = new Set();
+    const lst = CAT.bibliotheque.filter((e) => (!v || e.nb_vantaux == v) && !vus.has(e.figure) && vus.add(e.figure))
+      .sort((a, b) => a.figure.localeCompare(b.figure));
     $("#b-grille").innerHTML = lst.map((e) => `<div class="biblio__item" data-id="${esc(e.id)}">
       <img data-gid="${esc(e.id)}" alt="">
-      <b>${esc(e.serie)} · ${e.sens === "int" ? "Int" : "Ext"} ${esc(e.figure)}</b><span>${esc(e.libelle)}</span>
-      <span>${nb(e.W)} × ${nb(e.H)}</span></div>`).join("");
+      <b>Figure ${esc(e.figure)}</b><span>${esc(e.libelle)}</span>
+      <span class="aide">${e.nb_vantaux} vantail${e.nb_vantaux > 1 ? "x" : ""} · série, sens et cotes modifiables ensuite</span></div>`).join("");
     $$(".biblio__item").forEach((el) => el.onclick = async () => {
       const pos = await api(`/projets/${pid}/positions`, { method: "POST", body: { bibliotheque: el.dataset.id } });
       fermerModale(); location.hash = `#/affaire/${pid}/position/${pos.id}`;
     });
   };
   const rendre0 = rendre;
-  ["#b-serie", "#b-sens", "#b-vtx"].forEach((s) => ($(s).onchange = () => { rendre0(); vignettes($("#b-grille")); }));
+  ["#b-vtx"].forEach((s) => ($(s).onchange = () => { rendre0(); vignettes($("#b-grille")); }));
   $("#b-fermer").onclick = fermerModale;
   rendre(); vignettes($("#b-grille"));
 }
@@ -399,17 +447,17 @@ function rendreFormulaire() {
       <label class="c">Sens d'ouverture<select name="sens">${options(Object.entries(CAT.sens), p.sens)}</select></label>
       <label class="c large">Figure<select name="figure">${options(figs, p.figure)}</select></label></div>
       <p class="aide">Changer de série, de sens ou de figure recharge les cotes standard de la bibliothèque.</p></fieldset>
-    <fieldset><legend>Dimensions (mm)</legend><div class="champs champs--3">
+    <details class="repliable" id="det-dim" ${memo.get("ffr:dim-replie") === "1" ? "" : "open"}><summary>Dimensions (mm) — également modifiables en cliquant sur les cotes de l'élévation</summary><fieldset><div class="champs champs--3">
       <label class="c">Largeur hors tout<input name="W" type="number" step="0.5" value="${p.W}"></label>
       <label class="c">Hauteur hors tout<input name="H" type="number" step="0.5" value="${p.H}"></label>
       <label class="c">Hauteur vantail${lies.has("Hv") ? " (liée)" : ""}<input name="Hv" type="number" step="0.5" value="${p.Hv}" ${lies.has("Hv") ? "disabled" : ""}></label>
       <label class="c">Vantail de service${lies.has("Wv") && f.nb_vantaux === 1 ? " (lié)" : ""}<input name="Wvs" type="number" step="0.5" value="${p.Wvs}" ${lies.has("Wv") && f.nb_vantaux === 1 ? "disabled" : ""}></label>
       <label class="c">Semi-fixe${f.nb_vantaux === 1 ? " (—)" : lies.has("Wv") ? " (lié)" : ""}<input name="Wvf" type="number" step="0.5" value="${p.Wvf}" ${f.nb_vantaux === 1 || lies.has("Wv") ? "disabled" : ""}></label>
       <div></div>
-      <label class="c">Passage libre largeur<input id="pl-l" type="number" step="1" placeholder="saisir pour recalculer"></label>
-      <label class="c">Passage libre hauteur<input id="pl-h" type="number" step="1" placeholder="saisir pour recalculer"></label>
+      <label class="c">Passage libre largeur<input id="pl-l" type="number" step="1" value="${etat.calc ? Math.round(etat.calc.passage_libre.largeur) : ""}"></label>
+      <label class="c">Passage libre hauteur<input id="pl-h" type="number" step="1" value="${etat.calc ? Math.round(etat.calc.passage_libre.hauteur) : ""}"></label>
       <div class="aide" id="pl-info" style="align-self:end"></div></div>
-      <p class="aide">${lies.size ? "Sans fixe latéral / sans imposte, les cotes de vantail découlent des cotes hors tout. " : ""}Saisir un passage libre recalcule les cotes du vantail et du châssis.</p></fieldset>
+      <p class="aide">${lies.size ? "Sans fixe latéral / sans imposte, les cotes de vantail découlent des cotes hors tout. " : ""}Passage libre et cotes sont liés dans les deux sens : modifier la largeur / hauteur hors tout met à jour le passage libre, saisir un passage libre recalcule le vantail et le hors tout.</p></fieldset></details>
     <fieldset><legend>Ouverture et ferrage</legend><div class="champs">
       <label class="c">Sens DIN<select name="din">${options([["G", "DIN G (gauche)"], ["D", "DIN D (droite)"]], p.din)}</select></label>
       <label class="c">Paumelles par vantail<select name="paumelles">${options([[3, "3 (par défaut)"], [2, "2"]], p.paumelles)}</select></label></div></fieldset>
@@ -485,6 +533,7 @@ function brancherFormulaire() {
     if (n === "repere") $("#titre-pos").textContent = t.value;
     marquer(n === "din");
   };
+  $("#det-dim").ontoggle = (e) => memo.set("ffr:dim-replie", e.target.open ? "0" : "1");
   $("#pl-l").onchange = (e) => appliquerPL("l", Number(e.target.value));
   $("#pl-h").onchange = (e) => appliquerPL("h", Number(e.target.value));
   $("#aj-plus").onclick = () => { p.ajouts = [...(p.ajouts || []), { ref: "", qte: 1 }]; rendreFormulaire(); };
@@ -513,6 +562,106 @@ function appliquerPL(axe, v) {
   marquer(true);
 }
 
+/* ---------------------------------------------------- cotes éditables directement sur l'élévation */
+const LIB_COTES = { tr: "cote de la traverse (axe, depuis le bas du champ)", W: "largeur hors tout", H: "hauteur hors tout", Hv: "hauteur vantail", Himp: "hauteur imposte",
+  Wvs: "largeur vantail de service", Wvf: "largeur semi-fixe", fixe_g: "largeur fixe latéral gauche", fixe_d: "largeur fixe latéral droit" };
+
+function brancherElevation() {
+  const svg = $("#dessin svg"); if (!svg) return;
+  $$("text[data-cote]", svg).forEach((t) => {
+    const k = t.dataset.cote;
+    t.classList.add("cote-edit"); if (t.dataset.liee) t.classList.add("cote-liee");
+    const ti = document.createElementNS("http://www.w3.org/2000/svg", "title");
+    ti.textContent = `${LIB_COTES[k] || LIB_COTES[k.replace(/\d+$/, "")] || k} — cliquer pour modifier` + (t.dataset.liee ? " (cote liée : le hors tout suit)" : "")
+      + (k.startsWith("fixe") && CAT.figures[etat.edition.figure].fixes_lateraux === 2 ? " (les deux fixes restent symétriques)" : "");
+    t.appendChild(ti);
+    t.onclick = (e) => { e.stopPropagation(); editerCote(t, k, Number(t.dataset.valeur)); };
+  });
+  if (typeof brancherTraverses === "function") brancherTraverses(svg);
+}
+
+/* ---------------------------------------------------- traverses intermédiaires par champ vitré */
+function brancherTraverses(svg) {
+  const dessin = $("#dessin");
+  $$(".btn-traverse, .suppr-traverse", dessin).forEach((x) => x.remove());
+  const plus = document.createElement("button");
+  plus.type = "button"; plus.className = "btn-traverse"; plus.textContent = "+ traverse"; plus.hidden = true;
+  plus.title = "Ajouter une traverse horizontale intermédiaire dans ce champ (cote modifiable ensuite sur l'élévation)";
+  dessin.appendChild(plus);
+  const zones = $$("rect.zone-champ", svg);
+  let courante = null;
+  dessin.onmousemove = (e) => {
+    if (e.target === plus) return;
+    const z = zones.find((r) => { const b = r.getBoundingClientRect(); return e.clientX >= b.left && e.clientX <= b.right && e.clientY >= b.top && e.clientY <= b.bottom; });
+    if (!z) { plus.hidden = true; courante = null; return; }
+    if (z === courante && !plus.hidden) return;
+    courante = z;
+    const bd = dessin.getBoundingClientRect(), b = z.getBoundingClientRect();
+    plus.style.left = (b.left - bd.left + b.width / 2) + "px"; plus.style.top = (b.top - bd.top + Math.min(b.height * 0.25, 40)) + "px";
+    plus.hidden = false;
+  };
+  dessin.onmouseleave = () => { plus.hidden = true; courante = null; };
+  plus.onclick = (e) => {
+    e.stopPropagation(); if (!courante) return;
+    const hc = Number(courante.dataset.hauteur), p = etat.edition;
+    p.traverses = [...(p.traverses || []), { champ: courante.dataset.champ, cote: Math.round(hc / 2) }];
+    plus.hidden = true; toast(`Traverse ajoutée (champ ${courante.dataset.champ}, cote ${Math.round(hc / 2)} mm)`); marquer(true);
+  };
+  // bouton × au bout de chaque traverse dessinée
+  const bd = dessin.getBoundingClientRect();
+  $$("rect[data-traverse]", svg).forEach((r) => {
+    const b = r.getBoundingClientRect(), i = +r.dataset.traverse;
+    const x = document.createElement("button");
+    x.type = "button"; x.className = "suppr-traverse"; x.textContent = "×"; x.title = "Supprimer cette traverse";
+    x.style.left = (b.right - bd.left - 9) + "px"; x.style.top = (b.top - bd.top + b.height / 2 - 9) + "px";
+    x.onclick = (e) => { e.stopPropagation(); etat.edition.traverses.splice(i, 1); toast("Traverse supprimée"); marquer(true); };
+    dessin.appendChild(x);
+  });
+}
+
+function saisieSurDessin(ancre, valeur, valider, largeur = 80) {
+  // champ de saisie flottant posé sur l'élément cliqué de l'élévation ; Entrée / perte de focus = validation
+  const boite = $("#dessin").getBoundingClientRect(), r = ancre.getBoundingClientRect();
+  $$(".saisie-cote").forEach((x) => x.remove());
+  const i = document.createElement("input");
+  i.type = "number"; i.step = "0.5"; i.className = "saisie-cote"; i.value = Math.round(valeur * 10) / 10;
+  i.style.left = Math.max(0, r.left - boite.left + r.width / 2 - largeur / 2) + "px";
+  i.style.top = Math.max(0, r.top - boite.top + r.height / 2 - 14) + "px"; i.style.width = largeur + "px";
+  $("#dessin").appendChild(i); i.focus(); i.select();
+  let fini = false;
+  const fin = (ok) => { if (fini) return; fini = true; const v = Number(i.value); i.remove(); if (ok && i.value !== "" && !isNaN(v)) valider(v); };
+  i.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); fin(true); } if (e.key === "Escape") { e.stopPropagation(); fin(false); } };
+  i.onblur = () => fin(true);
+}
+
+function editerCote(t, k, actuelle) {
+  saisieSurDessin(t, actuelle, (v) => { if (v > 0 && Math.abs(v - actuelle) >= 0.05) appliquerCote(k, v, actuelle); });
+}
+
+/* Règles (somme des champs = hors tout) :
+   - W, H : hors tout saisi ; fixes latéraux (ou vantaux s'il n'y a pas de fixe) et imposte absorbent la différence.
+   - fixe latéral : vantaux inchangés, le hors tout W suit (les 2 fixes des figures 005/006/011/012 restent symétriques).
+   - imposte : vantail inchangé, H suit.
+   - hauteur vantail : avec imposte, H reste fixe et l'imposte absorbe ; sans imposte (cote liée), H suit.
+   - vantail de service / semi-fixe : avec fixes latéraux, W reste fixe et les fixes absorbent ; sans fixe (cote liée),
+     1 vantail : W suit, 2 vantaux : W reste fixe et l'autre vantail absorbe. */
+function appliquerCote(k, v, actuelle) {
+  const p = etat.edition, f = CAT.figures[p.figure], lies = new Set(p.liens || []), d = v - actuelle;
+  if (k === "W") p.W = v;
+  else if (k === "H") p.H = v;
+  else if (k === "Himp") p.H += d;
+  else if (k === "fixe_g" || k === "fixe_d") p.W += d * f.fixes_lateraux;
+  else if (k.startsWith("tr")) { p.traverses[+k.slice(2)].cote = v; toast(`traverse : cote ${nb(v, 1)} mm depuis le bas du champ`); return marquer(true); }
+  else if (k === "Hv") { if (lies.has("Hv")) p.H += d; else p.Hv = v; }
+  else if (k === "Wvs" || k === "Wvf") {
+    if (lies.has("Wv") && f.nb_vantaux === 1) p.W += d;
+    else if (lies.has("Wv")) { if (k === "Wvs") { p.Wvs = v; p.Wvf -= d; } else { p.Wvf = v; p.Wvs -= d; } }
+    else p[k] = v;
+  }
+  toast(`${LIB_COTES[k] || k} : ${nb(v, 1)} mm`);
+  marquer(true);
+}
+
 let _timer = null;
 function marquer(rerendre = false) {
   etat.sale = true; $("#etat-sauv").textContent = "modifications non enregistrées";
@@ -526,11 +675,17 @@ async function recalculer() {
     const premier = !etat.calc || etat.calc.position.id !== c.position.id;
     etat.calc = c;
     // la normalisation serveur fait foi pour les cotes liées et les valeurs par défaut
-    ["W", "H", "Hv", "Wvs", "Wvf", "din", "liens"].forEach((k) => (etat.edition[k] = c.position[k]));
+    ["W", "H", "Hv", "Wvs", "Wvf", "din", "liens", "traverses"].forEach((k) => (etat.edition[k] = c.position[k]));
     etat.edition.vitrage.epaisseur = c.position.vitrage.epaisseur;
-    ["Hv", "Wvs", "Wvf"].forEach((k) => { const i = $(`#f-pos [name=${k}]`); if (i && i.disabled) i.value = c.position[k]; });
     $("#dessin").innerHTML = c.svg;
-    $("#pl-info").textContent = `PL actuel ${nb(c.passage_libre.largeur)} × ${nb(c.passage_libre.hauteur)}`;
+    brancherElevation();
+    $("#pl-info").textContent = c.figure.nb_vantaux === 2 ? `vantail de service : PL ${nb(c.passage_libre.largeur_service)}` : "";
+    // passage libre affiché en permanence (valeur calculée), sauf pendant la saisie
+    [["#pl-l", c.passage_libre.largeur], ["#pl-h", c.passage_libre.hauteur]].forEach(([sel, v]) => {
+      const i = $(sel); if (i && document.activeElement !== i) i.value = Math.round(v);
+    });
+    // cotes du formulaire synchronisées avec la normalisation (cotes liées) et l'édition sur l'élévation
+    ["W", "H", "Hv", "Wvs", "Wvf"].forEach((k) => { const i = $(`#f-pos [name=${k}]`); if (i && document.activeElement !== i) i.value = c.position[k]; });
     $("#kpis").innerHTML = `<div class="kpi"><b>${nb(c.poids.total_kg, 0)} kg</b><span>poids (vitrage ${nb(c.poids.remplissages_kg, 0)} kg)</span></div>
       <div class="kpi"><b>${eur(c.cout.cout_revient)}</b><span>coût de revient U</span></div>
       <div class="kpi"><b>${eur(c.cout.prix_unitaire)}</b><span>prix de vente U</span></div>
@@ -569,7 +724,7 @@ function rendreDetail() {
         const cote = x.cat === "vitrage" ? `${nb(x.largeur)} × ${nb(x.hauteur)}` : x.longueur != null ? nb(x.longueur, 1) : "";
         const co = x.coupe ? `${x.coupe.join("°/")}° · ${x.orientation || ""}` : (x.origine || "");
         const sub = x.ref_standard ? ` <span class="aide" title="remplace ${esc(x.ref_standard)}">(subst.)</span>` : "";
-        return `<tr><td>${q}</td><td>${lienRef(x.ref)}${sub}</td><td>${esc(x.designation)}</td><td class="n">${cote}</td><td class="aide">${esc(co)}</td></tr>`;
+        return `<tr><td>${q}</td><td>${lienRef(x.ref, x.cat === "profile" || x.cat === "parclose")}${sub}</td><td>${esc(x.designation)}</td><td class="n">${cote}</td><td class="aide">${esc(co)}</td></tr>`;
       }).join("")}</tbody></table>`;
   }).join("");
 }
@@ -577,7 +732,7 @@ function rendreDetail() {
 async function sauver() {
   const p = etat.edition;
   const r = await api(`/projets/${etat.affaire.id}/positions/${p.id}`, { method: "PUT", body: p });
-  etat.edition = { ...p, ...r }; etat.sale = false;
+  Object.assign(p, r); etat.sale = false;   // même objet : les gestionnaires du formulaire et de l'élévation le référencent
   $("#etat-sauv").textContent = "enregistré"; toast(p.statut === "validée" ? "Position validée" : "Position enregistrée");
   const pr = await api(`/projets/${etat.affaire.id}`); etat.affaire = pr; navAffaire(pr);
 }

@@ -9,14 +9,30 @@ from .config import config, lien_docuportal
 from .position import lignes
 
 
-def _prix(ref, remise):
+SANS_GROUPE = "sans groupe"
+
+
+def groupe_remise(ref) -> str:
+    """Groupe de remise de l'article (P02, P13...) ; « sans groupe » si inconnu."""
+    return (cat.article(ref).get("groupe_remise") or "").strip() or SANS_GROUPE
+
+
+def facteur_remise(ref, couts) -> float:
+    """Prix net = prix tarif x facteur : remise matière globale puis remise du groupe de l'article."""
+    glob = float(couts.get("remise_matiere_pct") or 0)
+    grp = float((couts.get("remises_groupes") or {}).get(groupe_remise(ref)) or 0)
+    return (1 - glob / 100) * (1 - grp / 100)
+
+
+def _prix(ref, couts):
     a = cat.article(ref)
     p = a.get("prix")
-    return (float(p) * (1 - remise / 100) if p is not None else None), a
+    return (float(p) * facteur_remise(ref, couts) if p is not None else None), a
 
 
 def optimiser_rouleaux(besoin_m: float, rouleaux: list[dict], remise: float):
-    """Combinaison de rouleaux la moins chère couvrant le besoin (recherche exhaustive bornée)."""
+    """remise : % appliqué au prix au mètre des rouleaux."""
+    # Combinaison de rouleaux la moins chère couvrant le besoin (recherche exhaustive bornée).
     if not rouleaux:
         return None
     rl = [(r["ref"], float(r["metres"]), float(r["prix_m"]) * float(r["metres"]) * (1 - remise / 100))
@@ -46,15 +62,14 @@ def optimiser_rouleaux(besoin_m: float, rouleaux: list[dict], remise: float):
 
 
 def besoin_matiere(calculs: list[dict], debit: dict, couts: dict) -> dict:
-    remise = float(couts.get("remise_matiere_pct") or 0)
     alertes = []
     profils = []
     for d in debit["profils"]:
-        pu, a = _prix(d["ref"], remise)
+        pu, a = _prix(d["ref"], couts)
         if pu is None:
             alertes.append(f"prix manquant : {d['ref']}")
         total = (pu or 0) * d["metres_achetes"]
-        profils.append({"ref": d["ref"], "lien": lien_docuportal(d["ref"]), "designation": d["designation"],
+        profils.append({"ref": d["ref"], "groupe": groupe_remise(d["ref"]), "lien": lien_docuportal(d["ref"]), "designation": d["designation"],
                         "materiau": a.get("materiau", ""), "conditionnement": f"{d['nb_barres']} x {d['longueur_barre']/1000:g} m",
                         "necessaire": d["metres_necessaires"], "achete": d["metres_achetes"],
                         "unite": "m", "prix_unitaire": pu, "total": round(total, 2), "taux_chute": d["taux_chute"]})
@@ -75,8 +90,8 @@ def besoin_matiere(calculs: list[dict], debit: dict, couts: dict) -> dict:
                                  "surface": round(x["largeur"] * x["hauteur"] / 1e6 * x["qte_tot"], 2)})
     joints = []
     for ref, m in sorted(joints_m.items()):
-        pu, a = _prix(ref, remise)
-        opt = optimiser_rouleaux(m, a.get("rouleaux") or [], remise)
+        pu, a = _prix(ref, couts)
+        opt = optimiser_rouleaux(m, a.get("rouleaux") or [], (1 - facteur_remise(ref, couts)) * 100)
         if opt:
             cond = " + ".join(f"{r['nombre']} x {r['metres']:g} m" for r in opt["rouleaux"])
             total, achete = opt["cout"], opt["metres_achetes"]
@@ -88,12 +103,12 @@ def besoin_matiere(calculs: list[dict], debit: dict, couts: dict) -> dict:
             total = (pu or 0) * achete
         if pu is None:
             alertes.append(f"prix manquant : {ref}")
-        joints.append({"ref": ref, "lien": lien_docuportal(ref), "designation": a.get("designation", ""),
+        joints.append({"ref": ref, "groupe": groupe_remise(ref), "lien": lien_docuportal(ref), "designation": a.get("designation", ""),
                        "conditionnement": cond, "necessaire": round(m, 2), "achete": round(achete, 2), "unite": "m",
                        "prix_unitaire": pu, "total": round(total, 2)})
     quinc = {"ferrure": [], "accessoire": []}
     for ref, q in sorted(pieces.items()):
-        pu, a = _prix(ref, remise)
+        pu, a = _prix(ref, couts)
         col = float(a.get("colisage") or 1) or 1
         if col > 1:
             uv = math.ceil(q / col)
@@ -102,7 +117,7 @@ def besoin_matiere(calculs: list[dict], debit: dict, couts: dict) -> dict:
             cond, achete = f"{q:g} pce", q
         if pu is None:
             alertes.append(f"prix manquant : {ref}")
-        quinc[cat_piece[ref]].append({"ref": ref, "lien": lien_docuportal(ref), "designation": a.get("designation", ""),
+        quinc[cat_piece[ref]].append({"ref": ref, "groupe": groupe_remise(ref), "lien": lien_docuportal(ref), "designation": a.get("designation", ""),
                                       "conditionnement": cond, "necessaire": q, "achete": achete, "unite": "pce",
                                       "prix_unitaire": pu, "total": round((pu or 0) * achete, 2)})
     sections = {"Profilés": profils, "Joints": joints, "Ferrures": quinc["ferrure"], "Accessoires": quinc["accessoire"]}
@@ -116,22 +131,31 @@ def besoin_matiere(calculs: list[dict], debit: dict, couts: dict) -> dict:
 
 def cout_revient(calc: dict, couts: dict, taux_chute: dict[str, float]) -> dict:
     """Coût de revient unitaire d'une position : matière nette (+ chute moyenne de l'affaire) + vitrage + main d'œuvre."""
-    remise = float(couts.get("remise_matiere_pct") or 0)
     pos = calc["position"]
     det = defaultdict(float)
+    groupes = {}
     manquants = set()
+
+    def compter(ref, cle, quantite):
+        """Ajoute la ligne au détail (prix net) et au cumul de son groupe de remise (brut / net)."""
+        a = cat.article(ref)
+        brut = float(a["prix"]) * quantite if a.get("prix") is not None else 0.0
+        net = brut * facteur_remise(ref, couts)
+        det[cle] += net
+        g = groupes.setdefault(groupe_remise(ref), {"brut": 0.0, "net": 0.0, "refs": set()})
+        g["brut"] += brut; g["net"] += net; g["refs"].add(ref)
+        return a.get("prix")
+
     for x in lignes(calc):
         q = x["qte_pos"]
+        pu = 0.0
         if x["cat"] in ("profile", "parclose"):
-            pu, _ = _prix(x["ref"], remise)
             t = taux_chute.get(x["ref"], 0.1)
-            det["profilés"] += (pu or 0) * x["longueur"] / 1000 * q / max(1e-6, 1 - t)
+            pu = compter(x["ref"], "profilés", x["longueur"] / 1000 * q / max(1e-6, 1 - t))
         elif x["cat"] == "joint":
-            pu, _ = _prix(x["ref"], remise)
-            det["joints"] += (pu or 0) * (x.get("metres") or 0) * (x.get("mult") or 1)
+            pu = compter(x["ref"], "joints", (x.get("metres") or 0) * (x.get("mult") or 1))
         elif x["cat"] in ("ferrure", "accessoire"):
-            pu, _ = _prix(x["ref"], remise)
-            det["quincaillerie" if x["cat"] == "ferrure" else "accessoires"] += (pu or 0) * q
+            pu = compter(x["ref"], "quincaillerie" if x["cat"] == "ferrure" else "accessoires", q)
         elif x["cat"] == "vitrage":
             pu = 0.0
             det["vitrage"] += x["largeur"] * x["hauteur"] / 1e6 * q * float(couts.get("vitrage_eur_m2") or 0)
@@ -146,7 +170,9 @@ def cout_revient(calc: dict, couts: dict, taux_chute: dict[str, float]) -> dict:
     pv = cr * float(couts.get("coef_vente") or 1)
     return {"detail": {k: round(v, 2) for k, v in det.items()}, "heures": round(h, 2),
             "cout_revient": round(cr, 2), "prix_unitaire": round(pv, 2), "prix_total": round(pv * pos["quantite"], 2),
-            "prix_manquants": sorted(manquants)}
+            "prix_manquants": sorted(manquants),
+            "groupes": {g: {"brut": round(v["brut"], 2), "net": round(v["net"], 2), "refs": sorted(v["refs"])}
+                        for g, v in sorted(groupes.items())}}
 
 
 def description_position(calc: dict) -> str:

@@ -70,6 +70,7 @@ def test_rouleaux_au_moins_cher():
 @pytest.fixture(scope="module")
 def affaire():
     pr = nouveau_projet("Test")
+    pr["chiffrage_mo"] = True      # coefficient de vente et main d'œuvre actifs pour ce test
     for g in ("unico|int|004b", "unico|ext|012", "presto|int|007"):
         p = depuis_bibliotheque(g)
         p["quantite"] = 2
