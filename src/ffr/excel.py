@@ -65,8 +65,8 @@ def classeur(affaire) -> bytes:
                       " | ".join(c["alertes"])])
     _feuille(wb, "Positions", ["Repère", "Qté", "Série", "Sens", "Figure", "Libellé", "L [mm]", "H [mm]",
                                "H vantail", "L vantail service", "L semi-fixe", "DIN", "Paumelles/vtl", "Pack",
-                               "Vitrage [mm]", "PL largeur", "PL hauteur", "Poids [kg]", "Heures", "Coût revient U",
-                               "Prix U", "Prix total", "Alertes"], rangs)
+                               "Vitrage [mm]", "PL largeur", "PL hauteur", "Poids [kg]", "Heures", "Coût de revient unit.",
+                               "Prix de vente unit.", "Prix total", "Alertes"], rangs)
 
     rangs = []
     for c in affaire["calculs"]:

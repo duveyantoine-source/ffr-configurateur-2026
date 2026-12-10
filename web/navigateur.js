@@ -6,12 +6,15 @@ const PYODIDE = "https://cdn.jsdelivr.net/pyodide/v0.27.2/full/";
 const FICHIERS = [
   "src/ffr/__init__.py", "src/ffr/observations.py", "src/ffr/moteur.py", "src/ffr/catalogue.py", "src/ffr/config.py",
   "src/ffr/position.py", "src/ffr/debit.py", "src/ffr/matiere.py", "src/ffr/projet.py", "src/ffr/documents.py",
-  "src/ffr/elevation.py", "src/ffr/excel.py", "src/ffr/routeur.py", "src/ffr/navigateur.py",
+  "src/ffr/elevation.py", "src/ffr/excel.py", "src/ffr/routeur.py", "src/ffr/navigateur.py", "src/ffr/connaissances.py",
+  "docs/base_connaissances_dossiers_fabrication.md",
   "regles/gabarits.json", "regles/joints.json", "regles/boutons.json", "regles/figures.json",
   "data/articles.json", "data/packs_quincaillerie.json", "data/vitrages.json", "web/assets/logo-forster.png",
   // images de section des profilés (outils/sections_dxf.py)
   "web/assets/profils/index.json", "web/assets/profils/032800.png", "web/assets/profils/032803.png", "web/assets/profils/032805.png", "web/assets/profils/032851.png", "web/assets/profils/032852.png", "web/assets/profils/032855.png", "web/assets/profils/531751.png", "web/assets/profils/531752.png", "web/assets/profils/533751.png", "web/assets/profils/533752.png", "web/assets/profils/533753.png", "web/assets/profils/901335.png", "web/assets/profils/963302.png", "web/assets/profils/984800.png",
 ];
+// fichiers facultatifs : chargés s'ils sont présents dans le dépôt (règles chiffrées des affaires)
+const FICHIERS_OPTIONNELS = ["regles/regles_affaires.json", "data/affaires/controle_affaires.json"];
 
 window.FFR_PY = {
   pret: null,
@@ -30,8 +33,9 @@ window.FFR_PY = {
       progres("Chargement du moteur de calcul et des données…");
       const base = new URL("../", location.href);  // racine du dépôt publiée par GitHub Pages
       const ver = "?v=" + Date.now().toString(36).slice(0, -3);
-      await Promise.all(FICHIERS.map(async (f) => {
+      await Promise.all([...FICHIERS, ...FICHIERS_OPTIONNELS].map(async (f) => {
         const r = await fetch(new URL(f, base) + ver);
+        if (!r.ok && FICHIERS_OPTIONNELS.includes(f)) return;
         if (!r.ok) throw new Error(`fichier manquant : ${f}`);
         const buf = new Uint8Array(await r.arrayBuffer());
         const chemin = "/home/pyodide/ffr/" + f;

@@ -7,3 +7,9 @@ web/assets/fonts/
 # affaires créées en local
 data/projets/
 config.local.json
+# données brutes des affaires (noms de clients) : restent en local, seules les versions anonymisées sont publiées
+# (outils/anonymiser_affaires.py)
+data/affaires/affaires.json
+data/affaires/plans.json
+docs/controle_affaires.md
+regles/correspondance_affaires.json

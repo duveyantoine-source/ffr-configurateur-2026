@@ -106,6 +106,7 @@ async function route() {
   try {
     if (h[0] === "affaire" && h[2] === "position") return await vueEditeur(h[1], h[3]);
     if (h[0] === "affaire") return await vueAffaire(h[1]);
+    if (h[0] === "connaissances") return await vueConnaissances();
     return await vueAffaires();
   } catch (e) {
     $("#vue").innerHTML = `<div class="carte"><h2>Erreur</h2><p>${esc(e.message)}</p><a class="btn" href="#/">Retour aux affaires</a></div>`;
@@ -116,7 +117,8 @@ function navAffaire(pr) {
   $("#nav-affaire").innerHTML = pr ? `
     <a class="nav__lien actif" href="#/affaire/${pr.id}">${esc(pr.nom)}</a>
     ${pr.positions.map((p) => `<a class="nav__lien nav__sous" href="#/affaire/${pr.id}/position/${p.id}">${esc(p.repere)}</a>`).join("")}` : "";
-  $$("[data-nav]").forEach((a) => a.classList.toggle("actif", !pr));
+  const ici = location.hash.startsWith("#/connaissances") ? "connaissances" : "affaires";
+  $$("[data-nav]").forEach((a) => a.classList.toggle("actif", !pr && a.dataset.nav === ici));
 }
 
 /* ------------------------------------------------------------------ affaires */
@@ -128,8 +130,8 @@ async function vueAffaires() {
   const lst = tous.filter((a) => voirArch || !a.archive);
   $("#vue").innerHTML = `
     <div class="entete"><div><div class="overline">soft FFR</div><h1>Affaires</h1>
-      <div class="muted">Créez une affaire, ajoutez des positions depuis la bibliothèque, sortez les documents.</div></div>
-      <div class="barre"><label class="btn btn--off" for="import-aff">Importer (.ffr.json)</label>
+      <div class="muted">Créez une affaire, ajoutez des positions depuis la bibliothèque de figures, puis éditez les documents de l'affaire.</div></div>
+      <div class="barre"><label class="btn btn--off" for="import-aff">Importer une affaire (.json)</label>
         <input type="file" id="import-aff" accept=".json,application/json" hidden>
         <button class="btn" id="nouvelle">+ Nouvelle affaire</button></div></div>
     ${MODE_NAVIGATEUR ? `<div class="alerte" style="margin-bottom:16px">Version navigateur (test) : les affaires sont enregistrées dans ce navigateur uniquement. Utilisez Exporter / Importer pour les échanger.</div>` : ""}
@@ -190,12 +192,12 @@ async function vueAffaire(id) {
   $("#vue").innerHTML = `
     <div class="entete"><div><div class="overline">Affaire${pr.reference ? " · " + esc(pr.reference) : ""}</div>
       <h1>${esc(pr.nom)}</h1><div class="muted">${esc(pr.client || "Client non renseigné")}${pr.charge_etudes ? " · " + esc(pr.charge_etudes) : ""}</div></div>
-      <div class="barre"><button class="btn btn--off" id="infos">Modifier</button>
+      <div class="barre"><button class="btn btn--off" id="infos">Modifier les informations</button>
         <button class="btn btn--off" id="dupl-aff">Dupliquer</button>
         <button class="btn btn--off" id="arch-aff">${pr.archive ? "Désarchiver" : "Archiver"}</button>
-        <a class="btn btn--off" href="/api/projets/${pr.id}/documents/json">Exporter</a>
+        <a class="btn btn--off" href="/api/projets/${pr.id}/documents/json" title="Fichier .json réimportable dans soft FFR">Exporter (.json)</a>
         <button class="btn btn--danger" id="suppr-aff">Supprimer</button>
-        <button class="btn" id="ajout">+ Position depuis la bibliothèque</button></div></div>
+        <button class="btn" id="ajout">+ Ajouter une position</button></div></div>
     <div class="onglets">${["positions:Positions", "documents:Documents", "matiere:Besoin matière", "debit:Débit", "parametres:Paramètres"]
       .map((o) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${etat.onglet === k ? "actif" : ""}">${l}</button>`; }).join("")}</div>
     <div id="contenu"></div>`;
@@ -216,7 +218,7 @@ async function vueAffaire(id) {
 
 function resumeOptions(p, c) {
   const pk = p.pack && p.pack !== "standard" ? (CAT.packs.find((x) => x.id === p.pack)?.titre || p.pack) : "quincaillerie standard";
-  return `DIN ${p.din} · ${p.paumelles} paum. · ${esc(pk)} · vitrage ${p.vitrage.epaisseur} mm`;
+  return `DIN ${p.din === "D" ? "droite" : "gauche"} · ${p.paumelles} paumelles · ${esc(pk)} · remplissage ${p.vitrage.epaisseur} mm`;
 }
 
 function ongletPositions(s) {
@@ -227,14 +229,14 @@ function ongletPositions(s) {
   }
   $("#contenu").innerHTML = `
     ${s.erreurs.map((e) => `<div class="alerte">Position ${esc(e.repere)} non calculable : ${esc(e.erreur)}</div>`).join("")}
-    <table class="t"><thead><tr><th></th><th>Repère</th><th class="n">Qté</th><th>Série / figure</th><th>Dimensions</th><th>Options</th>
-      <th>Statut</th><th class="n">Coût revient U</th><th class="n">Prix U</th><th class="n">Total</th><th></th></tr></thead>
+    <table class="t"><thead><tr><th></th><th>Repère</th><th class="n">Qté</th><th>Série / figure</th><th>Dimensions L × H</th><th>Ferrures et remplissage</th>
+      <th>Statut</th><th class="n">Coût de revient unit.</th><th class="n">Prix de vente unit.</th><th class="n">Total</th><th></th></tr></thead>
     <tbody>${s.positions.map((c) => { const p = c.position; return `
       <tr class="cliquable" data-id="${p.id}">
         <td><div class="vignette">${c.svg}</div></td>
         <td><b>${esc(p.repere)}</b></td><td class="n">${p.quantite}</td>
-        <td>${esc(p.serie)} · ${p.sens === "int" ? "Int" : "Ext"} ${esc(p.figure)}<div class="aide">${esc(c.figure.libelle)}</div></td>
-        <td>${nb(p.W)} × ${nb(p.H)}<div class="aide">PL ${nb(c.passage_libre.largeur)} × ${nb(c.passage_libre.hauteur)}</div></td>
+        <td>${esc(p.serie)} · ${p.sens === "int" ? "ouverture intérieure" : "ouverture extérieure"} · figure ${esc(p.figure)}<div class="aide">${esc(c.figure.libelle)}</div></td>
+        <td>${nb(p.W)} × ${nb(p.H)}<div class="aide">passage libre ${nb(c.passage_libre.largeur)} × ${nb(c.passage_libre.hauteur)}</div></td>
         <td class="aide">${resumeOptions(p, c)}</td>
         <td>${p.statut === "validée" ? '<span class="badge badge--ok">validée</span>' : '<span class="badge">brouillon</span>'}
           ${c.alertes.length ? `<span class="badge badge--warn" title="${esc(c.alertes.join("\n"))}">${c.alertes.length} alerte${c.alertes.length > 1 ? "s" : ""}</span>` : ""}</td>
@@ -266,9 +268,9 @@ function ongletDocuments(s) {
   const docs = [
     ["offre", "Offre de prix", "Positions, vues extérieures, descriptions et prix. Annexe interne : coût de revient détaillé."],
     ["offre&interne=0", "Offre client (sans annexe)", "Même offre sans l'analyse du coût de revient."],
-    ["matiere", "Besoin matière", "Profilés en barres (débit optimisé), joints en rouleaux optimisés, quincaillerie en UV, prix."],
+    ["matiere", "Besoin matière", "Quantités à commander : profilés en barres (débit optimisé), joints en rouleaux, quincaillerie à l'unité de vente, avec prix."],
     ["bons", "Bons d'atelier", "Par position et par champ : profilés, coupes, parcloses, vitrages, ferrures, joints."],
-    ["debit", "Débit optimisé", "Optimisation globale multi-châssis, barres dessinées, chutes réutilisables."],
+    ["debit", "Débit optimisé", "Plan de coupe des barres optimisé sur l'ensemble des châssis de l'affaire, avec les chutes réutilisables."],
     ["plans", "Plans — élévations", "Élévation vue extérieure cotée, ferrures et remplissages, une page par position."],
   ];
   const blocs = docs.map(([k, t, d]) => {
@@ -280,9 +282,9 @@ function ongletDocuments(s) {
   $("#contenu").innerHTML = `
     ${s.positions.some((c) => c.position.statut !== "validée") ? `<div class="alerte">Certaines positions ne sont pas validées : les documents les incluent quand même.</div>` : ""}
     <div class="docs">${blocs}
-      <div class="doc"><b>Excel de l'affaire</b><span>Positions, nomenclature, besoin matière et débit (format provisoire, en attente du gabarit cible).</span>
+      <div class="doc"><b>Excel de l'affaire</b><span>Positions, nomenclature, besoin matière et débit (mise en page provisoire, en attendant le modèle Excel Forster).</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/excel">Télécharger .xlsx</a></div></div>
-      <div class="doc"><b>Élévations DXF</b><span>Toutes les positions côte à côte, calques DORMANT / VANTAIL / VITRAGE / COTES.</span>
+      <div class="doc"><b>Élévations DXF</b><span>Toutes les positions côte à côte, pour un logiciel de DAO, un calque par élément (dormant, vantail, vitrage, cotes…).</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/dxf">Télécharger .dxf</a></div></div>
       <div class="doc" style="border-color:var(--brand-blue)"><b>Dossier complet</b><span>Les 5 PDF + Excel + DXF dans une archive.</span>
         <div class="barre"><a class="btn btn--petit" href="/api/projets/${id}/documents/dossier">Télécharger .zip</a></div></div>
@@ -292,22 +294,22 @@ function ongletDocuments(s) {
 function ongletMatiere(s) {
   const m = s.matiere;
   const sec = Object.entries(m.sections).filter(([, v]) => v.length).map(([k, v]) => `
-    <h3>${k}</h3><table class="t"><thead><tr><th>Conditionnement</th><th>Référence</th><th>Désignation</th><th class="n">Nécessaire</th><th class="n">Prix U</th><th class="n">Total</th></tr></thead>
+    <h3>${k}</h3><table class="t"><thead><tr><th>Conditionnement</th><th>Référence</th><th>Désignation</th><th class="n">Quantité nécessaire</th><th class="n">Prix unitaire</th><th class="n">Total</th></tr></thead>
     <tbody>${v.map((x) => `<tr><td>${esc(x.conditionnement)}</td><td>${lienRef(x.ref, k === "Profilés")}</td><td>${esc(x.designation)}</td>
       <td class="n">${nb(x.necessaire, 2)} ${x.unite}</td><td class="n">${eur(x.prix_unitaire)}</td><td class="n">${eur(x.total)}</td></tr>`).join("")}</tbody>
-    <tfoot><tr><td colspan="5">Somme ${k.toLowerCase()}</td><td class="n">${eur(m.totaux[k])}</td></tr></tfoot></table>`).join("");
+    <tfoot><tr><td colspan="5">Total ${k.toLowerCase()}</td><td class="n">${eur(m.totaux[k])}</td></tr></tfoot></table>`).join("");
   $("#contenu").innerHTML = `${m.alertes.map((a) => `<div class="alerte">${esc(a)}</div>`).join("")}
-    <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin:0 0 8px"><div class="kpi"><b>${eur(m.total)}</b><span>achat matière conditionnée HT</span></div>
-    <div class="kpi"><b>${nb(m.surface_vitrage, 2)} m²</b><span>remplissages</span></div><div class="kpi"><b>${eur(s.total_offre)}</b><span>total offre HT</span></div></div>${sec}`;
+    <div class="kpis" style="grid-template-columns:repeat(3,1fr);margin:0 0 8px"><div class="kpi"><b>${eur(m.total)}</b><span>achat matière HT (barres, rouleaux, unités de vente)</span></div>
+    <div class="kpi"><b>${nb(m.surface_vitrage, 2)} m²</b><span>surface de remplissage</span></div><div class="kpi"><b>${eur(s.total_offre)}</b><span>total offre HT</span></div></div>${sec}`;
 }
 
 function ongletDebit(s) {
   $("#contenu").innerHTML = `<table class="t"><thead><tr><th>Référence</th><th>Désignation</th><th class="n">Barres</th><th class="n">Pièces</th>
-    <th class="n">Nécessaire</th><th class="n">Chute</th><th>Chutes réutilisables (mm)</th></tr></thead>
+    <th class="n">Longueur utile</th><th class="n">Taux de chute</th><th>Chutes réutilisables (mm)</th></tr></thead>
     <tbody>${s.debit.map((d) => `<tr><td>${lienRef(d.ref, true)}</td><td>${esc(d.designation)}</td><td class="n">${d.nb_barres} × ${nb(d.longueur_barre)}</td>
       <td class="n">${d.nb_pieces}</td><td class="n">${nb(d.metres_necessaires, 2)} m</td><td class="n">${nb(d.taux_chute * 100, 1)} %</td>
       <td class="aide">${d.chutes_restantes.map((x) => nb(x)).join(", ") || "—"}</td></tr>`).join("")}</tbody></table>
-    <p class="aide">Plan de coupe détaillé : onglet Documents → Débit optimisé. Paramètres (trait de scie, chutes) : onglet Paramètres.</p>`;
+    <p class="aide">Plan de coupe détaillé : onglet Documents → Débit optimisé. Réglages (trait de scie, chutes) : onglet Paramètres.</p>`;
 }
 
 function ongletParametres(s) {
@@ -320,9 +322,9 @@ function ongletParametres(s) {
       <label class="case" style="margin-bottom:10px"><input type="checkbox" id="mo-actif" ${actif ? "checked" : ""}> Activer le chiffrage main d'œuvre / coefficient / vitrage</label>
       <div class="champs champs--3 ${actif ? "" : "grise"}" id="bloc-mo">
       ${champ("couts", "taux_horaire", "Taux horaire atelier (€/h)")}${champ("couts", "coef_vente", "Coefficient de vente")}
-      ${champ("couts", "remise_matiere_pct", "Remise matière (%)")}${champ("couts", "heures_base_position", "Heures de base / position")}
-      ${champ("couts", "heures_par_vantail", "Heures / vantail")}${champ("couts", "heures_par_champ_fixe", "Heures / champ fixe")}
-      ${champ("couts", "vitrage_eur_m2", "Vitrage (€/m², 0 = non fourni)")}</div>
+      ${champ("couts", "remise_matiere_pct", "Remise matière globale (%)")}${champ("couts", "heures_base_position", "Heures fixes par position")}
+      ${champ("couts", "heures_par_vantail", "Heures par vantail")}${champ("couts", "heures_par_champ_fixe", "Heures par fixe")}
+      ${champ("couts", "vitrage_eur_m2", "Prix du vitrage (€/m², 0 = non fourni)")}</div>
       <p class="aide">${actif ? "Valeurs appliquées au coût de revient et au prix de vente." : "Désactivé : le calcul se fait comme si ces valeurs valaient 0 (coefficient de vente 1, remise matière 0). Les valeurs saisies sont conservées."}
       Prix matière : Masterlist FR 2026, puis tarif complémentaire FFR 06/2026.</p></fieldset>
     <fieldset><legend>Remises par groupe d'articles</legend>
@@ -334,9 +336,9 @@ function ongletParametres(s) {
       <tfoot><tr><td>Total matière des positions</td><td></td><td class="n">${eur(groupes.reduce((a, g) => a + g.brut, 0))}</td><td></td><td class="n" id="net-total">${eur(groupes.reduce((a, g) => a + g.net, 0))}</td></tr></tfoot></table>
       <p class="aide">Groupes des articles réellement utilisés dans les positions de l'affaire. La remise s'applique ligne par ligne au prix de chaque article (coût de revient, offre, Excel, besoin matière)${actif ? ", après la remise matière globale" : ""}. Montants bruts : matière des positions × quantités, chute de débit incluse.</p>`
       : `<p class="aide">Aucun article utilisé pour l'instant : ajoutez des positions.</p>`}</fieldset>
-    <fieldset><legend>Débit</legend><div class="champs champs--3">
-      ${champ("debit", "trait_scie", "Trait de scie (mm)", "0.5")}${champ("debit", "chute_extremite", "Chute d'extrémité (mm)", "1")}
-      ${champ("debit", "chute_reutilisable", "Chute réutilisable ≥ (mm)", "10")}</div></fieldset>
+    <fieldset><legend>Débit des barres</legend><div class="champs champs--3">
+      ${champ("debit", "trait_scie", "Trait de scie (mm)", "0.5")}${champ("debit", "chute_extremite", "Chute en bout de barre (mm)", "1")}
+      ${champ("debit", "chute_reutilisable", "Chute réutilisable à partir de (mm)", "10")}</div></fieldset>
     <div class="barre"><button class="btn">Enregistrer les paramètres</button></div></form>`;
   $("#mo-actif").onchange = (e) => {
     $$("#bloc-mo input").forEach((i) => (i.disabled = !e.target.checked));
@@ -357,12 +359,136 @@ function ongletParametres(s) {
   };
 }
 
+/* ------------------------------------------------------------------ base de connaissances */
+// mise en forme en ligne du markdown de la base (gras, italique, code) + statuts des règles en couleur
+const enLigne = (t) => esc(t)
+  .replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>")
+  .replace(/(^|[\s(;])\*([^*]+?)\*/g, "$1<i>$2</i>")
+  .replace(/(confirmée|observée|variable)/g, (m) => `<span class="statut statut--${m.normalize("NFD").replace(/[\u0300-\u036f]/g, "")}">${m}</span>`)
+  .replace(/\n/g, "<br>");
+
+let BASE = null;
+async function vueConnaissances() {
+  etat.affaire = null; navAffaire(null);
+  BASE = BASE || await api("/connaissances");
+  const b = BASE, intro = b.intro.map((x) => x.texte || "").join(" ");
+  const kpi = (re, l) => { const m = intro.match(re); return m ? `<div class="kpi"><b>${m[1]}</b><span>${l}</span></div>` : ""; };
+  const ancre = (i) => "sec-" + i;
+  $("#vue").innerHTML = `
+    <div class="entete"><div><div class="overline">soft FFR</div><h1>Base de connaissances</h1>
+      <div class="muted">Règles relevées dans les dossiers de fabrication LogiKal des affaires réelles (noms des affaires et des clients retirés), et comparaison avec ce que le configurateur applique. Ces données complètent les exports LogiKal de référence, qui restent la base du configurateur.</div></div></div>
+    <div class="kpis" style="grid-template-columns:repeat(4,1fr);margin:0 0 16px">
+      ${kpi(/(\d+) dossiers exploités/, "affaires exploitées")}${kpi(/(\d+) châssis/, "châssis analysés")}
+      ${kpi(/(\d+) positions extraites/, "plans exploités")}<div class="kpi"><b>${b.comparaison.filter((l) => l.verdict === "écart").length}</b><span>écarts avec le configurateur</span></div></div>
+    <div class="barre filtres-base">
+      <input type="search" id="kb-cherche" placeholder="Rechercher : famille, référence, raccord…" value="${esc(memo.get("ffr:kb") || "")}" style="flex:1;min-width:220px">
+      <select id="kb-statut"><option value="">Tous les statuts</option><option>confirmée</option><option>observée</option><option>variable</option></select></div>
+    <nav class="sommaire">${["Comparaison avec le configurateur", ...b.sections.map((s) => s.titre), ...(b.regles_chiffrees ? ["Règles chiffrées"] : []), ...(b.controle ? ["Contrôle sur affaires réelles"] : [])]
+      .map((t, i) => `<a href="#${ancre(i)}" data-ancre="${ancre(i)}">${enLigne(t)}</a>`).join("")}</nav>
+    <div id="kb-corps"></div>`;
+  const rendre = () => {
+    const q = $("#kb-cherche").value.trim().toLowerCase(), st = $("#kb-statut").value;
+    const garde = (txt) => (!q || txt.toLowerCase().includes(q)) && (!st || txt.includes(st));
+    const bloc = (x) => {
+      if (x.type === "titre") return `<h4>${enLigne(x.texte)}</h4>`;
+      if (x.type === "para") return garde(x.texte) ? `<p>${enLigne(x.texte)}</p>` : "";
+      if (x.type === "liste") {
+        const it = x.items.filter((i) => garde(i.texte + " " + i.sous.join(" ")));
+        return it.length ? `<${x.ordonnee ? "ol" : "ul"}>${it.map((i) => `<li>${enLigne(i.texte)}${i.sous.length ? `<ul>${i.sous.map((s) => `<li>${enLigne(s)}</li>`).join("")}</ul>` : ""}</li>`).join("")}</${x.ordonnee ? "ol" : "ul"}>` : "";
+      }
+      const lg = x.lignes.filter((l) => garde(l.join(" ")));
+      return lg.length ? `<div class="t-defile"><table class="t"><thead><tr>${x.colonnes.map((c) => `<th>${enLigne(c)}</th>`).join("")}</tr></thead>
+        <tbody>${lg.map((l) => `<tr>${l.map((c) => `<td>${enLigne(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : "";
+    };
+    const section = (i, titre, html) => html.replace(/<h4>.*?<\/h4>/g, "").trim() || /id="kb-/.test(html) ? `<section class="carte kb-section" id="${ancre(i)}"><h2>${enLigne(titre)}</h2>${html}</section>` : "";
+    // titres ### gardés seulement s'ils précèdent un contenu visible
+    const blocs = (lst) => { const out = []; let t = null;
+      lst.forEach((x) => { if (x.type === "titre") { t = bloc(x); return; } const h = bloc(x); if (h) { if (t) out.push(t); t = null; out.push(h); } });
+      return out.join(""); };
+    const cmp = b.comparaison.filter((l) => garde(Object.values(l).join(" ")));
+    const html = [
+      section(0, "Comparaison avec le configurateur", (!q && !st ? `<div class="aide kb-intro">${b.intro.map((x) => bloc(x)).join("")}</div>` : "")
+        + (cmp.length ? `<div class="t-defile"><table class="t"><thead><tr><th>Règle</th><th>Famille / cas</th><th class="n">Dossiers</th><th>Statut</th><th class="n">Configurateur</th><th>Verdict</th></tr></thead>
+        <tbody>${cmp.map((l) => `<tr><td>${esc(l.sujet)}</td><td>${esc(l.famille)}${l.note ? `<div class="aide">${esc(l.note)}</div>` : ""}</td>
+          <td class="n">${esc(l.dossiers)}</td><td>${enLigne(l.statut)}</td><td class="n">${esc(l.configurateur)}</td>
+          <td><span class="badge ${l.verdict === "conforme" ? "badge--ok" : "badge--warn"}">${esc(l.verdict)}</span></td></tr>`).join("")}</tbody></table></div>
+        <p class="aide">Valeurs « configurateur » lues dans le moteur de calcul (bibliothèque, liens de cotes, passage libre) : la table suit le moteur quand il est corrigé.</p>` : "")),
+      ...b.sections.map((s, i) => section(i + 1, s.titre, blocs(s.blocs))),
+      b.regles_chiffrees ? section(b.sections.length + 1, "Règles chiffrées", `<div id="kb-regles"></div>`) : "",
+      b.controle ? section(b.sections.length + (b.regles_chiffrees ? 2 : 1), "Contrôle sur affaires réelles", `<div id="kb-controle"></div>`) : "",
+    ].join("");
+    $("#kb-corps").innerHTML = html || `<div class="carte vide">Aucun résultat pour cette recherche.</div>`;
+    if (b.regles_chiffrees) rendreRegles(b, garde);
+    if (b.controle) rendreControle(b, garde);
+    if (!b.regles_chiffrees && !q && !st) $("#kb-corps").insertAdjacentHTML("beforeend",
+      `<p class="aide">Règles chiffrées détaillées (${esc(b.regles_source)}) : fichier absent du dépôt pour l'instant. Une fois ajouté, il s'affiche ici.</p>`);
+    $$(".sommaire a").forEach((a) => a.classList.toggle("vide", !document.getElementById(a.dataset.ancre)));
+  };
+  $("#kb-cherche").oninput = () => { memo.set("ffr:kb", $("#kb-cherche").value); rendre(); };
+  $("#kb-statut").onchange = rendre;
+  $$(".sommaire a").forEach((a) => a.onclick = (e) => { e.preventDefault(); document.getElementById(a.dataset.ancre)?.scrollIntoView({ behavior: "smooth", block: "start" }); });
+  rendre();
+}
+
+// règles chiffrées (regles/regles_affaires.json) : une catégorie à la fois, filtre par famille
+function rendreRegles(b, garde) {
+  const r = b.regles_chiffrees, el = $("#kb-regles"); if (!el) return;
+  const id = memo.get("ffr:kb-cat") || r.categories[0].id;
+  const cat = r.categories.find((c) => c.id === id) || r.categories[0];
+  const iFam = cat.colonnes.findIndex(([k]) => k === "famille" || k === "serie");
+  const familles = iFam < 0 ? [] : [...new Set(cat.lignes.map((l) => l[iFam]).filter(Boolean))].sort();
+  const fam = familles.includes(memo.get("ffr:kb-fam")) ? memo.get("ffr:kb-fam") : "";
+  const lg = cat.lignes.filter((l) => (!fam || l[iFam] === fam) && garde(l.join(" ")));
+  const MAX = 300;
+  el.innerHTML = `<p class="aide">${r.nb_affaires} affaires, ${r.nb_positions} châssis, règles générées le ${esc(r.genere_le || "?")}.
+      Convention : ${esc(r.convention || "")}. Fichier ${esc(b.regles_source)}.</p>
+    <div class="barre filtres-base">
+      <select id="kb-cat">${r.categories.map((c) => `<option value="${esc(c.id)}" ${c === cat ? "selected" : ""}>${esc(c.titre)} (${c.lignes.length})</option>`).join("")}</select>
+      ${familles.length ? `<select id="kb-fam"><option value="">Toutes les familles</option>${familles.map((f) => `<option ${f === fam ? "selected" : ""}>${esc(f)}</option>`).join("")}</select>` : ""}
+      <span class="aide">${lg.length} ligne${lg.length > 1 ? "s" : ""}${lg.length > MAX ? ` (${MAX} premières affichées, affinez la recherche)` : ""}</span></div>
+    ${lg.length ? `<div class="t-defile"><table class="t t--serre"><thead><tr>${cat.colonnes.map(([k, l]) => `<th class="${["constante", "n", "part_mode", "L", "H", "poids_kg"].includes(k) ? "n" : ""}">${esc(l)}</th>`).join("")}</tr></thead>
+      <tbody>${lg.slice(0, MAX).map((l) => `<tr>${l.map((x, i) => {
+        const k = cat.colonnes[i][0];
+        if (k === "exemples") return `<td class="aide" title="${esc(x)}">${esc(x.split(" : ")[0])} affaire(s)</td>`;
+        return `<td class="${["constante", "n", "part_mode", "L", "H", "poids_kg"].includes(k) ? "n" : ""}${["autres_valeurs", "coupes", "articles_qte_cumulee", "parcloses", "profils_bas", "etendue"].includes(k) ? " aide" : ""}">${k === "statut" ? enLigne(x) : esc(x)}</td>`;
+      }).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="aide">Aucune ligne pour ces filtres.</p>`}
+    ${cat.id === "debit_optimise.barres" && r.parametres_debit ? `<p class="aide">Réglages de débit observés : ${esc(r.parametres_debit)}.</p>` : ""}
+    <p class="aide">Constante : valeur la plus fréquente de « cote débitée − portée ». Part identique : part des observations égales à la constante (± 0,5 mm). Survolez « Exemples » pour voir les affaires.</p>`;
+  $("#kb-cat").onchange = (e) => { memo.set("ffr:kb-cat", e.target.value); memo.set("ffr:kb-fam", ""); rendreRegles(b, garde); };
+  if ($("#kb-fam")) $("#kb-fam").onchange = (e) => { memo.set("ffr:kb-fam", e.target.value); rendreRegles(b, garde); };
+}
+
+// contrôle du moteur sur affaires réelles (data/affaires/controle_affaires.json)
+function rendreControle(b, garde) {
+  const c = b.controle, el = $("#kb-controle"); if (!el) return;
+  const coul = { conforme: "badge--ok", "écart": "badge--warn", "coupe différente": "badge--warn" };
+  const bilan = (o) => Object.entries(o || {}).sort((x, y) => y[1] - x[1]).map(([k, n]) => `<span class="badge ${coul[k] || ""}">${n} ${esc(k)}</span>`).join(" ");
+  const lien = (k, l) => l ? `<div class="aide">${k} : règle ${esc(l.regle)}, observé ${esc(l.observe)}${l.raccord_sol ? ` (raccord ${esc(l.raccord_sol)})` : ""} ${l.conforme ? "✔" : "<b style='color:var(--warn)'>✘</b>"}</div>` : "";
+  const pos = c.positions.filter((p) => garde([p.affaire, p.position, p.figure, p.serie, Object.keys(p.bilan || {}).join(" ")].join(" ")));
+  el.innerHTML = `<p class="aide">Le moteur recalcule chaque châssis d'affaire qui correspond à une figure du catalogue (porte 1 vantail = 001, porte 2 vantaux = 007, presto / unico standard) avec ses cotes réelles, puis compare pièce par pièce (article, position, coupes, longueur). Fichier ${esc(b.controle_source)}, détail complet : docs/controle_affaires.md.</p>
+    <div class="barre" style="margin-bottom:10px">${bilan(c.bilan)}</div>
+    <div class="t-defile"><table class="t t--serre"><thead><tr><th>Affaire / position</th><th>Figure</th><th>Cotes (mm)</th><th>Liens de cotes</th><th>Bilan des pièces</th></tr></thead>
+    <tbody>${pos.map((p, i) => `<tr class="cliquable" data-ctl="${c.positions.indexOf(p)}"><td><b>${esc(p.position)}</b><div class="aide">${esc(p.affaire)}</div></td>
+      <td>${esc(p.figure || "")}</td><td class="aide">${p.cotes ? `W ${nb(p.cotes.W)} · H ${nb(p.cotes.H)}<br>Hv ${nb(p.cotes.Hv)} · Wvs ${nb(p.cotes.Wvs)}${p.cotes.Wvf ? " · Wvf " + nb(p.cotes.Wvf) : ""}` : ""}</td>
+      <td>${lien("Hv", p.liens?.Hv)}${lien("Wv", p.liens?.Wv)}</td><td>${bilan(p.bilan)}</td></tr>`).join("")}</tbody></table></div>
+    <p class="aide">Cliquez sur un châssis pour voir le détail pièce par pièce.</p>
+    <details class="repliable"><summary>${c.hors_catalogue} châssis hors catalogue (familles ou figures pas encore gérées)</summary>
+      <table class="t t--serre"><tbody>${c.hors_par_serie.map(([s, n]) => `<tr><td>${esc(s)}</td><td class="n">${n}</td></tr>`).join("")}</tbody></table></details>`;
+  $$("tr[data-ctl]", el).forEach((tr) => tr.onclick = () => {
+    const suiv = tr.nextElementSibling;
+    if (suiv?.classList.contains("detail-ctl")) return suiv.remove();
+    const p = c.positions[+tr.dataset.ctl];
+    tr.insertAdjacentHTML("afterend", `<tr class="detail-ctl"><td colspan="5"><table class="t t--serre"><thead><tr><th>Catégorie</th><th>Référence</th><th>Position</th><th>Coupe</th><th class="n">Affaire</th><th class="n">Moteur</th><th class="n">Écart</th><th>Verdict</th></tr></thead>
+      <tbody>${p.lignes.map((l) => `<tr>${l.slice(0, 7).map((x, j) => `<td class="${j >= 4 ? "n" : ""}">${esc(x ?? "")}</td>`).join("")}<td><span class="badge ${coul[l[7]] || ""}">${esc(l[7])}</span></td></tr>`).join("")}</tbody></table></td></tr>`);
+  });
+}
+
 /* ------------------------------------------------------------------ bibliothèque */
 function modaleBibliotheque(pid) {
   const m = $("#modale"); m.className = "modale"; m.hidden = false;
-  m.innerHTML = `<div class="modale__boite"><div class="modale__tete"><h3 style="margin:0">Bibliothèque de positions</h3>
+  m.innerHTML = `<div class="modale__boite"><div class="modale__tete"><h3 style="margin:0">Bibliothèque de figures</h3>
       <div class="filtres">
-        <select id="b-vtx"><option value="">1 ou 2 vantaux</option><option value="1">1 vantail</option><option value="2">2 vantaux</option></select>
+        <select id="b-vtx"><option value="">Tous (1 et 2 vantaux)</option><option value="1">1 vantail</option><option value="2">2 vantaux</option></select>
         <button class="btn btn--off" id="b-fermer">Fermer</button></div></div>
     <div class="modale__corps"><div class="biblio" id="b-grille"></div></div></div>`;
   // Une entrée par figure : série et sens d'ouverture se changent ensuite dans la position.
@@ -373,7 +499,7 @@ function modaleBibliotheque(pid) {
     $("#b-grille").innerHTML = lst.map((e) => `<div class="biblio__item" data-id="${esc(e.id)}">
       <img data-gid="${esc(e.id)}" alt="">
       <b>Figure ${esc(e.figure)}</b><span>${esc(e.libelle)}</span>
-      <span class="aide">${e.nb_vantaux} vantail${e.nb_vantaux > 1 ? "x" : ""} · série, sens et cotes modifiables ensuite</span></div>`).join("");
+      <span class="aide">${e.nb_vantaux} vantail${e.nb_vantaux > 1 ? "x" : ""} · série, sens d'ouverture et cotes modifiables ensuite</span></div>`).join("");
     $$(".biblio__item").forEach((el) => el.onclick = async () => {
       const pos = await api(`/projets/${pid}/positions`, { method: "POST", body: { bibliotheque: el.dataset.id } });
       fermerModale(); location.hash = `#/affaire/${pid}/position/${pos.id}`;
@@ -405,10 +531,11 @@ async function vueEditeur(pid, posid) {
         <div class="kpis" id="kpis"></div></div>
       <form class="f-zone" id="f-pos" autocomplete="off"></form>
       <div class="z-detail">
-        <div class="onglets" id="o-pos">${["controles:Contrôles", "cout:Coût", "nomenclature:Nomenclature"].map((o, j) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${j ? "" : "actif"}">${l}</button>`; }).join("")}</div>
+        <div class="onglets" id="o-pos">${["controles:Contrôles", "cout:Coût", "nomenclature:Nomenclature", "articles:Articles (retirer / ajouter)"].map((o, j) => { const [k, l] = o.split(":"); return `<button data-o="${k}" class="${j ? "" : "actif"}">${l}</button>`; }).join("")}</div>
         <div id="detail"></div></div>
     </div>`;
   rendreFormulaire();
+  $("#detail").oninput = $("#detail").onchange = surSaisie;
   $$("#o-pos button").forEach((b) => b.onclick = () => { $$("#o-pos button").forEach((x) => x.classList.toggle("actif", x === b)); rendreDetail(); });
   await recalculer();
 }
@@ -438,57 +565,43 @@ function rendreFormulaire() {
   const pk = packsFiltres(p);
   const cl = p.classement || {};
   const ep = vt.epaisseurs.includes(Number(p.vitrage.epaisseur)) ? p.vitrage.epaisseur : "autre";
-  const refsPresentes = etat.calc ? [...new Set(Object.values(etat.calc.champs).flat().filter((x) => x.ref && ["ferrure", "accessoire", "joint"].includes(x.cat)).map((x) => x.ref_standard || x.ref))] : [];
-  const sans = new Set(p.sans || []);
-  const artOpts = Object.entries(CAT.articles).map(([k, a]) => `<option value="${esc(k)}">${esc(a.designation || "")}</option>`).join("");
   $("#f-haut").innerHTML = `
     <fieldset class="z-ident"><legend>Identification</legend><div class="champs">
       <label class="c">Repère<input name="repere" value="${esc(p.repere)}"></label>
       <label class="c">Quantité<input name="quantite" type="number" min="1" step="1" value="${p.quantite}"></label>
       <label class="c large">Notes<textarea name="notes" rows="1">${esc(p.notes || "")}</textarea></label></div></fieldset>
-    <fieldset class="z-typo"><legend>Typologie et dimensions</legend><div class="champs champs--3">
+    <fieldset class="z-typo"><legend>Typologie</legend><div class="champs champs--3">
       <label class="c">Série<select name="serie">${options(Object.entries(CAT.series).map(([k, v]) => [k, v]), p.serie)}</select></label>
       <label class="c">Sens d'ouverture<select name="sens">${options(Object.entries(CAT.sens), p.sens)}</select></label>
       <label class="c">Figure<select name="figure">${options(figs, p.figure)}</select></label></div>
-      <p class="aide">Changer de série, de sens ou de figure recharge les cotes standard de la bibliothèque. Les dimensions se modifient en cliquant sur les cotes de l'élévation.</p></fieldset>`;
+      <p class="aide">Changer de série, de sens d'ouverture ou de figure remet les cotes standard de la bibliothèque. Les dimensions se modifient en cliquant sur les cotes de l'élévation.</p></fieldset>`;
   $("#f-pos").innerHTML = `
     <fieldset class="z-class"><legend>Classement</legend><div class="champs">
-      <label class="c">Effraction<select name="cl.effraction">${options(CAT.classements.effraction.map((x) => [x, x || "aucun"]), cl.effraction)}</select></label>
-      <label class="c">Feu<select name="cl.feu">${options(CAT.classements.feu.map((x) => [x, x || "aucun"]), cl.feu)}</select></label>
-      <label class="c">Verrouillage<select name="cl.verrouillage">${options([["", "indifférent"], ["Mecanique", "mécanique"], ["Automatique", "automatique"]], cl.verrouillage || "")}</select></label>
+      <label class="c">Anti-effraction<select name="cl.effraction">${options(CAT.classements.effraction.map((x) => [x, x || "aucun"]), cl.effraction)}</select></label>
+      <label class="c">Résistance au feu<select name="cl.feu">${options(CAT.classements.feu.map((x) => [x, x || "aucun"]), cl.feu)}</select></label>
       <label class="c">Contrôle d'accès<select name="cl.controle_acces">${options([["", "indifférent"], ["Oui", "oui"], ["Non", "non"]], cl.controle_acces || "")}</select></label>
       <label class="case large"><input type="checkbox" name="cl.antipanique" ${cl.antipanique ? "checked" : ""}> Sortie anti-panique</label>
 </div>
       ${cl.feu ? `<div class="alerte">Aucun pack feu dans la base pour l'instant : la compatibilité ${esc(cl.feu)} n'est pas contrôlée.</div>` : ""}
       ${(cl.effraction || cl.antipanique) && !pk.length ? `<div class="alerte">Aucun pack ne correspond à ces critères pour cette série / figure.</div>` : ""}
       ${(cl.effraction || cl.antipanique) && p.pack === "standard" && pk.length ? `<div class="alerte">Classement demandé : choisissez un pack (${pk.length} compatible${pk.length > 1 ? "s" : ""}).</div>` : ""}
-      <p class="aide">Ces critères filtrent les packs proposés dans Ferrure.</p></fieldset>
+      <p class="aide">Ces critères filtrent les packs de quincaillerie proposés dans Ferrures.</p></fieldset>
     <fieldset class="z-remp"><legend>Remplissage</legend><div class="champs">
-      <label class="c">Épaisseur (abaque ${esc(p.serie)})<select name="vt.ep">${options([...vt.epaisseurs.map((e) => [e, e + " mm"]), ["autre", "autre…"]], ep)}</select></label>
-      <label class="c">Épaisseur libre (mm)<input name="vt.epaisseur" type="number" step="0.5" value="${p.vitrage.epaisseur}" ${ep === "autre" ? "" : "disabled"}></label>
+      <label class="c">Épaisseur<select name="vt.ep">${options([...vt.epaisseurs.map((e) => [e, e + " mm"]), ["autre", "autre…"]], ep)}</select></label>
+      <label class="c">Autre épaisseur (mm)<input name="vt.epaisseur" type="number" step="0.5" value="${p.vitrage.epaisseur}" ${ep === "autre" ? "" : "disabled"}></label>
       <label class="c">Description du remplissage<input name="vt.description" value="${esc(p.vitrage.description || "")}"></label>
-      <label class="c">Masse surfacique (kg/m²)<input name="vt.masse_m2" type="number" step="0.5" value="${p.vitrage.masse_m2 ?? ""}" placeholder="${nb(2.5 * p.vitrage.epaisseur, 1)} (2,5 × ép.)"></label>
-      <label class="c">Parclose<select name="vt.parclose">${options([["", "selon abaque"], ...vt.alternatives.parclose.map((r) => [r, r])], p.vitrage.parclose || "")}</select></label>
-      <label class="c">Joint de vitrage intérieur<select name="vt.joint_int">${options([["", "selon abaque"], ...vt.alternatives.joint_int.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_int || "")}</select></label>
-      <label class="c large">Joint de vitrage extérieur<select name="vt.joint_ext">${options([["", "selon abaque"], ...vt.alternatives.joint_ext.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_ext || "")}</select></label></div>
-      <p class="aide">Abaque épaisseur → parclose / joints : data/vitrages.json (seule la ligne de l'export LogiKal est renseignée, à compléter).</p></fieldset>
-    <fieldset class="z-ferr"><legend>Ferrure</legend><div class="ferr-grille">
-      <div><div class="champs champs--3">
-      <label class="c">Sens DIN<select name="din">${options([["G", "DIN G (gauche)"], ["D", "DIN D (droite)"]], p.din)}</select></label>
+      <label class="c">Poids du remplissage (kg/m²)<input name="vt.masse_m2" type="number" step="0.5" value="${p.vitrage.masse_m2 ?? ""}" placeholder="${nb(2.5 * p.vitrage.epaisseur, 1)} (2,5 kg/m² par mm)"></label>
+      <label class="c">Parclose<select name="vt.parclose">${options([["", "automatique"], ...vt.alternatives.parclose.map((r) => [r, r])], p.vitrage.parclose || "")}</select></label>
+      <label class="c">Joint de vitrage intérieur<select name="vt.joint_int">${options([["", "automatique"], ...vt.alternatives.joint_int.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_int || "")}</select></label>
+      <label class="c large">Joint de vitrage extérieur<select name="vt.joint_ext">${options([["", "automatique"], ...vt.alternatives.joint_ext.map((r) => [r, `${r} — ${CAT.articles[r]?.designation || ""}`])], p.vitrage.joint_ext || "")}</select></label></div>
+      <p class="aide">Parclose et joints « automatique » : choisis selon l'épaisseur du remplissage (tableau à compléter : seule l'épaisseur de l'export LogiKal est renseignée).</p></fieldset>
+    <fieldset class="z-ferr"><legend>Ferrures</legend><div class="champs champs--4">
+      <label class="c">Sens DIN<select name="din">${options([["G", "DIN gauche"], ["D", "DIN droite"]], p.din)}</select></label>
       <label class="c">Paumelles par vantail<select name="paumelles">${options([[3, "3 (par défaut)"], [2, "2"]], p.paumelles)}</select></label>
-      <label class="c">Pack de quincaillerie<select name="pack">${options([["standard", "Standard (serrure de la figure)"], ...pk.map((k) => [k.id, k.titre])], p.pack)}</select></label></div>
-      <div class="aide" id="pack-desc" style="margin-top:6px">${esc((CAT.packs.find((k) => k.id === p.pack)?.descriptif || []).join(" · "))}</div></div>
-      <div>
-      ${refsPresentes.length ? `<div class="aide">Décocher pour retirer de la position :</div><div class="champs" style="margin:6px 0 10px">${refsPresentes.map((r) => `
-        <label class="case"><input type="checkbox" data-sans="${esc(r)}" ${sans.has(r) ? "" : "checked"}> ${esc(r)} <span class="aide">${esc((CAT.articles[r]?.designation || "").slice(0, 34))}</span></label>`).join("")}</div>` : ""}
-      ${[...sans].filter((r) => !refsPresentes.includes(r)).map((r) => `<label class="case"><input type="checkbox" data-sans="${esc(r)}"> ${esc(r)} (retiré)</label>`).join("")}
-      <div class="aide">Ajouts manuels :</div>
-      <div id="ajouts">${(p.ajouts || []).map((a, j) => `<div class="champs champs--3" style="margin-top:6px">
-        <input list="dl-art" data-aj="${j}" data-k="ref" value="${esc(a.ref)}" placeholder="référence">
-        <input type="number" step="1" min="0" data-aj="${j}" data-k="qte" value="${a.qte ?? 1}">
-        <button type="button" class="btn btn--danger btn--petit" data-aj-suppr="${j}">Retirer</button></div>`).join("")}</div>
-      <datalist id="dl-art">${artOpts}</datalist>
-      <button type="button" class="btn btn--off btn--petit" id="aj-plus" style="margin-top:8px">+ Ajouter un article</button></div></div></fieldset>
+      <label class="c">Verrouillage<select name="cl.verrouillage">${options([["", "indifférent"], ["Mecanique", "mécanique"], ["Automatique", "automatique"]], cl.verrouillage || "")}</select></label>
+      <label class="c">Pack de quincaillerie<select name="pack">${options([["standard", "Standard (serrure prévue pour la figure)"], ...pk.map((k) => [k.id, k.titre])], p.pack)}</select></label></div>
+      <div class="aide" id="pack-desc" style="margin-top:6px">${esc((CAT.packs.find((k) => k.id === p.pack)?.descriptif || []).join(" · "))}</div>
+      <p class="aide">Le verrouillage et le classement filtrent la liste des packs. Pour retirer ou ajouter un article : onglet Articles sous l'élévation.</p></fieldset>
     <div class="pied-edit z-pied"><span class="aide" id="etat-sauv" style="margin-right:auto;align-self:center"></span>
       <button type="button" class="btn btn--danger" id="b-suppr">Supprimer</button>
       <button type="button" class="btn btn--off" id="b-annuler">Retour à l'affaire</button>
@@ -499,39 +612,7 @@ function rendreFormulaire() {
 
 function brancherFormulaire() {
   const p = etat.edition;
-  // un seul gestionnaire pour la bande haute (identification, typologie) et les paramètres
-  $("#f-haut").oninput = $("#f-haut").onchange = $("#f-pos").oninput = $("#f-pos").onchange = (e) => {
-    const t = e.target; if (!t.name && !t.dataset.sans && !t.dataset.aj) return;
-    if (e.type === "input" && t.tagName === "SELECT") return;
-    const n = t.name || "";
-    if (["serie", "sens", "figure"].includes(n)) {
-      if (e.type !== "change") return;
-      p[n] = t.value;
-      const b = CAT.bibliotheque.find((x) => x.serie === p.serie && x.sens === p.sens && x.figure === p.figure);
-      if (b) Object.assign(p, { W: b.W, H: b.H, Hv: b.Hv, Wvs: b.Wvs, Wvf: b.Wvf, din: null, pack: "standard" });
-      p.vitrage.epaisseur = null; p.vitrage.parclose = p.vitrage.joint_int = p.vitrage.joint_ext = null;
-      return marquer(true);
-    }
-    if (n.startsWith("cl.")) {
-      p.classement = p.classement || {}; const k = n.slice(3);
-      p.classement[k] = t.type === "checkbox" ? t.checked : t.value;
-      if (e.type === "change") return marquer(true);
-      return marquer();
-    }
-    if (n === "vt.ep") { if (t.value !== "autre") p.vitrage.epaisseur = Number(t.value); return marquer(true); }
-    if (n.startsWith("vt.")) { p.vitrage[n.slice(3)] = t.type === "number" ? (t.value === "" ? null : Number(t.value)) : (t.value || null); return marquer(e.type === "change" && t.tagName === "SELECT"); }
-    if (t.dataset.sans) {
-      const s = new Set(p.sans || []); t.checked ? s.delete(t.dataset.sans) : s.add(t.dataset.sans); p.sans = [...s]; return marquer();
-    }
-    if (t.dataset.aj) { const a = p.ajouts[+t.dataset.aj]; a[t.dataset.k] = t.dataset.k === "qte" ? Number(t.value) : t.value; return marquer(); }
-    if (["W", "H", "Hv", "Wvs", "Wvf", "quantite", "paumelles"].includes(n)) p[n] = Number(t.value);
-    else if (n === "pack") { p.pack = t.value; return marquer(true); }
-    else if (n) p[n] = t.value;
-    if (n === "repere") $("#titre-pos").textContent = t.value;
-    marquer(n === "din");
-  };
-  $("#aj-plus").onclick = () => { p.ajouts = [...(p.ajouts || []), { ref: "", qte: 1 }]; rendreFormulaire(); };
-  $$("[data-aj-suppr]").forEach((b) => b.onclick = () => { p.ajouts.splice(+b.dataset.ajSuppr, 1); marquer(true); });
+  $("#f-haut").oninput = $("#f-haut").onchange = $("#f-pos").oninput = $("#f-pos").onchange = surSaisie;
   $("#b-sauver").onclick = () => sauver();
   $("#b-valider").onclick = async () => { p.statut = "validée"; await sauver(); location.hash = `#/affaire/${etat.affaire.id}`; };
   $("#b-annuler").onclick = () => { if (etat.sale && !confirm("Abandonner les modifications non enregistrées ?")) return; etat.sale = false; location.hash = `#/affaire/${etat.affaire.id}`; };
@@ -539,6 +620,39 @@ function brancherFormulaire() {
     if (!confirm(`Supprimer la position ${p.repere} ?`)) return;
     await api(`/projets/${etat.affaire.id}/positions/${p.id}`, { method: "DELETE" }); etat.sale = false; location.hash = `#/affaire/${etat.affaire.id}`;
   };
+}
+
+// un seul gestionnaire pour la bande haute, les paramètres et l'onglet Articles
+function surSaisie(e) {
+  const p = etat.edition;
+  const t = e.target; if (!t.name && !t.dataset.sans && !t.dataset.aj) return;
+  if (e.type === "input" && t.tagName === "SELECT") return;
+  const n = t.name || "";
+  if (["serie", "sens", "figure"].includes(n)) {
+    if (e.type !== "change") return;
+    p[n] = t.value;
+    const b = CAT.bibliotheque.find((x) => x.serie === p.serie && x.sens === p.sens && x.figure === p.figure);
+    if (b) Object.assign(p, { W: b.W, H: b.H, Hv: b.Hv, Wvs: b.Wvs, Wvf: b.Wvf, din: null, pack: "standard" });
+    p.vitrage.epaisseur = null; p.vitrage.parclose = p.vitrage.joint_int = p.vitrage.joint_ext = null;
+    return marquer(true);
+  }
+  if (n.startsWith("cl.")) {
+    p.classement = p.classement || {}; const k = n.slice(3);
+    p.classement[k] = t.type === "checkbox" ? t.checked : t.value;
+    if (e.type === "change") return marquer(true);
+    return marquer();
+  }
+  if (n === "vt.ep") { if (t.value !== "autre") p.vitrage.epaisseur = Number(t.value); return marquer(true); }
+  if (n.startsWith("vt.")) { p.vitrage[n.slice(3)] = t.type === "number" ? (t.value === "" ? null : Number(t.value)) : (t.value || null); return marquer(e.type === "change" && t.tagName === "SELECT"); }
+  if (t.dataset.sans) {
+    const s = new Set(p.sans || []); t.checked ? s.delete(t.dataset.sans) : s.add(t.dataset.sans); p.sans = [...s]; return marquer();
+  }
+  if (t.dataset.aj) { const a = p.ajouts[+t.dataset.aj]; a[t.dataset.k] = t.dataset.k === "qte" ? Number(t.value) : t.value; return marquer(); }
+  if (["W", "H", "Hv", "Wvs", "Wvf", "quantite", "paumelles"].includes(n)) p[n] = Number(t.value);
+  else if (n === "pack") { p.pack = t.value; return marquer(true); }
+  else if (n) p[n] = t.value;
+  if (n === "repere") $("#titre-pos").textContent = t.value;
+  marquer(n === "din");
 }
 
 function appliquerPL(axe, v) {
@@ -557,7 +671,7 @@ function appliquerPL(axe, v) {
 }
 
 /* ---------------------------------------------------- cotes éditables directement sur l'élévation */
-const LIB_COTES = { seg: "hauteur entre traverses (axe) / bord du champ", PLl: "passage libre largeur", PLh: "passage libre hauteur", W: "largeur hors tout", H: "hauteur hors tout", Hv: "hauteur vantail", Himp: "hauteur imposte",
+const LIB_COTES = { seg: "position de la traverse (hauteur jusqu'à son axe)", PLl: "passage libre largeur", PLh: "passage libre hauteur", W: "largeur hors tout", H: "hauteur hors tout", Hv: "hauteur vantail", Himp: "hauteur imposte",
   Wvs: "largeur vantail de service", Wvf: "largeur semi-fixe", fixe_g: "largeur fixe latéral gauche", fixe_d: "largeur fixe latéral droit" };
 
 function brancherElevation() {
@@ -692,9 +806,9 @@ async function recalculer() {
     etat.edition.vitrage.epaisseur = c.position.vitrage.epaisseur;
     $("#dessin").innerHTML = c.svg;
     brancherElevation();
-    $("#kpis").innerHTML = `<div class="kpi"><b>${nb(c.poids.total_kg, 0)} kg</b><span>poids (vitrage ${nb(c.poids.remplissages_kg, 0)} kg)</span></div>
-      <div class="kpi"><b>${eur(c.cout.cout_revient)}</b><span>coût de revient U</span></div>
-      <div class="kpi"><b>${eur(c.cout.prix_unitaire)}</b><span>prix de vente U</span></div>
+    $("#kpis").innerHTML = `<div class="kpi"><b>${nb(c.poids.total_kg, 0)} kg</b><span>poids du châssis (remplissage ${nb(c.poids.remplissages_kg, 0)} kg)</span></div>
+      <div class="kpi"><b>${eur(c.cout.cout_revient)}</b><span>coût de revient unitaire</span></div>
+      <div class="kpi"><b>${eur(c.cout.prix_unitaire)}</b><span>prix de vente unitaire</span></div>
       <div class="kpi"><b style="color:${c.alertes.length ? "var(--warn)" : "var(--hl-green)"}">${c.alertes.length}</b><span>alerte${c.alertes.length > 1 ? "s" : ""}</span></div>`;
     rendreDetail();
     if (premier) rendreFormulaire();
@@ -703,12 +817,45 @@ async function recalculer() {
   }
 }
 
+function rendreArticles(force) {
+  // ne pas reconstruire pendant une saisie dans l'onglet (perte du curseur)
+  const a = document.activeElement;
+  if (!force && a && $("#detail").contains(a) && a.matches("input[data-aj]")) return;
+  const p = etat.edition, c = etat.calc, sans = new Set(p.sans || []);
+  const cats = { ferrure: "ferrure", accessoire: "accessoire", joint: "joint" };
+  const vus = new Map();
+  Object.values(c.champs).flat().filter((x) => x.ref && cats[x.cat]).forEach((x) => {
+    const r = x.ref_standard || x.ref; if (!vus.has(r)) vus.set(r, x.cat);
+  });
+  const artOpts = Object.entries(CAT.articles).map(([k, a]) => `<option value="${esc(k)}">${esc(a.designation || "")}</option>`).join("");
+  $("#detail").innerHTML = `
+    <h3 style="margin-top:0">Articles calculés pour la position</h3>
+    ${vus.size || sans.size ? `<table class="t"><thead><tr><th style="width:70px">Garder</th><th>Référence</th><th>Désignation</th><th>Catégorie</th></tr></thead><tbody>
+      ${[...vus].map(([r, cat]) => `<tr><td><input type="checkbox" data-sans="${esc(r)}" ${sans.has(r) ? "" : "checked"}></td>
+        <td>${lienRef(r)}</td><td>${esc(CAT.articles[r]?.designation || "")}</td><td class="aide">${cat}</td></tr>`).join("")}
+      ${[...sans].filter((r) => !vus.has(r)).map((r) => `<tr><td><input type="checkbox" data-sans="${esc(r)}"></td>
+        <td>${lienRef(r)}</td><td>${esc(CAT.articles[r]?.designation || "")}</td><td class="aide">retiré</td></tr>`).join("")}</tbody></table>
+      <p class="aide">Décochez un article pour le retirer de la position (nomenclature, coût et documents). Profilés et parcloses ne sont pas concernés : ils découlent de la figure.</p>`
+      : `<p class="aide">Aucune ferrure, aucun accessoire ni joint calculé.</p>`}
+    <h3>Articles ajoutés à la main</h3>
+    <div id="ajouts">${(p.ajouts || []).map((a, j) => `<div class="champs champs--3" style="margin-top:6px;max-width:640px">
+      <input list="dl-art" data-aj="${j}" data-k="ref" value="${esc(a.ref)}" placeholder="référence de l'article" aria-label="Référence">
+      <input type="number" step="1" min="0" data-aj="${j}" data-k="qte" value="${a.qte ?? 1}" aria-label="Quantité">
+      <button type="button" class="btn btn--danger btn--petit" data-aj-suppr="${j}">Retirer</button></div>`).join("") || `<p class="aide">Aucun.</p>`}</div>
+    <datalist id="dl-art">${artOpts}</datalist>
+    <button type="button" class="btn btn--off btn--petit" id="aj-plus" style="margin-top:8px">+ Ajouter un article</button>
+    <p class="aide">Référence et quantité par châssis ; l'article est chiffré au tarif et sort dans la nomenclature.</p>`;
+  $("#aj-plus").onclick = () => { p.ajouts = [...(p.ajouts || []), { ref: "", qte: 1 }]; rendreArticles(true); $("#detail input[data-k=ref]:last-of-type")?.focus(); };
+  $$("[data-aj-suppr]").forEach((b) => b.onclick = () => { p.ajouts.splice(+b.dataset.ajSuppr, 1); marquer(); rendreArticles(true); });
+}
+
 function rendreDetail() {
   const c = etat.calc; if (!c) return;
   const o = $("#o-pos button.actif")?.dataset.o || "controles";
+  if (o === "articles") return rendreArticles(false);
   if (o === "controles") {
-    $("#detail").innerHTML = (c.alertes.length ? c.alertes.map((a) => `<div class="alerte">${esc(a)}</div>`).join("") : `<div class="ok">Aucune alerte : abaque paumelles et demi-périmètre des fixes respectés.</div>`)
-      + `<p class="aide">Contrôles : poids du vantail vs abaque paumelles 907.662 (PDF320_0003, remplissage ${nb(c.masse_vitrage_m2, 1)} kg/m²), demi-périmètre des vitrages de fixe ≤ 5 m, cohérence pack / paumelles.</p>`;
+    $("#detail").innerHTML = (c.alertes.length ? c.alertes.map((a) => `<div class="alerte">${esc(a)}</div>`).join("") : `<div class="ok">Aucune alerte : charge des paumelles et taille des vitrages de fixe respectées.</div>`)
+      + `<p class="aide">Contrôles effectués : poids de chaque vantail comparé à la charge admissible des paumelles 907.662 (remplissage à ${nb(c.masse_vitrage_m2, 1)} kg/m²) ; demi-périmètre (largeur + hauteur) de chaque vitrage de fixe ≤ 5 m ; nombre de paumelles prévu par le pack.</p>`;
     return;
   }
   if (o === "cout") {
@@ -719,7 +866,7 @@ function rendreDetail() {
       <tr><td>Total position (× ${c.position.quantite})</td><td class="n">${eur(c.cout.prix_total)}</td></tr></tfoot></table>
       ${c.cout.prix_manquants.length ? `<div class="alerte">Prix manquants (comptés à 0) : ${c.cout.prix_manquants.map(esc).join(", ")}</div>` : ""}
       <h3>Récapitulatif chiffré par référence</h3>
-      <table class="t"><thead><tr><th>Référence</th><th>Désignation</th><th>Poste</th><th class="n">Quantité</th><th class="n">Prix tarif</th><th class="n">Remise</th><th class="n">Total net</th></tr></thead>
+      <table class="t"><thead><tr><th>Référence</th><th>Désignation</th><th>Catégorie</th><th class="n">Quantité</th><th class="n">Prix tarif</th><th class="n">Remise</th><th class="n">Total net</th></tr></thead>
       <tbody>${(c.cout.lignes || []).map((l) => `<tr><td>${lienRef(l.ref, l.poste === "profilés")}</td><td>${esc(l.designation)}</td><td class="aide">${esc(l.poste)}</td>
         <td class="n">${nb(l.quantite, l.unite === "m" ? 2 : 0)} ${l.unite}</td><td class="n">${eur(l.prix_tarif)}</td>
         <td class="n">${l.remise_pct ? nb(l.remise_pct, 1) + " %" : "—"}</td><td class="n">${eur(l.total)}</td></tr>`).join("")}
@@ -732,16 +879,16 @@ function rendreDetail() {
   const titres = { dormant: "Dormant", porte: "Porte", fixe: "Fixe" };
   $("#detail").innerHTML = Object.entries(c.champs).map(([cid, pcs]) => {
     const t = c.types_champs[cid] || "", mult = Math.max(1, ...pcs.map((x) => x.mult || 1));
-    return `<h3>${titres[t] || t} — champ ${esc(cid)}${mult > 1 ? ` <span class="badge">× ${mult}</span>` : ""}</h3>
-      <table class="t"><thead><tr><th>Qté</th><th>Référence</th><th>Désignation</th><th class="n">Cote</th><th>Coupe / orient.</th></tr></thead><tbody>
+    return `<h3>${titres[t] || t} — ${cid.includes(",") ? "champs " + esc(cid.split(",").join(" et ")) : "champ " + esc(cid)}${mult > 1 ? ` <span class="badge">× ${mult}</span>` : ""}</h3>
+      <table class="t"><thead><tr><th>Qté</th><th>Référence</th><th>Désignation</th><th class="n">Cote (mm)</th><th>Coupe / position</th></tr></thead><tbody>
       ${pcs.map((x) => {
         const q = x.cat === "joint" ? nb(x.metres, 2) + " m" : nb(x.qte || 1);
         const cote = x.cat === "vitrage" ? `${nb(x.largeur)} × ${nb(x.hauteur)}` : x.longueur != null ? nb(x.longueur, 1) : "";
         const co = x.coupe ? `${x.coupe.join("°/")}° · ${x.orientation || ""}` : (x.origine || "");
-        const sub = x.ref_standard ? ` <span class="aide" title="remplace ${esc(x.ref_standard)}">(subst.)</span>` : "";
+        const sub = x.ref_standard ? ` <span class="aide">(remplace ${esc(x.ref_standard)})</span>` : "";
         return `<tr><td>${q}</td><td>${lienRef(x.ref, x.cat === "profile" || x.cat === "parclose")}${sub}</td><td>${esc(x.designation)}</td><td class="n">${cote}</td><td class="aide">${esc(co)}</td></tr>`;
       }).join("")}</tbody></table>`;
-  }).join("");
+  }).join("") + `<p class="aide">Cote : longueur de débit (profilés, parcloses) ou largeur × hauteur (remplissages). Position : H haut, B bas, D droite, G gauche, T traverse.</p>`;
 }
 
 async function sauver() {
