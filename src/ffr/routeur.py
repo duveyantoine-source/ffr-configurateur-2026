@@ -17,6 +17,7 @@ from . import catalogue as cat
 from .config import config
 from .connaissances import connaissances
 from .documents import DOCUMENTS
+from .coupes import coupes_position
 from .elevation import dxf, svg
 from .excel import classeur
 from . import demande as dem
@@ -70,11 +71,14 @@ def _repere_libre(pr, base):
     return f"{base} ({i})"
 
 
-def _resume_calcul(c, avec_svg=True):
+def _resume_calcul(c, avec_svg=True, coupes=False):
+    """coupes=True (éditeur de position) : repères de coupe sur l'élévation et liste des coupes catalogue."""
     out = {k: c[k] for k in ("position", "figure", "champs", "alertes", "passage_libre", "poids", "types_champs",
                              "cout", "description", "masse_vitrage_m2", "parclosage") if k in c}
     if avec_svg:
-        out["svg"] = svg(c)
+        out["svg"] = svg(c, coupes=coupes)
+    if coupes:
+        out["coupes"] = coupes_position(c)
     return out
 
 
@@ -247,7 +251,7 @@ def _router(m, seg, rq, d, stock):
             if e["id"] == pos["id"]:
                 return Reponse.erreur(e["erreur"])
         c = next(c for c in a["calculs"] if c["position"]["id"] == pos["id"])
-        return Reponse.json(_resume_calcul(c))
+        return Reponse.json(_resume_calcul(c, coupes=True))
     if action == "documents" and n == 4 and m == "GET":
         # seules les positions cochées « documents » entrent dans les PDF, l'Excel, le DXF et le dossier
         pr = {**pr, "positions": [p for p in pr["positions"] if p.get("documents") is not False]}

@@ -193,6 +193,9 @@ def primitives(g: dict):
         ypl = g["Hv"] * 0.28 if not cotes else lo + (hi - lo) * 0.35
         out.append(("text", cx, ypl, f"PL {pl['largeur']:.0f}", 0.035, "end", ("PLl", pl["largeur"], False)))
         out.append(("text", cx, ypl, f" x {pl['hauteur']:.0f}", 0.035, "start", ("PLh", pl["hauteur"], False)))
+    # repères de coupe (catalogue de coupe LogiKal recalé sur la position) : ligne de coupe + numéro cerclé
+    for r in g.get("coupes") or []:
+        out.append(("repere", *r["a"], *r["b"], *r["label"], f"{r['n']}{'’' if r['prime'] else ''}", r["n"]))
     return out
 
 
@@ -214,6 +217,8 @@ def _bornes(prims):
             xs += [pr[1], pr[1] + pr[3]]; ys += [pr[2], pr[2] + pr[4]]
         elif pr[0] == "line":
             xs += [pr[1], pr[3]]; ys += [pr[2], pr[4]]
+        elif pr[0] == "repere":
+            xs += [pr[1], pr[3], pr[5]]; ys += [pr[2], pr[4], pr[6]]
         else:
             xs.append(pr[1]); ys.append(pr[2])
     return min(xs), min(ys), max(xs), max(ys)
@@ -233,8 +238,20 @@ STYLES_SVG = {
 }
 
 
-def svg(calc: dict, largeur_px: int | None = None) -> str:
+COULEUR_COUPE = "#368f8b"
+
+
+def _avec_coupes(calc: dict, g: dict) -> dict:
+    from .coupes import coupes_position
+    g["coupes"] = coupes_position(calc, g)["reperes"]
+    return g
+
+
+def svg(calc: dict, largeur_px: int | None = None, coupes: bool = False) -> str:
+    """coupes=True : repères des coupes catalogue (cliquables dans l'éditeur : <g class="repere-coupe" data-coupe>)."""
     g = geometrie(calc)
+    if coupes:
+        _avec_coupes(calc, g)
     prims = primitives(g)
     x0, y0, x1, y1 = _bornes(prims)
     m = max(x1 - x0, y1 - y0) * 0.06
@@ -258,6 +275,21 @@ def svg(calc: dict, largeur_px: int | None = None) -> str:
             _, xa, ya, xb, yb, st = pr
             els.append(f'<line x1="{xa:.1f}" y1="{-ya:.1f}" x2="{xb:.1f}" y2="{-yb:.1f}" '
                        + STYLES_SVG[st].format(w=w, w2=w2, t=t, d=d) + "/>")
+        elif pr[0] == "repere":
+            _, xa, ya, xb, yb, lx, ly, txt, n = pr
+            r, tk = s * 0.016, s * 0.012
+            hz = abs(ya - yb) < abs(xa - xb)          # ligne de coupe horizontale : traits d'extrémité verticaux
+            ticks = "".join(f'<line x1="{x - (0 if hz else tk):.1f}" y1="{-y - (tk if hz else 0):.1f}" '
+                            f'x2="{x + (0 if hz else tk):.1f}" y2="{-y + (tk if hz else 0):.1f}" stroke-width="{t * 0.6:.1f}"/>'
+                            for x, y in ((xa, ya), (xb, yb)))
+            els.append(f'<g class="repere-coupe" data-coupe="{n}" stroke="{COULEUR_COUPE}" style="cursor:pointer">'
+                       f'<title>Coupe {txt}</title>'
+                       f'<line x1="{xa:.1f}" y1="{-ya:.1f}" x2="{xb:.1f}" y2="{-yb:.1f}" stroke-width="{w:.1f}" '
+                       f'stroke-dasharray="{d * 1.4:.0f} {d * 0.5:.0f} {d * 0.15:.0f} {d * 0.5:.0f}"/>{ticks}'
+                       f'<circle cx="{lx:.1f}" cy="{-ly:.1f}" r="{r:.1f}" fill="#ffffff" stroke-width="{w:.1f}"/>'
+                       f'<text x="{lx:.1f}" y="{-ly + r * 0.42:.1f}" font-size="{r * 1.15:.0f}" text-anchor="middle" '
+                       f'fill="{COULEUR_COUPE}" stroke="none" font-weight="600" '
+                       f'font-family="Faktum, Arial, sans-serif">{txt}</text></g>')
         else:
             k, x, y, txt, taille, anc = pr[:6]
             cle = pr[6] if len(pr) > 6 else None
@@ -272,10 +304,12 @@ def svg(calc: dict, largeur_px: int | None = None) -> str:
             + "".join(els) + "</svg>")
 
 
-def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float):
+def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float, coupes: bool = False):
     """Dessine l'élévation dans le rectangle (x, y, w, h) d'un canvas reportlab (points)."""
     from reportlab.lib.colors import HexColor
     g = geometrie(calc)
+    if coupes:
+        _avec_coupes(calc, g)
     prims = primitives(g)
     x0, y0, x1, y1 = _bornes(prims)
     sc = min(w / (x1 - x0), h / (y1 - y0))
@@ -300,6 +334,22 @@ def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float):
             c.setDash(3, 2) if st == "ouverture_tirets" else c.setDash()
             c.line(*T(a, b), *T(a2, b2))
             c.setDash()
+        elif pr[0] == "repere":
+            _, a, b, a2, b2, lx, ly, txt, _n = pr
+            c.setStrokeColor(HexColor(COULEUR_COUPE)); c.setLineWidth(0.6)
+            c.setDash([4, 1.5, 0.6, 1.5])
+            c.line(*T(a, b), *T(a2, b2))
+            c.setDash()
+            hz = abs(b - b2) < abs(a - a2)
+            for xx, yy in ((a, b), (a2, b2)):
+                px, py = T(xx, yy)
+                c.setLineWidth(1.2)
+                c.line(px, py - 3, px, py + 3) if hz else c.line(px - 3, py, px + 3, py)
+            px, py = T(lx, ly)
+            c.setLineWidth(0.6); c.setFillColor(HexColor("#ffffff"))
+            c.circle(px, py, 5.2, fill=1, stroke=1)
+            c.setFillColor(HexColor(COULEUR_COUPE)); c.setFont("Helvetica-Bold", 6.5)
+            c.drawCentredString(px, py - 2.3, txt)
         else:
             k, a, b, txt, taille, anc = pr[:6]
             c.setFillColor(HexColor("#051939")); c.setFont("Helvetica", 7)
@@ -315,7 +365,7 @@ def dessiner_pdf(c, calc: dict, x: float, y: float, w: float, h: float):
 
 
 def dxf(calcs: list[dict]) -> str:
-    """DXF R12 ASCII : une élévation par position, côte à côte, calques DORMANT/VANTAIL/VITRAGE/COTES/TEXTE."""
+    """DXF R12 ASCII : une élévation par position, côte à côte, calques DORMANT/VANTAIL/VITRAGE/COTES/COUPES/TEXTE."""
     ents = []
 
     def line(x1, y1, x2, y2, layer):
@@ -329,7 +379,7 @@ def dxf(calcs: list[dict]) -> str:
               "poignee": "VANTAIL", "cote": "COTES", "traverse_int": "TRAVERSE"}
     dx = 0.0
     for calc in calcs:
-        g = geometrie(calc)
+        g = _avec_coupes(calc, geometrie(calc))
         prims = primitives(g)
         x0, y0, x1, y1 = _bornes(prims)
         ox = dx - x0
@@ -345,6 +395,10 @@ def dxf(calcs: list[dict]) -> str:
             elif pr[0] == "line":
                 _, a, b, a2, b2, st = pr
                 line(a + ox, b, a2 + ox, b2, calque[st])
+            elif pr[0] == "repere":
+                _, a, b, a2, b2, lx, ly, txt, _n = pr
+                line(a + ox, b, a2 + ox, b2, "COUPES")
+                text(lx + ox, ly, 60, txt.replace("’", "'"), "COUPES")
             else:
                 k, a, b, txt, taille, anc = pr[:6]
                 text(a + ox, b, 40, txt, "COTES", 90 if k == "text_v" else 0, {"start": 0, "end": 2}.get(anc, 1))

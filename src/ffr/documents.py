@@ -21,6 +21,7 @@ from reportlab.platypus import Image as ImageRL
 
 from . import catalogue as cat
 from .config import config, lien_docuportal
+from .coupes import chemin_png, coupes_position
 from .elevation import dessiner_pdf
 from .observations import RACINE
 
@@ -106,12 +107,46 @@ def tableau(entetes, lignes, largeurs, droites=(), zebra=True):
 
 
 class Elevation(Flowable):
-    def __init__(self, calc, w, h):
+    def __init__(self, calc, w, h, coupes=False):
         super().__init__()
-        self.calc, self.width, self.height = calc, w, h
+        self.calc, self.width, self.height, self.coupes = calc, w, h, coupes
 
     def draw(self):
-        dessiner_pdf(self.canv, self.calc, 0, 0, self.width, self.height)
+        dessiner_pdf(self.canv, self.calc, 0, 0, self.width, self.height, coupes=self.coupes)
+
+
+def planche_coupes(calc, W, h_cellule, colonnes=4):
+    """Coupes catalogue de la position, toutes à la même échelle, avec numéro et références (liens Docu Portal)."""
+    cp = coupes_position(calc)
+    lst = cp["liste"]
+    out = [P("Coupes de principe issues du catalogue de coupe LogiKal (dessins à échelle commune) ; "
+             "les numéros renvoient aux repères de l'élévation, « ’ » = vue symétrique.", "nota")]
+    out += [P("Nota : " + n, "nota") for n in cp["notes"]]
+    if not lst:
+        return out
+    cw = W / colonnes - 4 * mm
+    hi = h_cellule - 12 * mm
+    k = min(min(cw / (c["largeur_mm"] * mm), hi / (c["hauteur_mm"] * mm)) for c in lst)
+    cellules = []
+    for c in lst:
+        img = chemin_png(c)
+        titre = f"<b>Coupe {c['n']}</b>" + (f" — repères {c['n']} et {c['n']}’ (symétrique)" if c["symetrique"] and c["normale"]
+                                             else f" — repère {c['n']}’ : vue symétrique de ce dessin" if c["symetrique"] else "")
+        refs = " · ".join(f'<a href="{escape(lien_docuportal(r["ref"]))}" color="#1a0df4">{escape(r["ref"])}</a>' if r["ref"]
+                          else escape(r["code"]) for r in c["refs"])
+        dessin = (ImageRL(str(img), width=c["largeur_mm"] * mm * k, height=c["hauteur_mm"] * mm * k)
+                  if img.exists() else P("(dessin non disponible)"))
+        cellules.append([dessin, Paragraph(titre, S["petit"]), Paragraph(refs, S["petit"])])
+    lignes = []
+    for i in range(0, len(cellules), colonnes):
+        rang = cellules[i:i + colonnes] + [["", "", ""]] * (colonnes - len(cellules[i:i + colonnes]))
+        t = Table([[x[0] for x in rang], [x[1] for x in rang], [x[2] for x in rang]], colWidths=[W / colonnes] * colonnes,
+                  rowHeights=[hi + 2 * mm, None, None])
+        t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, 0), "BOTTOM"), ("ALIGN", (0, 0), (-1, 0), "CENTER"),
+                               ("VALIGN", (0, 1), (-1, -1), "TOP"), ("TOPPADDING", (0, 0), (-1, -1), 1),
+                               ("BOTTOMPADDING", (0, 0), (-1, -1), 1), ("LINEBELOW", (0, -1), (-1, -1), 0.25, GRIS)]))
+        lignes.append(KeepTogether([t, Spacer(1, 2 * mm)]))
+    return out + lignes
 
 
 class BarreDebit(Flowable):
@@ -314,9 +349,12 @@ def bons_atelier(affaire):
                      colWidths=[W * 0.5, W * 0.5])
         info.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP"), ("BOTTOMPADDING", (0, 0), (-1, -1), 1)]))
         h += [Paragraph(f"Position {escape(p['repere'])}", S["h2"]), info, Spacer(1, 2 * mm),
-              Elevation(c, W, 70 * mm), Spacer(1, 2 * mm)]
+              Elevation(c, W, 70 * mm, coupes=True), Spacer(1, 2 * mm)]
         for a in c["alertes"]:
             h.append(P("⚠ " + a, "nota"))
+        h.append(CondPageBreak(60 * mm))
+        h.append(Paragraph("Coupes", S["h3"]))
+        h += planche_coupes(c, W, 58 * mm, colonnes=3)
         for cid, pcs in c["champs"].items():
             t = c["types_champs"].get(cid, "")
             mult = max((x.get("mult") or 1) for x in pcs) if pcs else 1
@@ -435,9 +473,13 @@ def plans(affaire):
               f"{nb(x['surface'], 2)} m²") for x in vit]
         if c["alertes"]:
             droite += [Paragraph("À vérifier", S["h3"])] + [P("⚠ " + a) for a in c["alertes"]]
-        t = Table([[Elevation(c, W - 95 * mm, Hp - 60 * mm), droite]], colWidths=[W - 92 * mm, 92 * mm])
+        t = Table([[Elevation(c, W - 95 * mm, Hp - 60 * mm, coupes=True), droite]], colWidths=[W - 92 * mm, 92 * mm])
         t.setStyle(TableStyle([("VALIGN", (0, 0), (-1, -1), "TOP")]))
-        h += [t, P("ÉLÉVATION VUE EXTÉRIEURE — schéma de principe, cotes hors tout dormant en mm", "petit")]
+        h += [t, P("ÉLÉVATION VUE EXTÉRIEURE — schéma de principe, cotes hors tout dormant en mm ; "
+                   "repères de coupe : voir page suivante", "petit")]
+        if coupes_position(c)["liste"]:
+            h += [PageBreak(), Paragraph(f"Pos. {escape(p['repere'])} — coupes", S["h2"])]
+            h += planche_coupes(c, W, (Hp - 75 * mm) / 2, colonnes=4)
     return _construire("Plans — élévations", affaire, h, paysage=True)
 
 
